@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect, useCallback } from "react";
+import React, { Fragment, useState, useEffect, useCallback, useRef } from "react";
 import Cabecera from "../components/Cabecera";
 import CategoriasPanel from "../components/CategoriasPanel";
 import ProductoCard from "../components/ProductoCard";
@@ -144,8 +144,10 @@ const Marketplace: React.FC = () => {
 
   const showFab = !modalOpen && puedePublicar && !sidebarAbierto;
 
-  const cargarPublicaciones = useCallback(async () => {
-    setCargando(true);
+  const solicitudPublicaciones = useRef(0);
+  const cargarPublicaciones = useCallback(async (silenciosa = false) => {
+    const solicitud = ++solicitudPublicaciones.current;
+    if (!silenciosa) setCargando(true);
 
     try {
       let data: Producto[] = [];
@@ -167,12 +169,12 @@ const Marketplace: React.FC = () => {
         data = await obtenerPublicaciones(categoria, busqueda || undefined);
       }
 
-      setProductos(data || []);
+      if (solicitud === solicitudPublicaciones.current) setProductos(data || []);
     } catch (error) {
       console.error("Error al obtener publicaciones:", error);
-      setProductos([]);
+      if (!silenciosa && solicitud === solicitudPublicaciones.current) setProductos([]);
     } finally {
-      setCargando(false);
+      if (solicitud === solicitudPublicaciones.current) setCargando(false);
     }
   }, [categoriaSeleccionada, busqueda, mostrarSoloMias]);
 
@@ -266,13 +268,16 @@ const Marketplace: React.FC = () => {
 
   useEffect(() => {
     const actualizar = () => {
-      void cargarPublicaciones();
+      if (document.visibilityState === "visible") void cargarPublicaciones(true);
     };
 
     window.addEventListener("actualizar-publicaciones", actualizar);
-
+    window.addEventListener("focus", actualizar);
+    document.addEventListener("visibilitychange", actualizar);
     return () => {
       window.removeEventListener("actualizar-publicaciones", actualizar);
+      window.removeEventListener("focus", actualizar);
+      document.removeEventListener("visibilitychange", actualizar);
     };
   }, [cargarPublicaciones]);
 

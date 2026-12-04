@@ -1335,6 +1335,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
         await activarServicioPremiumAdmin(servicio.id, resultadoModal.value);
       }
 
+      window.dispatchEvent(new Event("actualizar-publicaciones"));
       await Swal.fire({
         icon: "success",
         title: "Servicio activado",

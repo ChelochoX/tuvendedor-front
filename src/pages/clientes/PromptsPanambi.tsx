@@ -30,13 +30,14 @@ import {
 
 type Filtro = "TODOS" | "EDITOR" | "LEGADO" | "PREDETERMINADO";
 type Orden = "TITULO" | "CODIGO";
-type Grupo = "TODOS" | "SOLICITUD" | "VENTAS" | "CLIENTES" | "MARKETPLACE" | "CREDITOS" | "SISTEMA";
+type Grupo = "INMOBILIARIA" | "TODOS" | "SOLICITUD" | "VENTAS" | "CLIENTES" | "MARKETPLACE" | "CREDITOS" | "SISTEMA";
 
 const grupos: { id: Grupo; nombre: string; detalle: string }[] = [
   { id: "TODOS", nombre: "Todos", detalle: "Todas las plantillas" },
   { id: "SOLICITUD", nombre: "Solicitudes", detalle: "Datos del titular y documentos" },
   { id: "VENTAS", nombre: "Ventas de motos", detalle: "Modelos, precios y financiación" },
   { id: "CLIENTES", nombre: "Atención al cliente", detalle: "Saludos, consultas y seguimiento" },
+  { id: "INMOBILIARIA", nombre: "Inmobiliaria", detalle: "Flujo comercial configurable" },
   { id: "MARKETPLACE", nombre: "Marketplace", detalle: "Productos y publicaciones" },
   { id: "CREDITOS", nombre: "Créditos", detalle: "Evaluación y condiciones" },
   { id: "SISTEMA", nombre: "Sistema y otros", detalle: "Instrucciones generales y especiales" },
@@ -45,6 +46,7 @@ const grupos: { id: Grupo; nombre: string; detalle: string }[] = [
 const grupoDe = (item: PromptCatalogo): Grupo => {
   const c = item.codigo.toUpperCase();
   const categoria = (item.categoria || "").toUpperCase();
+  if (c === "INMOBILIARIA_FLUJO") return "INMOBILIARIA";
   if (c.startsWith("SOLICITUD_") || c.startsWith("DOMICILIO_") ||
       c.startsWith("CEDULA_") || c.startsWith("LABORAL_") || c.startsWith("REF_FAMILIAR_") ||
       c.startsWith("REF_AMIGO") || categoria.includes("SOLICITUD")) return "SOLICITUD";
@@ -155,6 +157,43 @@ const tipoPlantilla = (
   )
     return "general";
   return "otra";
+};
+
+type OpcionInm = { texto: string; destino: string; alias: string };
+type NodoInm = { id: string; titulo: string; mensaje: string; invalido: string; accion: string; siguiente: string; sinDato: string; opciones: OpcionInm[] };
+type FlujoInm = { inicio: string; inactivo: string; nodos: NodoInm[] };
+const accionesInm = [ ["MENU", "Mensaje y opciones"], ["PRECIO", "Informar precio"], ["MEDIDAS", "Informar medidas"], ["UBICACION", "Informar ubicación"], ["FOTOS", "Enlace a fotografías"], ["CAPTURAR", "Pedir día y horario"], ["HUMANO", "Derivar a asesor"], ["FIN", "Finalizar consulta"] ];
+const EditorInm = ({ value, onChange, disabled }: { value: string; onChange: (s: string) => void; disabled: boolean }) => {
+  const [seleccion, setSeleccion] = useState("");
+  const [error, setError] = useState("");
+  let flujo: FlujoInm = { inicio: "", inactivo: "", nodos: [] };
+  try { if (value) { const x = JSON.parse(value); if (Array.isArray(x.nodos)) flujo = x; } } catch { /* la publicación se valida en servidor */ }
+  const nodo = flujo.nodos.find(n => n.id === seleccion) ?? flujo.nodos[0];
+  const guardar = (x: FlujoInm) => onChange(JSON.stringify(x));
+  const cambiar = (x: Partial<NodoInm>) => { if (nodo) guardar({ ...flujo, nodos: flujo.nodos.map(n => n.id === nodo.id ? {...n, ...x} : n) }); };
+  const clase = "w-full rounded-lg bg-[#080f1c] border border-slate-600 p-2 text-sm text-slate-100";
+  const destino = (v: string, fn: (s:string)=>void) => <select className={clase} value={v} onChange={e=>fn(e.target.value)}><option value="">Seleccionar etapa</option>{flujo.nodos.map(n=><option key={n.id} value={n.id}>{n.titulo || n.id}</option>)}</select>;
+  const mover = (i:number, d:number) => { const a = [...nodo.opciones]; [a[i], a[i+d]] = [a[i+d], a[i]]; cambiar({opciones:a}); };
+  const opcion = (i:number, x:Partial<OpcionInm>) => cambiar({opciones:nodo.opciones.map((o,j)=>i===j?{...o,...x}:o)});
+  return <fieldset disabled={disabled} className="space-y-3">
+    <label className="block text-sm">Cargar configuración inicial (opcional)<input type="file" accept=".json,application/json" className="block mt-2 text-xs" onChange={async e=>{ const file=e.target.files?.[0]; if(!file)return; try { const x=JSON.parse(await file.text()); if(!Array.isArray(x.nodos)||typeof x.inicio!=="string"||typeof x.inactivo!=="string"||x.nodos.some((n:NodoInm)=>!Array.isArray(n.opciones)||typeof n.mensaje!=="string"||typeof n.id!=="string"))throw Error(); guardar(x); setSeleccion(x.inicio); setError(""); } catch {setError("Archivo de configuración inválido.");} e.target.value=""; }}/></label>
+    {error && <p className="text-red-300">{error}</p>}
+    <label className="block text-sm">Etapa inicial{destino(flujo.inicio,v=>guardar({...flujo,inicio:v}))}</label>
+    <label className="block text-sm">Mensaje si la publicación ya no está activa<textarea className={clase} rows={2} value={flujo.inactivo} onChange={e=>guardar({...flujo,inactivo:e.target.value})}/></label>
+    <div className="flex flex-wrap gap-2">{flujo.nodos.map(n=><button type="button" key={n.id} className={`rounded-lg border p-2 text-xs ${nodo?.id===n.id?"border-yellow-400 text-yellow-300":"border-slate-600"}`} onClick={()=>setSeleccion(n.id)}>{n.titulo||n.id}</button>)}<button type="button" className="border border-slate-600 rounded-lg p-2 text-xs" onClick={()=>{let i=1;while(flujo.nodos.some(n=>n.id===`e${i}`))i++;const id=`e${i}`;guardar({...flujo,inicio:flujo.inicio||id,nodos:[...flujo.nodos,{id,titulo:"Nueva etapa",mensaje:"",invalido:"",accion:"MENU",siguiente:"",sinDato:"",opciones:[]}]});setSeleccion(id);}}>+ Agregar etapa</button></div>
+    {nodo && <div className="space-y-3 border border-slate-600 rounded-xl p-3">
+      <label className="block text-sm">Nombre de etapa<input className={clase} value={nodo.titulo} onChange={e=>cambiar({titulo:e.target.value})}/></label>
+      <label className="block text-sm">Qué hace esta etapa<select className={clase} value={nodo.accion} onChange={e=>cambiar({accion:e.target.value, opciones:["HUMANO","FIN"].includes(e.target.value)?[]:nodo.opciones})}>{accionesInm.map(([a,t])=><option key={a} value={a}>{t}</option>)}</select></label>
+      <label className="block text-sm">Mensaje al cliente<textarea className={clase} rows={4} value={nodo.mensaje} onChange={e=>cambiar({mensaje:e.target.value})}/></label>
+      <div className="flex flex-wrap gap-1">{["NOMBRE","PRECIO","MEDIDAS","UBICACION","URL","PREFERENCIA"].map(v=><button type="button" key={v} className="border border-slate-600 rounded px-2 py-1 text-xs" onClick={()=>cambiar({mensaje:nodo.mensaje+" {"+v+"}"})}>+ {v}</button>)}</div>
+      {["PRECIO","MEDIDAS","UBICACION","FOTOS"].includes(nodo.accion)&&<label className="block text-sm">Mensaje cuando falta el dato<textarea className={clase} value={nodo.sinDato} onChange={e=>cambiar({sinDato:e.target.value})}/></label>}
+      {!["HUMANO","FIN"].includes(nodo.accion)&&<label className="block text-sm">Respuesta si no se reconoce la selección<textarea className={clase} value={nodo.invalido} onChange={e=>cambiar({invalido:e.target.value})}/></label>}
+      {nodo.accion==="CAPTURAR"&&<label className="block text-sm">Después de recibir día u horario{destino(nodo.siguiente,v=>cambiar({siguiente:v}))}</label>}
+      {!["HUMANO","FIN"].includes(nodo.accion)&&<div className="space-y-2">{nodo.opciones.map((o,i)=><div key={i} className="rounded border border-slate-600 p-2 space-y-2"><div className="flex gap-3 items-center"><strong>Opción {i+1}</strong><button type="button" disabled={i===0} onClick={()=>mover(i,-1)}>↑</button><button type="button" disabled={i===nodo.opciones.length-1} onClick={()=>mover(i,1)}>↓</button><button type="button" className="text-red-300" onClick={()=>cambiar({opciones:nodo.opciones.filter((_,j)=>i!==j)})}>Eliminar</button></div><input className={clase} placeholder="Texto visible" value={o.texto} onChange={e=>opcion(i,{texto:e.target.value})}/><label className="block text-xs">Continuar en{destino(o.destino,v=>opcion(i,{destino:v}))}</label><label className="block text-xs">Frases equivalentes (una por línea, opcional)<textarea className={clase} rows={2} value={o.alias} onChange={e=>opcion(i,{alias:e.target.value})}/></label></div>)}<button type="button" disabled={nodo.opciones.length>=9} className="border rounded p-2 text-sm" onClick={()=>cambiar({opciones:[...nodo.opciones,{texto:"",destino:"",alias:""}]})}>+ Agregar opción</button></div>}
+      <div className="bg-[#143c30] rounded-lg p-3 text-sm whitespace-pre-wrap"><strong>Vista previa</strong>{"\n\n"}{nodo.mensaje}{nodo.opciones.map((o,i)=>`\n${i+1}. ${o.texto}`).join("")}</div>
+      <button type="button" className="text-red-300 text-sm" onClick={()=>{if(window.confirm("¿Eliminar esta etapa? Revisá los destinos que la utilizaban.")){guardar({...flujo,nodos:flujo.nodos.filter(n=>n.id!==nodo.id),inicio:flujo.inicio===nodo.id?"":flujo.inicio});setSeleccion("");}}}>Eliminar etapa</button>
+    </div>}
+  </fieldset>;
 };
 
 const PromptsPanambi: React.FC = () => {
@@ -723,7 +762,7 @@ const PromptsPanambi: React.FC = () => {
                       caracteres
                     </span>
                   </div>
-                  <textarea
+                  {actual.codigo === "INMOBILIARIA_FLUJO" ? <EditorInm value={borrador} onChange={setBorrador} disabled={guardando}/> : <textarea
                     id="prompt-editor"
                     value={borrador}
                     onChange={(e) => setBorrador(e.target.value)}
@@ -732,7 +771,7 @@ const PromptsPanambi: React.FC = () => {
                     spellCheck
                     rows={11}
                     className="block w-full min-h-[220px] sm:min-h-[260px] rounded-lg bg-[#080f1c] border border-slate-600 p-3 sm:p-4 font-mono text-[13px] leading-6 text-slate-100 focus:outline-none focus:border-yellow-400 resize-y disabled:opacity-60"
-                  />
+                  />}
                   <p className="text-[11px] text-slate-400">
                     Los cambios no se aplican hasta presionar «Publicar
                     cambios».

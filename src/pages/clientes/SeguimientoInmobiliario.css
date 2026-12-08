@@ -1,29 +1,57 @@
-/* Módulo independiente; no altera las clases del automatizador de motos. */
-.si-rubros { display:flex; gap:8px; padding:10px 24px; background:#f3f6fb; border-bottom:1px solid #e2e8f1; }
-.si-rubros button, .si-tabs button { border:1px solid #d7e0ee; background:#fff; color:#1c2b46; padding:9px 16px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
-.si-rubros button[aria-selected=true], .si-tabs .si-active { background:#142645; color:white; border-color:#142645; }
-.si-page .si-head, .si-page .si-status, .si-page .si-rule-head, .si-page .si-save { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-.si-page .si-head h2, .si-page h3, .si-page h4 { margin:0 0 8px; color:#142645; font-weight:750; }
-.si-page p { margin:4px 0 10px; color:#586981; line-height:1.5; }
-.si-page small { color:#65748b; line-height:1.4; }
-.si-page .si-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
-.si-page .si-panel { padding:20px; margin-bottom:16px; display:grid; gap:10px; }
+/* Estilos inmobiliarios aislados. El selector superior es compartido por ambos rubros. */
+.si-rubros { display:flex; flex-wrap:wrap; gap:8px; padding:10px 25px; background:#101c2e; border-bottom:1px solid #344764; }
+.si-rubros button, .si-page .si-tabs button { border:1px solid #344764; background:#142237; color:#c1d2eb; padding:9px 16px; border-radius:9px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.si-rubros button[aria-selected=true], .si-page .si-tabs .si-active { background:#213b5c; color:#f3f7ff; border-color:#5278a5; box-shadow:inset 0 -2px #ffca28; }
+.si-rubros button:hover, .si-page .si-tabs button:hover { background:#203550; color:#fff; }
+.si-rubros button:focus-visible, .si-page button:focus-visible { outline:2px solid #ffca28; outline-offset:3px; }
+.si-page .si-head, .si-page .si-status, .si-page .si-rule-head, .si-page .si-save, .si-page .si-section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.si-page .si-head { margin-bottom:18px; }
+.si-page .si-head h2 { margin:0; color:#f3f7ff; font-size:clamp(23px,2.3vw,29px); font-weight:800; letter-spacing:-.6px; }
+.si-page h3, .si-page h4 { margin:0; color:#f3f7ff; font-weight:750; font-size:17px; line-height:1.35; }
+.si-page h4 { font-size:15px; }
+.si-page p { margin:4px 0; color:#b5c6dd; line-height:1.55; font-size:13px; }
+.si-page small { color:#b5c6dd; line-height:1.5; font-size:12px; }
+.si-page .si-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; padding:8px; background:#111d30; border:1px solid #2b3c56; border-radius:12px; }
+.si-page .si-panel { padding:20px; margin-bottom:16px; display:grid; gap:14px; }
 .si-page .si-status, .si-page .si-save { padding:16px 20px; margin:14px 0; }
-.si-page .si-fields, .si-page .si-stages { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-.si-page .si-check { display:flex; align-items:center; gap:8px; font-weight:600; min-height:36px; }
-.si-page .si-stage { display:flex; align-items:flex-start; gap:9px; padding:12px; border:1px solid #e2e8f1; border-radius:8px; cursor:pointer; }
-.si-page .si-stage small { display:block; margin-top:4px; }
-.si-page .si-stage input { margin-top:4px; }
-.si-page .si-rule { border:1px solid #d7e0ee; border-radius:10px; padding:16px; display:grid; gap:12px; }
+.si-page .si-status { border-left:4px solid #8498b6; }
+.si-page .si-status.si-on { border-left-color:#40d7aa; background:linear-gradient(135deg,#10423b,#132c43 78%); }
+.si-page .si-status strong, .si-page .si-save strong { color:#f3f7ff; font-size:15px; }
+.si-page .si-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px; align-items:start; }
+.si-page .sw-field > span { color:#dce8fa; font-size:12px; font-weight:700; }
+.si-page .sw-field input, .si-page .sw-field select, .si-page .sw-field textarea { font-size:13px; }
+.si-page .si-stages { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; }
+.si-page .si-check { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:650; min-height:36px; color:#e3edfa; }
+.si-page input[type=checkbox] { accent-color:#40d7aa; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+.si-page .si-stage { display:flex; align-items:flex-start; gap:10px; padding:14px; border:1px solid #405573; border-radius:11px; background:#142237; cursor:pointer; transition:background .16s,border-color .16s; }
+.si-page .si-stage:hover { background:#1b3049; border-color:#6993c2; }
+.si-page .si-stage.si-selected { background:#123b38; border-color:#40d7aa; }
+.si-page .si-stage strong { display:block; color:#f3f7ff; font-size:14px; }
+.si-page .si-stage small { display:block; margin-top:6px; overflow-wrap:anywhere; }
+.si-page .si-stage input { margin-top:3px; }
+.si-page .si-section-head .si-add { justify-self:end; flex:0 0 auto; width:auto; color:#f7d66e; border-color:#79652c; background:#302a1d; }
+.si-page .si-add:hover:not(:disabled) { background:#493b20; border-color:#ffca28; }
+.si-page .si-empty { border:1px dashed #405573; border-radius:10px; padding:20px; text-align:center; color:#b5c6dd; background:#101a2c; font-size:13px; }
+.si-page .si-rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:14px; }
+.si-page .si-rule { border:1px solid #405573; border-top:3px solid #69a8ff; border-radius:11px; padding:16px; display:grid; align-content:start; gap:12px; background:linear-gradient(145deg,#172940,#101d30); min-width:0; }
+.si-page .si-rule:nth-child(3n+2) { border-top-color:#40d7aa; }
+.si-page .si-rule:nth-child(3n) { border-top-color:#c0a6ff; }
+.si-page .si-rule-head strong { color:#f3f7ff; font-size:15px; }
+.si-page .si-rule-head .sw-btn { padding:6px 9px; }
+.si-page .si-rule-head .sw-btn:last-child { color:#ffacba; border-color:#784051; }
+.si-page .si-rule .si-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.si-page .si-rule textarea { resize:vertical; min-height:105px; }
 .si-page .si-inline { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
-.si-page .si-primary { background:#142645; color:#fff; border-color:#142645; }
-.si-page .si-warning { background:#fff8e2; border:1px solid #eedba0; padding:12px; border-radius:8px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-.si-page .si-preview { padding:16px; border:1px solid #d7e0ee; border-radius:10px; }
-.si-page .si-bubble { margin-top:12px; padding:14px; border-radius:9px; background:#dcf8c6; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; }
+.si-page .si-primary { background:linear-gradient(100deg,#f9c725,#ffda58); color:#142033; border-color:#f9c725; box-shadow:0 4px 15px #ffcc1a23; }
+.si-page .si-primary:hover:not(:disabled) { background:#ffe279; }
+.si-page .si-warning { background:#382b18; color:#ffe0a0; border:1px solid #967034; padding:12px; border-radius:8px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.si-page .si-preview { padding:16px; border:1px solid #405573; border-radius:10px; background:#101a2c; }
+.si-page .si-preview h4 { margin-bottom:12px; }
+.si-page .si-bubble { margin-top:12px; padding:14px; border-radius:9px; background:#153f37; color:#edfdf6; border:1px solid #327762; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; }
 .si-page .si-table { overflow-x:auto; }
-.si-page table { border-collapse:collapse; width:100%; font-size:13px; }
-.si-page th, .si-page td { padding:10px; text-align:left; border-bottom:1px solid #e2e8f1; vertical-align:top; }
-.si-page th { background:#f3f6fb; }
+.si-page table { border-collapse:collapse; width:100%; font-size:13px; color:#e3edfa; }
+.si-page th, .si-page td { padding:10px; text-align:left; border-bottom:1px solid #344764; vertical-align:top; }
+.si-page th { background:#1b3049; color:#f3f7ff; }
 .si-page .si-message { white-space:pre-wrap; min-width:230px; overflow-wrap:anywhere; }
-.si-page .si-error { color:#a51c30; font-weight:600; }
-@media(max-width:640px) { .si-rubros { padding:10px; } .si-page .si-fields, .si-page .si-stages { grid-template-columns:1fr; } }
+.si-page .si-error { color:#ffacba; font-weight:600; }
+@media(max-width:640px) { .si-rubros { padding:10px; } .si-page .si-panel { padding:14px; } .si-page .si-fields, .si-page .si-stages, .si-page .si-rules { grid-template-columns:1fr; } .si-page .si-save .si-inline { width:100%; } .si-page .si-save .si-inline .sw-btn { white-space:normal; } }

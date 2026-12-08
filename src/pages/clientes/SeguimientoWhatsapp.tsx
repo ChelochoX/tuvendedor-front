@@ -51,6 +51,7 @@ import type {
 } from "../../types/clientes";
 import "./SeguimientoWhatsapp.css";
 import BotonVolverPanel from "./components/BotonVolverPanel";
+import SeguimientoInmobiliario from "./SeguimientoInmobiliario";
 
 type Pestana = "config" | "cola" | "prueba";
 type Aviso = { tipo: "error" | "success"; texto: string };
@@ -1407,4 +1408,17 @@ const SeguimientoWhatsapp: React.FC = () => {
   );
 };
 
-export default SeguimientoWhatsapp;
+// Selector independiente: se conserva montada la pantalla original de motos.
+const SeguimientosPorRubro: React.FC = () => {
+  const [rubro, setRubro] = useState<"motos" | "inmobiliaria">("motos");
+  const [abierto, setAbierto] = useState(false);
+  return <>
+    <nav className="si-rubros" role="tablist" aria-label="Rubro del automatizador">
+      <button type="button" role="tab" aria-selected={rubro === "motos"} onClick={() => setRubro("motos")}>Motos</button>
+      <button type="button" role="tab" aria-selected={rubro === "inmobiliaria"} onClick={() => { setAbierto(true); setRubro("inmobiliaria"); }}>Inmobiliaria</button>
+    </nav>
+    <div hidden={rubro !== "motos"}><SeguimientoWhatsapp /></div>
+    {abierto && <div hidden={rubro !== "inmobiliaria"}><SeguimientoInmobiliario /></div>}
+  </>;
+};
+export default SeguimientosPorRubro;

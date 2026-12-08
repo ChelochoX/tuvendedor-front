@@ -1,0 +1,29 @@
+/* Módulo independiente; no altera las clases del automatizador de motos. */
+.si-rubros { display:flex; gap:8px; padding:10px 24px; background:#f3f6fb; border-bottom:1px solid #e2e8f1; }
+.si-rubros button, .si-tabs button { border:1px solid #d7e0ee; background:#fff; color:#1c2b46; padding:9px 16px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+.si-rubros button[aria-selected=true], .si-tabs .si-active { background:#142645; color:white; border-color:#142645; }
+.si-page .si-head, .si-page .si-status, .si-page .si-rule-head, .si-page .si-save { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.si-page .si-head h2, .si-page h3, .si-page h4 { margin:0 0 8px; color:#142645; font-weight:750; }
+.si-page p { margin:4px 0 10px; color:#586981; line-height:1.5; }
+.si-page small { color:#65748b; line-height:1.4; }
+.si-page .si-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.si-page .si-panel { padding:20px; margin-bottom:16px; display:grid; gap:10px; }
+.si-page .si-status, .si-page .si-save { padding:16px 20px; margin:14px 0; }
+.si-page .si-fields, .si-page .si-stages { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.si-page .si-check { display:flex; align-items:center; gap:8px; font-weight:600; min-height:36px; }
+.si-page .si-stage { display:flex; align-items:flex-start; gap:9px; padding:12px; border:1px solid #e2e8f1; border-radius:8px; cursor:pointer; }
+.si-page .si-stage small { display:block; margin-top:4px; }
+.si-page .si-stage input { margin-top:4px; }
+.si-page .si-rule { border:1px solid #d7e0ee; border-radius:10px; padding:16px; display:grid; gap:12px; }
+.si-page .si-inline { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+.si-page .si-primary { background:#142645; color:#fff; border-color:#142645; }
+.si-page .si-warning { background:#fff8e2; border:1px solid #eedba0; padding:12px; border-radius:8px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.si-page .si-preview { padding:16px; border:1px solid #d7e0ee; border-radius:10px; }
+.si-page .si-bubble { margin-top:12px; padding:14px; border-radius:9px; background:#dcf8c6; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; }
+.si-page .si-table { overflow-x:auto; }
+.si-page table { border-collapse:collapse; width:100%; font-size:13px; }
+.si-page th, .si-page td { padding:10px; text-align:left; border-bottom:1px solid #e2e8f1; vertical-align:top; }
+.si-page th { background:#f3f6fb; }
+.si-page .si-message { white-space:pre-wrap; min-width:230px; overflow-wrap:anywhere; }
+.si-page .si-error { color:#a51c30; font-weight:600; }
+@media(max-width:640px) { .si-rubros { padding:10px; } .si-page .si-fields, .si-page .si-stages { grid-template-columns:1fr; } }

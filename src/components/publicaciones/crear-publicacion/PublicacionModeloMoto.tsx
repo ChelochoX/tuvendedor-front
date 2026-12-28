@@ -9,8 +9,11 @@ type Props = {
   onChange: (idModeloProducto: number | null) => void;
 };
 
-const esMoto = (modelo: ModeloProducto) =>
-  (modelo.rubro || "").trim().toUpperCase() === "MOTO";
+const esVehiculo = (modelo: ModeloProducto) =>
+  ["MOTO", "AUTO"].includes((modelo.rubro || "").trim().toUpperCase());
+
+const esAuto = (modelo: ModeloProducto) =>
+  (modelo.rubro || "").trim().toUpperCase() === "AUTO";
 
 const PublicacionModeloMoto: React.FC<Props> = ({
   idModeloProducto,
@@ -32,8 +35,8 @@ const PublicacionModeloMoto: React.FC<Props> = ({
         const data = await obtenerModelos(undefined, true);
         if (cancelado) return;
 
-        const motos = (data || [])
-          .filter(esMoto)
+        const vehiculos = (data || [])
+          .filter(esVehiculo)
           .sort((a, b) =>
             `${a.marca} ${a.nombreModelo}`.localeCompare(
               `${b.marca} ${b.nombreModelo}`,
@@ -41,10 +44,10 @@ const PublicacionModeloMoto: React.FC<Props> = ({
             ),
           );
 
-        setModelos(motos);
+        setModelos(vehiculos);
       } catch (e: any) {
         if (cancelado) return;
-        setError(e?.message || "No se pudieron cargar los modelos de motos.");
+        setError(e?.message || "No se pudieron cargar los modelos de vehículos.");
       } finally {
         if (!cancelado) setCargando(false);
       }
@@ -106,11 +109,11 @@ const PublicacionModeloMoto: React.FC<Props> = ({
 
         <div>
           <h3 className="text-lg font-semibold text-white">
-            Modelo exacto de la moto
+            Modelo exacto del vehículo
           </h3>
           <p className="mt-1 text-[13px] leading-5 text-gray-400">
-            Este vínculo define el precio y las cuotas que Panambí informa al
-            cliente. No depende del título, la descripción ni la foto.
+            En motos, este vínculo define el precio y las cuotas que Panambí
+            informa al cliente. No depende del título, la descripción ni la foto.
           </p>
         </div>
       </div>
@@ -158,7 +161,8 @@ const PublicacionModeloMoto: React.FC<Props> = ({
             </option>
             {modelosMarca.map((modelo) => (
               <option key={modelo.id} value={modelo.id}>
-                {modelo.nombreModelo} — {modelo.codigoReferencia}
+                {modelo.nombreModelo}
+                {!esAuto(modelo) && ` — ${modelo.codigoReferencia}`}
               </option>
             ))}
           </select>
@@ -169,8 +173,12 @@ const PublicacionModeloMoto: React.FC<Props> = ({
         <div className="mt-3 flex items-center gap-2 rounded-2xl border border-cyan-400/10 bg-black/20 px-4 py-3 text-sm text-cyan-50">
           <Hash size={15} className="shrink-0 text-cyan-300" />
           <span>
-            Código empresa: <strong>{seleccionado.codigoReferencia}</strong>
-            {" · "}
+            {!esAuto(seleccionado) && (
+              <>
+                Código empresa: <strong>{seleccionado.codigoReferencia}</strong>
+                {" · "}
+              </>
+            )}
             {seleccionado.marca} {seleccionado.nombreModelo}
           </span>
         </div>

@@ -376,7 +376,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
     }
 
     if (esMotoPublicacion && !form.idModeloProducto) {
-      return "Seleccioná la marca y el modelo exacto de la moto.";
+      return "Seleccioná la marca y el modelo exacto del vehículo.";
     }
 
     if (!esEdicion && !form.archivos.length) {

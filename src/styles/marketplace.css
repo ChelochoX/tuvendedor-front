@@ -448,9 +448,6 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  margin-inline: calc(-1*var(--gut));
-  padding-inline: var(--gut);
-  scroll-padding-inline: var(--gut);
 }
 .tvm .tv-fila>* {
   flex: 0 0 calc((100% - 80px)/5);
@@ -944,7 +941,7 @@
     min-width: 88px;
   }
   .tvm .tv-fila>* {
-    flex-basis: calc((100% - 60px)/3.6);
+    flex-basis: calc((100% - 40px)/3);
   }
   .tvm .tv-grilla {
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -1093,8 +1090,12 @@
   .tvm .tv-flechas {
     display: none;
   }
+  /* En celular la fila llega al borde, para deslizarla con el dedo. */
   .tvm .tv-fila {
     gap: 12px;
+    margin-inline: calc(-1*var(--gut));
+    padding-inline: var(--gut);
+    scroll-padding-inline: var(--gut);
   }
   .tvm .tv-fila>* {
     flex-basis: 46%;

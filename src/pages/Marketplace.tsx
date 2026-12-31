@@ -110,6 +110,9 @@ const mapearProductoAEditable = (producto: Producto): PublicacionEditable => {
   };
 };
 
+/* Con menos publicaciones que esto, un rubro no llena una fila. */
+const MINIMO_FILA_PROPIA = 4;
+
 const Marketplace: React.FC = () => {
   const [categoriaSeleccionada, setCategoriaSeleccionada] =
     useState<Categoria | null>(null);
@@ -420,6 +423,41 @@ const Marketplace: React.FC = () => {
     return { disponibles, destacadas, masVistas, cuotasBajas };
   }, [productos]);
 
+  /* Una fila por rubro. Los rubros con pocas publicaciones comparten fila. */
+  const filasPorRubro = useMemo(() => {
+    const rubros = categoriasConPublicaciones
+      .map((categoria) => ({
+        categoria: categoria as Categoria | null,
+        titulo: categoria.nombre.replace("/", " y "),
+        productos: filas.disponibles
+          .filter(
+            (p) =>
+              normalizarCategoria(p.categoria) ===
+              normalizarCategoria(categoria.nombre),
+          )
+          .slice(0, 12),
+      }))
+      .filter((rubro) => rubro.productos.length > 0);
+
+    const chicos = rubros.filter(
+      (rubro) => rubro.productos.length < MINIMO_FILA_PROPIA,
+    );
+
+    if (chicos.length < 2) return rubros;
+
+    return [
+      ...rubros.filter((rubro) => !chicos.includes(rubro)),
+      {
+        categoria: null,
+        titulo:
+          chicos.length === 2
+            ? chicos.map((rubro) => rubro.titulo).join(" y ")
+            : "Más rubros",
+        productos: chicos.flatMap((rubro) => rubro.productos),
+      },
+    ];
+  }, [categoriasConPublicaciones, filas]);
+
   const bannerIntermedio = homeInline.length > 0 && (
     <div className="home__banner-inline">
       <BannerPublicidadCarousel
@@ -514,18 +552,16 @@ const Marketplace: React.FC = () => {
                     </section>
                   )}
 
-                  {categoriasConPublicaciones.map((cat) => (
+                  {filasPorRubro.map((fila) => (
                     <FilaProductos
-                      key={cat.id}
-                      titulo={cat.nombre.replace("/", " y ")}
-                      productos={filas.disponibles
-                        .filter(
-                          (p) =>
-                            normalizarCategoria(p.categoria) ===
-                            normalizarCategoria(cat.nombre),
-                        )
-                        .slice(0, 12)}
-                      onVerTodos={() => seleccionarCategoria(cat)}
+                      key={fila.titulo}
+                      titulo={fila.titulo}
+                      productos={fila.productos}
+                      onVerTodos={
+                        fila.categoria
+                          ? () => seleccionarCategoria(fila.categoria!)
+                          : undefined
+                      }
                     />
                   ))}
 

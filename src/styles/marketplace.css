@@ -1763,3 +1763,33 @@ body:has(.tvm) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Filas con pocas publicaciones: ocupan todo el ancho en escritorio. */
+@media (min-width: 701px) {
+  .tvm .tv-fila.n3 > * {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+
+  .tvm .tv-fila.n2 > * {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+
+  .tvm .tv-fila.n1 > * {
+    flex-basis: 100%;
+  }
+
+  .tvm .tv-fila.grande .tv-card-fotos {
+    aspect-ratio: 3 / 2;
+  }
+
+  .tvm .tv-fila.n1 .tv-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+  }
+
+  .tvm .tv-fila.n1 .tv-card-datos > b {
+    font-size: 22px;
+  }
+}

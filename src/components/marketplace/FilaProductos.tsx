@@ -79,7 +79,7 @@ const FilaProductos: React.FC<Props> = ({ titulo, productos, onVerTodos }) => {
 
       <div
         ref={filaRef}
-        className={`tv-fila ${productos.length <= 3 ? "grande" : ""}`}
+        className={`tv-fila ${productos.length <= 3 ? `grande n${productos.length}` : ""}`}
         onScroll={medir}
       >
         {productos.map((producto) => (

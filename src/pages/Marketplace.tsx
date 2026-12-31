@@ -36,7 +36,7 @@ import {
   normalizarCategoria,
   prepararCategoriasMarketplace,
 } from "../utils/categorias";
-import { obtenerPrimeraCuota } from "../utils/publicacionVista";
+import { esVideo, obtenerPrimeraCuota } from "../utils/publicacionVista";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import "../styles/marketplace.css";
@@ -514,7 +514,11 @@ const Marketplace: React.FC = () => {
               ) : (
                 enPortada && (
                   <PortadaPublica
-                    producto={filas.masVistas[0]}
+                    producto={
+                      filas.masVistas.find((p) =>
+                        p.imagenes?.some((img) => !esVideo(img.mainUrl)),
+                      ) ?? filas.masVistas[0]
+                    }
                     onExplorar={() =>
                       document
                         .getElementById("todas-las-publicaciones")

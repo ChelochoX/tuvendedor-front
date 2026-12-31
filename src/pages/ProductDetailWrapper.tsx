@@ -1,6 +1,6 @@
 // src/pages/ProductDetailWrapper.tsx
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import ProductDetail from "../components/ProductDetail";
 import { obtenerPublicaciones } from "../api/publicacionesService";
 import { Producto } from "../types/producto";
@@ -39,7 +39,15 @@ const ProductDetailWrapper = () => {
 
   if (!producto)
     return (
-      <p style={{ padding: "2rem", color: "red" }}>Producto no encontrado 😥</p>
+      <div className="tvm">
+        <main className="tv-ancho tv-no-encontrado">
+          <h1>Producto no encontrado 😥</h1>
+          <p>Puede que ya se haya vendido o que el enlace esté incompleto.</p>
+          <Link className="tv-btn tv-btn-amarillo" to="/">
+            Ver todos los productos
+          </Link>
+        </main>
+      </div>
     );
 
   return (

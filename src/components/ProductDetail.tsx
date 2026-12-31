@@ -590,20 +590,9 @@ const ProductDetail: React.FC<Props> = ({
     </header>
   );
 
-  if (totalMedia === 0 || !currentUrl) {
-    return (
-      <div className="tvm">
-        {barra}
-        <main className="tv-ancho tv-sec">
-          <div className="tv-vacio">
-            No hay imágenes o videos disponibles para este producto.
-          </div>
-        </main>
-      </div>
-    );
-  }
+  const sinFotos = totalMedia === 0 || !currentUrl;
 
-  const cantidadMosaico = totalMedia >= 5 ? 5 : totalMedia >= 3 ? 3 : totalMedia;
+  const cantidadMosaico = sinFotos ? 1 : totalMedia >= 5 ? 5 : totalMedia >= 3 ? 3 : totalMedia;
 
   const abrirVisor = (indice: number) => {
     setSelectedImageIndex(indice);
@@ -634,6 +623,13 @@ const ProductDetail: React.FC<Props> = ({
               )
             }
           >
+            {sinFotos && (
+              <div className="tv-sin-fotos">
+                <Icono nombre="imagen" tamano={56} />
+                Esta publicación todavía no tiene fotos.
+              </div>
+            )}
+
             {imagenes.map((media, indice) => (
               <button
                 key={`${obtenerUrlMedia(media)}-${indice}`}
@@ -680,13 +676,15 @@ const ProductDetail: React.FC<Props> = ({
             </span>
           )}
 
-          <button
-            type="button"
-            className="tv-ver-fotos"
-            onClick={() => abrirVisor(0)}
-          >
-            {totalMedia === 1 ? "Ampliar" : `Ver ${totalMedia} fotos`}
-          </button>
+          {!sinFotos && (
+            <button
+              type="button"
+              className="tv-ver-fotos"
+              onClick={() => abrirVisor(0)}
+            >
+              {totalMedia === 1 ? "Ampliar" : `Ver ${totalMedia} fotos`}
+            </button>
+          )}
         </div>
 
         <div className="tv-ficha">

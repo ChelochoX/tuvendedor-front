@@ -88,7 +88,7 @@ const PublicacionMediaUploader: React.FC<Props> = ({
                 type="button"
                 onClick={() => onEliminarArchivo(index)}
                 title="Quitar archivo"
-                className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1.5 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-500"
+                className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1.5 text-white transition md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 hover:bg-red-500"
               >
                 <Trash2 size={13} />
               </button>

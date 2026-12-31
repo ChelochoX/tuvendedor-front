@@ -11,6 +11,8 @@ import {
   CrearModeloProductoRequest,
 } from "types/modeloProducto";
 import BotonTema from "../../components/tema/BotonTema";
+import Lista from "../../propios/Lista";
+import { avisar } from "../../propios/avisos";
 
 const GestionModelos: React.FC = () => {
   const navigate = useNavigate();
@@ -79,7 +81,7 @@ const GestionModelos: React.FC = () => {
       setEditandoId(null);
       cargarModelos();
     } catch {
-      alert("Error al guardar el modelo");
+      void avisar("Error al guardar el modelo");
     }
   };
 
@@ -115,7 +117,7 @@ const GestionModelos: React.FC = () => {
       {/* SELECT MARCA */}
       <div className="mb-6">
         <label className="text-sm text-neutral-700 block mb-1">Marca</label>
-        <select
+        <Lista
           value={marcaSeleccionada}
           onChange={(e) =>
             setMarcaSeleccionada(
@@ -131,7 +133,7 @@ const GestionModelos: React.FC = () => {
               {m.nombre}
             </option>
           ))}
-        </select>
+        </Lista>
       </div>
 
       {/* FORM */}

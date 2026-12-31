@@ -1,5 +1,6 @@
 import React from "react";
 
+import ControlesVideo from "../../propios/ControlesVideo";
 import { esAfiche, esVideo } from "../../utils/publicacionVista";
 
 interface Props {
@@ -22,17 +23,19 @@ const MediaPublicacion: React.FC<Props> = ({
   controles = false,
 }) =>
   esVideo(url) ? (
-    <video
-      src={url}
-      poster={poster || undefined}
-      muted
-      loop
-      playsInline
-      autoPlay={reproducir}
-      controls={controles}
-      preload="metadata"
-      aria-label={alt}
-    />
+    <>
+      <video
+        src={url}
+        poster={poster || undefined}
+        muted
+        loop
+        playsInline
+        autoPlay={reproducir}
+        preload="metadata"
+        aria-label={alt}
+      />
+      {controles && <ControlesVideo />}
+    </>
   ) : (
     <img
       src={miniatura || url}

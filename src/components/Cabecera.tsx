@@ -5,6 +5,7 @@ import type { Categoria } from "../types/categoria";
 import { iconoDeCategoria } from "../utils/publicacionVista";
 import Icono from "./marketplace/Icono";
 import BotonTema from "../components/tema/BotonTema";
+import Lista from "../propios/Lista";
 
 interface CabeceraProps {
   busqueda: string;
@@ -138,7 +139,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
 
               <label>
                 <span>Categoría</span>
-                <select
+                <Lista
                   value={categoriaSeleccionada?.id ?? 0}
                   onChange={(e) => {
                     const elegida = categorias.find(
@@ -149,11 +150,15 @@ const Cabecera: React.FC<CabeceraProps> = ({
                   }}
                 >
                   {categorias.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
+                    <option
+                      key={cat.id}
+                      value={cat.id}
+                      data-icono={cat.icono}
+                    >
                       {cat.id === 0 ? "Todas" : cat.nombre}
                     </option>
                   ))}
-                </select>
+                </Lista>
               </label>
 
               <button type="submit" aria-label="Buscar">

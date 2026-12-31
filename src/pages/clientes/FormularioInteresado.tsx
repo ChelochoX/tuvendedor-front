@@ -40,6 +40,8 @@ import {
 } from "../../types/clientes";
 
 import { formatearFechaHoraServidorParaguay } from "../../utils/fechaServidor";
+import CampoArchivo from "../../propios/CampoArchivo";
+import CampoFecha from "../../propios/CampoFecha";
 
 interface Props {
   seleccionado: Interesado | null;
@@ -750,8 +752,8 @@ const FormularioInteresado: React.FC<Props> = ({
                 <label className="space-y-1">
                   <span className="text-xs text-neutral-600">Fecha y hora</span>
 
-                  <input
-                    type="datetime-local"
+                  <CampoFecha
+                    tipo="datetime-local"
                     value={fechaSeguimiento}
                     onChange={(event) =>
                       setFechaSeguimiento(event.target.value)
@@ -1062,7 +1064,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
 
     <Campo
       label="Fecha próximo contacto"
-      type="date"
+      fecha
       value={form.fechaProximoContacto || ""}
       onChange={(value) =>
         setForm((actual) => ({
@@ -1130,9 +1132,8 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
     <div className="sm:col-span-2">
       <label className="text-xs text-neutral-600">Archivo de conversación</label>
 
-      <input
-        ref={fileInputRef}
-        type="file"
+      <CampoArchivo
+        inputRef={fileInputRef}
         accept=".pdf,image/*"
         onChange={(event) =>
           setForm((actual) => ({
@@ -1140,7 +1141,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
             archivoConversacion: event.target.files?.[0] || null,
           }))
         }
-        className="mt-1 block w-full text-sm text-neutral-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-yellow-50 file:text-yellow-800 file:font-semibold"
+        className="mt-1"
       />
 
       {form.archivoUrl && (
@@ -1178,6 +1179,7 @@ interface CampoProps {
   label: string;
   value: string;
   type?: string;
+  fecha?: boolean;
   onChange: (value: string) => void;
 }
 
@@ -1185,17 +1187,27 @@ const Campo: React.FC<CampoProps> = ({
   label,
   value,
   type = "text",
+  fecha = false,
   onChange,
 }) => (
   <label className="space-y-1">
     <span className="text-xs text-neutral-600">{label}</span>
 
-    <input
-      type={type}
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
-    />
+    {fecha ? (
+      <CampoFecha
+        tipo="date"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
+      />
+    ) : (
+      <input
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
+      />
+    )}
   </label>
 );
 

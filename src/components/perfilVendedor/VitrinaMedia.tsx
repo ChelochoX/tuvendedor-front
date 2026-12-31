@@ -1,3 +1,4 @@
+import ControlesVideo from "../../propios/ControlesVideo";
 import React, { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
@@ -169,7 +170,6 @@ const VitrinaMedia: React.FC<VitrinaMediaProps> = ({
             ref={videoRef}
             src={videoSrc}
             poster={poster || undefined}
-            controls={controls}
             muted={videoMuted}
             autoPlay={autoPlay}
             loop={loop}
@@ -179,6 +179,8 @@ const VitrinaMedia: React.FC<VitrinaMediaProps> = ({
             style={{ objectFit }}
           />
         )}
+
+        {controls && <ControlesVideo key={videoSrc} />}
 
         {showVideoBadge && (
           <span className="absolute left-3 top-3 rounded-full border border-yellow-400/70 bg-black/75 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-yellow-300 shadow-lg backdrop-blur">

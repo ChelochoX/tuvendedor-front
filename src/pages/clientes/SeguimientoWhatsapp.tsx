@@ -52,6 +52,9 @@ import type {
 import "./SeguimientoWhatsapp.css";
 import BotonVolverPanel from "./components/BotonVolverPanel";
 import SeguimientoInmobiliario from "./SeguimientoInmobiliario";
+import Lista from "../../propios/Lista";
+import CampoFecha from "../../propios/CampoFecha";
+import { confirmar } from "../../propios/avisos";
 
 type Pestana = "config" | "cola" | "prueba";
 type Aviso = { tipo: "error" | "success"; texto: string };
@@ -280,7 +283,7 @@ const SeguimientoWhatsapp: React.FC = () => {
     if (
       config.activo &&
       config.modoEnvio === "ACTIVO" &&
-      !window.confirm(
+      !await confirmar(
         "PRODUCCIÓN REAL: al guardar con el motor encendido, Panambí puede enviar WhatsApp a clientes elegibles según las fechas programadas. ¿Confirmás?",
       )
     )
@@ -332,7 +335,7 @@ const SeguimientoWhatsapp: React.FC = () => {
     }
     if (
       config.modoEnvio === "ACTIVO" &&
-      !window.confirm(
+      !await confirmar(
         "REVISIÓN MANUAL EN PRODUCCIÓN: puede enviar AHORA un WhatsApp real si existe un seguimiento vencido y elegible. No reinicia pasos ni adelanta fechas. ¿Ejecutar?",
       )
     )
@@ -397,7 +400,7 @@ const SeguimientoWhatsapp: React.FC = () => {
     if (
       !origenPrueba ||
       !pruebaPermitida ||
-      !window.confirm(
+      !await confirmar(
         `Se utilizarán datos REALES de ${origenPrueba.cliente} (${origenPrueba.productoInteres}), pero se enviarán hasta 3 mensajes SOLO al ${telefonoPrueba}. ¿Confirmás?`,
       )
     )
@@ -648,7 +651,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                       <div className="sw-settings-grid">
                         <label className="sw-field sw-field-wide">
                           Modo de envío
-                          <select
+                          <Lista
                             value={config.modoEnvio}
                             onChange={(e) =>
                               cambiar(
@@ -663,12 +666,12 @@ const SeguimientoWhatsapp: React.FC = () => {
                             <option value="ACTIVO">
                               Producción (envía WhatsApp)
                             </option>
-                          </select>
+                          </Lista>
                         </label>
                         <label className="sw-field">
                           Desde (horario)
-                          <input
-                            type="time"
+                          <CampoFecha
+                            tipo="time"
                             value={hora(config.horaInicio)}
                             onChange={(e) =>
                               cambiar("horaInicio", e.target.value)
@@ -677,8 +680,8 @@ const SeguimientoWhatsapp: React.FC = () => {
                         </label>
                         <label className="sw-field">
                           Hasta (horario)
-                          <input
-                            type="time"
+                          <CampoFecha
+                            tipo="time"
                             value={hora(config.horaFin)}
                             onChange={(e) => cambiar("horaFin", e.target.value)}
                           />
@@ -687,8 +690,8 @@ const SeguimientoWhatsapp: React.FC = () => {
                           <span>
                             Conversaciones desde <CalendarDays size={14} />
                           </span>
-                          <input
-                            type="date"
+                          <CampoFecha
+                            tipo="date"
                             value={fechaLocal(config.fechaDesdeElegibilidad)}
                             onChange={(e) =>
                               cambiar(
@@ -829,7 +832,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                             </label>
                             <label className="sw-field">
                               Unidad
-                              <select
+                              <Lista
                                 value={paso.demoraUnidad}
                                 onChange={(e) =>
                                   cambiarPaso(
@@ -842,7 +845,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                                 <option value="MINUTO">Minutos</option>
                                 <option value="HORA">Horas</option>
                                 <option value="DIA">Días</option>
-                              </select>
+                              </Lista>
                             </label>
                           </div>
                           <label className="sw-field sw-message-label">
@@ -962,7 +965,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                     </label>
                     <label className="sw-filter-select">
                       <span>Estado del envío</span>
-                      <select
+                      <Lista
                         value={filtro}
                         onChange={(e) => setFiltro(e.target.value)}
                       >
@@ -978,11 +981,11 @@ const SeguimientoWhatsapp: React.FC = () => {
                             {x === "TODOS" ? "Todos los envíos" : x}
                           </option>
                         ))}
-                      </select>
+                      </Lista>
                     </label>
                     <label className="sw-filter-select">
                       <span>Etapa comercial (CRM)</span>
-                      <select
+                      <Lista
                         value={filtroEtapa}
                         onChange={(e) => setFiltroEtapa(e.target.value)}
                       >
@@ -991,7 +994,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                             {etiqueta}
                           </option>
                         ))}
-                      </select>
+                      </Lista>
                     </label>
                     <span className="sw-filter-count">
                       {crmCargando
@@ -1121,7 +1124,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                     </label>
                     <label className="sw-field">
                       Conversación real de origen
-                      <select
+                      <Lista
                         value={idEnvioPrueba ?? ""}
                         onChange={(e) =>
                           setIdEnvioPrueba(
@@ -1138,11 +1141,11 @@ const SeguimientoWhatsapp: React.FC = () => {
                             {e.numeroSeguimiento}
                           </option>
                         ))}
-                      </select>
+                      </Lista>
                     </label>
                     <label className="sw-field">
                       Intervalo entre mensajes
-                      <select
+                      <Lista
                         value={intervaloPrueba}
                         onChange={(e) =>
                           setIntervaloPrueba(Number(e.target.value))
@@ -1151,7 +1154,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                         <option value={1}>1 minuto</option>
                         <option value={5}>5 minutos</option>
                         <option value={10}>10 minutos</option>
-                      </select>
+                      </Lista>
                     </label>
                   </div>
                   <label className="sw-confirm">

@@ -1,7 +1,6 @@
 // src/pages/clientes/ListarInteresados.tsx
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import "./InteresadosScroll.css";
 
 import Swal from "sweetalert2";
 
@@ -20,6 +19,8 @@ import {
   esFechaServidorDeHoyEnParaguay,
   formatearFechaHoraServidorParaguay,
 } from "../../utils/fechaServidor";
+import Lista from "../../propios/Lista";
+import CampoFecha from "../../propios/CampoFecha";
 
 interface Props {
   seleccionado: Interesado | null;
@@ -419,7 +420,7 @@ const ListarInteresados: React.FC<Props> = ({
           <div className="mt-3 p-3 rounded-xl border border-neutral-200 bg-white grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label className="space-y-1">
               <span className="text-neutral-600">Origen</span>
-              <select
+              <Lista
                 value={borrador.origen || ""}
                 onChange={(event) =>
                   setBorrador((actual) => ({
@@ -433,12 +434,12 @@ const ListarInteresados: React.FC<Props> = ({
                 <option value="WHATSAPP">WhatsApp</option>
                 <option value="MANUAL">Manual</option>
                 <option value="MANUAL+WHATSAPP">Manual + WhatsApp</option>
-              </select>
+              </Lista>
             </label>
 
             <label className="space-y-1">
               <span className="text-neutral-600">Estado del registro</span>
-              <select
+              <Lista
                 value={borrador.estado || ""}
                 onChange={(event) =>
                   setBorrador((actual) => ({
@@ -451,13 +452,13 @@ const ListarInteresados: React.FC<Props> = ({
                 <option value="">Todos</option>
                 <option value="Activo">Activo</option>
                 <option value="Inactivo">Inactivo</option>
-              </select>
+              </Lista>
             </label>
 
             <label className="space-y-1">
               <span className="text-neutral-600">Registrado desde</span>
-              <input
-                type="date"
+              <CampoFecha
+                tipo="date"
                 value={borrador.fechaRegistroDesde || ""}
                 onChange={(event) =>
                   setBorrador((actual) => ({
@@ -471,8 +472,8 @@ const ListarInteresados: React.FC<Props> = ({
 
             <label className="space-y-1">
               <span className="text-neutral-600">Registrado hasta</span>
-              <input
-                type="date"
+              <CampoFecha
+                tipo="date"
                 value={borrador.fechaRegistroHasta || ""}
                 onChange={(event) =>
                   setBorrador((actual) => ({
@@ -683,7 +684,7 @@ const ListarInteresados: React.FC<Props> = ({
         <div className="flex items-center gap-2 text-neutral-600">
           <span>Mostrar</span>
 
-          <select
+          <Lista
             value={aplicados.registrosPorPagina}
             onChange={(event) => {
               const cantidad = Number(event.target.value);
@@ -706,7 +707,7 @@ const ListarInteresados: React.FC<Props> = ({
             <option value={10}>10</option>
             <option value={20}>20</option>
             <option value={50}>50</option>
-          </select>
+          </Lista>
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3">

@@ -3,6 +3,7 @@ import { Bike, Hash } from "lucide-react";
 
 import { obtenerModelos } from "../../../api/modelosProductoService";
 import { ModeloProducto } from "../../../types/modeloProducto";
+import Lista from "../../../propios/Lista";
 
 type Props = {
   idModeloProducto: number | null;
@@ -129,7 +130,7 @@ const PublicacionModeloMoto: React.FC<Props> = ({
           <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-600">
             Marca
           </span>
-          <select
+          <Lista
             value={idMarca ?? ""}
             onChange={(e) => cambiarMarca(e.target.value)}
             disabled={cargando}
@@ -143,14 +144,14 @@ const PublicacionModeloMoto: React.FC<Props> = ({
                 {marca.nombre}
               </option>
             ))}
-          </select>
+          </Lista>
         </label>
 
         <label className="block">
           <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-600">
             Modelo
           </span>
-          <select
+          <Lista
             value={idModeloProducto ?? ""}
             onChange={(e) => cambiarModelo(e.target.value)}
             disabled={cargando || !idMarca}
@@ -165,7 +166,7 @@ const PublicacionModeloMoto: React.FC<Props> = ({
                 {!esAuto(modelo) && ` — ${modelo.codigoReferencia}`}
               </option>
             ))}
-          </select>
+          </Lista>
         </label>
       </div>
 

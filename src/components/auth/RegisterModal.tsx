@@ -3,6 +3,7 @@ import { register, verificarUsuarioLogin } from "../../api/authService";
 import Swal from "sweetalert2";
 import { obtenerCategorias } from "../../api/publicacionesService";
 import { prepararCategoriasMarketplace } from "../../utils/categorias";
+import Lista from "../../propios/Lista";
 
 interface Props {
   open: boolean;
@@ -335,7 +336,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
           {/* Sexo */}
           <div>
             <label className="text-sm text-neutral-900">Sexo</label>
-            <select
+            <Lista
               name="sexo"
               value={(formData as any).sexo || ""}
               onChange={handleChange}
@@ -344,7 +345,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               <option value="">Seleccioná una opción</option>
               <option value="M">Masculino</option>
               <option value="F">Femenino</option>
-            </select>
+            </Lista>
           </div>
 
           {/* Checkbox vendedor */}
@@ -388,7 +389,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               {/* Rubro como SELECT dinámico */}
               <div>
                 <label className="text-sm text-neutral-900">Rubro</label>
-                <select
+                <Lista
                   name="rubro"
                   value={formData.rubro}
                   onChange={handleChange}
@@ -396,11 +397,14 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
                 >
                   <option value="">Seleccioná una categoría</option>
                   {categorias.map((cat) => (
-                    <option key={cat.id} value={cat.nombre}>
+                    <option
+                      key={cat.id}
+                      value={cat.nombre}
+                    >
                       {cat.nombre}
                     </option>
                   ))}
-                </select>
+                </Lista>
               </div>
             </>
           )}

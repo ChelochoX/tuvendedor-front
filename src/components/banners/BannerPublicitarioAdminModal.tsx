@@ -20,6 +20,8 @@ import {
   type BannerUbicacion,
   type ConfiguracionBannersPublicitarios,
 } from "../../types/bannerPublicitario";
+import Lista from "../../propios/Lista";
+import CampoFecha from "../../propios/CampoFecha";
 
 interface Props {
   abierto: boolean;
@@ -656,15 +658,6 @@ export default function BannerPublicitarioAdminModal({
           bg-white
           text-neutral-900
           shadow-2xl
-          [scrollbar-width:thin]
-          [scrollbar-color:#facc15_rgba(255,255,255,0.08)]
-          [&::-webkit-scrollbar]:w-2
-          [&::-webkit-scrollbar-track]:rounded-full
-          [&::-webkit-scrollbar-track]:bg-neutral-100
-          [&::-webkit-scrollbar-thumb]:rounded-full
-          [&::-webkit-scrollbar-thumb]:bg-yellow-400
-          [&::-webkit-scrollbar-thumb:hover]:bg-yellow-300
-          [&::-webkit-scrollbar-button]:hidden
         "
       >
         <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-neutral-200 bg-white px-5 py-4">
@@ -799,7 +792,7 @@ export default function BannerPublicitarioAdminModal({
             <div>
               <label className="text-sm font-semibold">Ubicación</label>
 
-              <select
+              <Lista
                 value={valores.ubicacion}
                 onChange={(event) =>
                   actualizarValor(
@@ -819,7 +812,7 @@ export default function BannerPublicitarioAdminModal({
                     {ubicacion}
                   </option>
                 ))}
-              </select>
+              </Lista>
             </div>
 
             <CampoNumero
@@ -932,7 +925,7 @@ export default function BannerPublicitarioAdminModal({
             <div>
               <label className="text-sm font-semibold">Tipo de destino</label>
 
-              <select
+              <Lista
                 value={valores.tipoDestino}
                 onChange={(event) => {
                   const nuevoTipo = event.target.value as BannerTipoDestino;
@@ -964,7 +957,7 @@ export default function BannerPublicitarioAdminModal({
                     {tipo}
                   </option>
                 ))}
-              </select>
+              </Lista>
             </div>
 
             <div>
@@ -1089,8 +1082,8 @@ export default function BannerPublicitarioAdminModal({
             <div>
               <label className="text-sm font-semibold">Inicio</label>
 
-              <input
-                type="datetime-local"
+              <CampoFecha
+                tipo="datetime-local"
                 value={valores.fechaInicio}
                 onChange={(event) =>
                   actualizarValor("fechaInicio", event.target.value)
@@ -1103,8 +1096,8 @@ export default function BannerPublicitarioAdminModal({
             <div>
               <label className="text-sm font-semibold">Finalización</label>
 
-              <input
-                type="datetime-local"
+              <CampoFecha
+                tipo="datetime-local"
                 value={valores.fechaFin}
                 onChange={(event) =>
                   actualizarValor("fechaFin", event.target.value)
@@ -1117,7 +1110,7 @@ export default function BannerPublicitarioAdminModal({
             <div>
               <label className="text-sm font-semibold">Estado</label>
 
-              <select
+              <Lista
                 value={valores.estado}
                 onChange={(event) =>
                   actualizarValor("estado", event.target.value as BannerEstado)
@@ -1134,7 +1127,7 @@ export default function BannerPublicitarioAdminModal({
                     {estado}
                   </option>
                 ))}
-              </select>
+              </Lista>
             </div>
           </div>
 

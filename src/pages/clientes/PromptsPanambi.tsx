@@ -27,6 +27,9 @@ import {
   type PromptCatalogo,
   type PromptVersion,
 } from "../../api/promptsPanambiService";
+import CampoArchivo from "../../propios/CampoArchivo";
+import Lista from "../../propios/Lista";
+import { confirmar } from "../../propios/avisos";
 
 type Filtro = "TODOS" | "EDITOR" | "LEGADO" | "PREDETERMINADO";
 type Orden = "TITULO" | "CODIGO";
@@ -172,18 +175,18 @@ const EditorInm = ({ value, onChange, disabled }: { value: string; onChange: (s:
   const guardar = (x: FlujoInm) => onChange(JSON.stringify(x));
   const cambiar = (x: Partial<NodoInm>) => { if (nodo) guardar({ ...flujo, nodos: flujo.nodos.map(n => n.id === nodo.id ? {...n, ...x} : n) }); };
   const clase = "w-full rounded-lg bg-white border border-neutral-200 p-2 text-sm text-neutral-900";
-  const destino = (v: string, fn: (s:string)=>void) => <select className={clase} value={v} onChange={e=>fn(e.target.value)}><option value="">Seleccionar etapa</option>{flujo.nodos.map(n=><option key={n.id} value={n.id}>{n.titulo || n.id}</option>)}</select>;
+  const destino = (v: string, fn: (s:string)=>void) => <Lista className={clase} value={v} onChange={e=>fn(e.target.value)}><option value="">Seleccionar etapa</option>{flujo.nodos.map(n=><option key={n.id} value={n.id}>{n.titulo || n.id}</option>)}</Lista>;
   const mover = (i:number, d:number) => { const a = [...nodo.opciones]; [a[i], a[i+d]] = [a[i+d], a[i]]; cambiar({opciones:a}); };
   const opcion = (i:number, x:Partial<OpcionInm>) => cambiar({opciones:nodo.opciones.map((o,j)=>i===j?{...o,...x}:o)});
   return <fieldset disabled={disabled} className="space-y-3">
-    <label className="block text-sm">Cargar configuración inicial (opcional)<input type="file" accept=".json,application/json" className="block mt-2 text-xs" onChange={async e=>{ const file=e.target.files?.[0]; if(!file)return; try { const x=JSON.parse(await file.text()); if(!Array.isArray(x.nodos)||typeof x.inicio!=="string"||typeof x.inactivo!=="string"||x.nodos.some((n:NodoInm)=>!Array.isArray(n.opciones)||typeof n.mensaje!=="string"||typeof n.id!=="string"))throw Error(); guardar(x); setSeleccion(x.inicio); setError(""); } catch {setError("Archivo de configuración inválido.");} e.target.value=""; }}/></label>
+    <label className="block text-sm">Cargar configuración inicial (opcional)<CampoArchivo accept=".json,application/json" className="mt-2" onChange={async e=>{ const file=e.target.files?.[0]; if(!file)return; try { const x=JSON.parse(await file.text()); if(!Array.isArray(x.nodos)||typeof x.inicio!=="string"||typeof x.inactivo!=="string"||x.nodos.some((n:NodoInm)=>!Array.isArray(n.opciones)||typeof n.mensaje!=="string"||typeof n.id!=="string"))throw Error(); guardar(x); setSeleccion(x.inicio); setError(""); } catch {setError("Archivo de configuración inválido.");} e.target.value=""; }}/></label>
     {error && <p className="text-red-700">{error}</p>}
     <label className="block text-sm">Etapa inicial{destino(flujo.inicio,v=>guardar({...flujo,inicio:v}))}</label>
     <label className="block text-sm">Mensaje si la publicación ya no está activa<textarea className={clase} rows={2} value={flujo.inactivo} onChange={e=>guardar({...flujo,inactivo:e.target.value})}/></label>
     <div className="flex flex-wrap gap-2">{flujo.nodos.map(n=><button type="button" key={n.id} className={`rounded-lg border p-2 text-xs ${nodo?.id===n.id?"border-neutral-300 text-[#7a5a00]":"border-neutral-200"}`} onClick={()=>setSeleccion(n.id)}>{n.titulo||n.id}</button>)}<button type="button" className="border border-neutral-200 rounded-lg p-2 text-xs" onClick={()=>{let i=1;while(flujo.nodos.some(n=>n.id===`e${i}`))i++;const id=`e${i}`;guardar({...flujo,inicio:flujo.inicio||id,nodos:[...flujo.nodos,{id,titulo:"Nueva etapa",mensaje:"",invalido:"",accion:"MENU",siguiente:"",sinDato:"",opciones:[]}]});setSeleccion(id);}}>+ Agregar etapa</button></div>
     {nodo && <div className="space-y-3 border border-neutral-200 rounded-xl p-3">
       <label className="block text-sm">Nombre de etapa<input className={clase} value={nodo.titulo} onChange={e=>cambiar({titulo:e.target.value})}/></label>
-      <label className="block text-sm">Qué hace esta etapa<select className={clase} value={nodo.accion} onChange={e=>cambiar({accion:e.target.value, opciones:["HUMANO","FIN"].includes(e.target.value)?[]:nodo.opciones})}>{accionesInm.map(([a,t])=><option key={a} value={a}>{t}</option>)}</select></label>
+      <label className="block text-sm">Qué hace esta etapa<Lista className={clase} value={nodo.accion} onChange={e=>cambiar({accion:e.target.value, opciones:["HUMANO","FIN"].includes(e.target.value)?[]:nodo.opciones})}>{accionesInm.map(([a,t])=><option key={a} value={a}>{t}</option>)}</Lista></label>
       <label className="block text-sm">Mensaje al cliente<textarea className={clase} rows={4} value={nodo.mensaje} onChange={e=>cambiar({mensaje:e.target.value})}/></label>
       <div className="flex flex-wrap gap-1">{["NOMBRE","PRECIO","MEDIDAS","UBICACION","URL","PREFERENCIA"].map(v=><button type="button" key={v} className="border border-neutral-200 rounded px-2 py-1 text-xs" onClick={()=>cambiar({mensaje:nodo.mensaje+" {"+v+"}"})}>+ {v}</button>)}</div>
       {["PRECIO","MEDIDAS","UBICACION","FOTOS"].includes(nodo.accion)&&<label className="block text-sm">Mensaje cuando falta el dato<textarea className={clase} value={nodo.sinDato} onChange={e=>cambiar({sinDato:e.target.value})}/></label>}
@@ -191,7 +194,7 @@ const EditorInm = ({ value, onChange, disabled }: { value: string; onChange: (s:
       {nodo.accion==="CAPTURAR"&&<label className="block text-sm">Después de recibir día u horario{destino(nodo.siguiente,v=>cambiar({siguiente:v}))}</label>}
       {!["HUMANO","FIN"].includes(nodo.accion)&&<div className="space-y-2">{nodo.opciones.map((o,i)=><div key={i} className="rounded border border-neutral-200 p-2 space-y-2"><div className="flex gap-3 items-center"><strong>Opción {i+1}</strong><button type="button" disabled={i===0} onClick={()=>mover(i,-1)}>↑</button><button type="button" disabled={i===nodo.opciones.length-1} onClick={()=>mover(i,1)}>↓</button><button type="button" className="text-red-700" onClick={()=>cambiar({opciones:nodo.opciones.filter((_,j)=>i!==j)})}>Eliminar</button></div><input className={clase} placeholder="Texto visible" value={o.texto} onChange={e=>opcion(i,{texto:e.target.value})}/><label className="block text-xs">Continuar en{destino(o.destino,v=>opcion(i,{destino:v}))}</label><label className="block text-xs">Frases equivalentes (una por línea, opcional)<textarea className={clase} rows={2} value={o.alias} onChange={e=>opcion(i,{alias:e.target.value})}/></label></div>)}<button type="button" disabled={nodo.opciones.length>=9} className="border rounded p-2 text-sm" onClick={()=>cambiar({opciones:[...nodo.opciones,{texto:"",destino:"",alias:""}]})}>+ Agregar opción</button></div>}
       <div className="bg-white rounded-lg p-3 text-sm whitespace-pre-wrap"><strong>Vista previa</strong>{"\n\n"}{nodo.mensaje}{nodo.opciones.map((o,i)=>`\n${i+1}. ${o.texto}`).join("")}</div>
-      <button type="button" className="text-red-700 text-sm" onClick={()=>{if(window.confirm("¿Eliminar esta etapa? Revisá los destinos que la utilizaban.")){guardar({...flujo,nodos:flujo.nodos.filter(n=>n.id!==nodo.id),inicio:flujo.inicio===nodo.id?"":flujo.inicio});setSeleccion("");}}}>Eliminar etapa</button>
+      <button type="button" className="text-red-700 text-sm" onClick={async()=>{if(await confirmar("¿Eliminar esta etapa? Revisá los destinos que la utilizaban.")){guardar({...flujo,nodos:flujo.nodos.filter(n=>n.id!==nodo.id),inicio:flujo.inicio===nodo.id?"":flujo.inicio});setSeleccion("");}}}>Eliminar etapa</button>
     </div>}
   </fieldset>;
 };
@@ -272,11 +275,11 @@ const PromptsPanambi: React.FC = () => {
     void cargar();
   }, []);
 
-  const cerrar = (): void => {
+  const cerrar = async (): Promise<void> => {
     if (guardando) return;
     if (
       modificado &&
-      !window.confirm("Tenés cambios sin publicar. ¿Descartarlos y cerrar?")
+      !await confirmar("Tenés cambios sin publicar. ¿Descartarlos y cerrar?")
     )
       return;
     solicitudHistorialRef.current += 1;
@@ -289,7 +292,7 @@ const PromptsPanambi: React.FC = () => {
     if (guardando) return;
     if (
       modificado &&
-      !window.confirm("Tenés cambios sin publicar. ¿Descartarlos?")
+      !await confirmar("Tenés cambios sin publicar. ¿Descartarlos?")
     )
       return;
     enfoqueAnteriorRef.current =
@@ -331,7 +334,7 @@ const PromptsPanambi: React.FC = () => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        cerrar();
+        void cerrar();
       }
       // Evitar que el foco abandone accidentalmente el diálogo con Tab.
       if (event.key === "Tab" && dialogoRef.current) {
@@ -364,7 +367,7 @@ const PromptsPanambi: React.FC = () => {
     if (guardando) return;
     if (
       modificado &&
-      !window.confirm("Tenés cambios sin publicar. ¿Descartarlos y actualizar?")
+      !await confirmar("Tenés cambios sin publicar. ¿Descartarlos y actualizar?")
     )
       return;
     setAviso("");
@@ -390,7 +393,7 @@ const PromptsPanambi: React.FC = () => {
   const publicar = async (): Promise<void> => {
     if (!actual || !modificado || !borrador.trim() || guardando) return;
     if (
-      !window.confirm(
+      !await confirmar(
         `¿Publicar los cambios de «${actual.titulo}»? Se utilizarán en los próximos mensajes.`,
       )
     )
@@ -421,13 +424,13 @@ const PromptsPanambi: React.FC = () => {
     if (!actual || guardando) return;
     if (
       modificado &&
-      !window.confirm(
+      !await confirmar(
         "Tenés cambios sin publicar. ¿Descartarlos para restaurar una versión anterior?",
       )
     )
       return;
     if (
-      !window.confirm(
+      !await confirmar(
         `¿Restaurar la versión ${version} de «${actual.titulo}»? Se publicará como una nueva versión.`,
       )
     )
@@ -566,7 +569,7 @@ const PromptsPanambi: React.FC = () => {
               <label className="sr-only" htmlFor="orden-prompts">
                 Ordenar plantillas
               </label>
-              <select
+              <Lista
                 id="orden-prompts"
                 value={orden}
                 onChange={(e) => setOrden(e.target.value as Orden)}
@@ -574,7 +577,7 @@ const PromptsPanambi: React.FC = () => {
               >
                 <option value="TITULO">Nombre A–Z</option>
                 <option value="CODIGO">Código A–Z</option>
-              </select>
+              </Lista>
             </div>
           </div>
 

@@ -1,3 +1,5 @@
+import { avisar } from "../propios/avisos";
+
 export const limpiarTelefonoWhatsapp = (telefono?: string | null): string => {
   if (!telefono) return "";
 
@@ -34,7 +36,7 @@ export const abrirWhatsapp = (
   const url = construirLinkWhatsapp(telefono, mensaje);
 
   if (!url) {
-    window.alert("El vendedor no tiene WhatsApp configurado.");
+    void avisar("El vendedor no tiene WhatsApp configurado.");
     return;
   }
 

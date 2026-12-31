@@ -15,6 +15,7 @@ import {
 
 import { PreciosTable } from "./components/PreciosTable";
 import BotonTema from "../../components/tema/BotonTema";
+import Lista from "../../propios/Lista";
 
 /* =======================
    Helpers
@@ -307,7 +308,7 @@ const GestionPrecios: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
           <label className="text-sm text-neutral-700 font-medium">Marcas</label>
 
-          <select
+          <Lista
             value={marcaSeleccionada}
             onChange={(e) => setMarcaSeleccionada(e.target.value)}
             className={`
@@ -334,7 +335,7 @@ const GestionPrecios: React.FC = () => {
                 {m.nombre}
               </option>
             ))}
-          </select>
+          </Lista>
 
           {marcaSeleccionada !== "ALL" && (
             <span className="text-xs text-[#7a5a00] mt-1">

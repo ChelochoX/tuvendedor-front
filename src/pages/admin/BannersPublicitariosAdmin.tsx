@@ -612,16 +612,6 @@ export default function BannersPublicitariosAdmin() {
             <div
               className="
                 overflow-x-auto
-                [scrollbar-width:thin]
-                [scrollbar-color:#facc15_rgba(255,255,255,0.08)]
-                [&::-webkit-scrollbar]:h-2
-                [&::-webkit-scrollbar]:w-2
-                [&::-webkit-scrollbar-track]:rounded-full
-                [&::-webkit-scrollbar-track]:bg-neutral-100
-                [&::-webkit-scrollbar-thumb]:rounded-full
-                [&::-webkit-scrollbar-thumb]:bg-yellow-400
-                [&::-webkit-scrollbar-thumb:hover]:bg-yellow-300
-                [&::-webkit-scrollbar-button]:hidden
               "
             >
               <table className="tv-tarjetas w-full min-w-[1060px]">

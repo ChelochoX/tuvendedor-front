@@ -34,6 +34,7 @@ import {
   type ProspectoDrive,
   type RubroProspectos,
 } from "../../api/prospectosDriveService";
+import Lista from "../../propios/Lista";
 
 const ESTADOS: Array<{ valor: EstadoProspecto; texto: string }> = [
   { valor: "NUEVO", texto: "Nuevo" },
@@ -212,7 +213,7 @@ function ModalProspecto({
           >
             Estado del prospecto
           </label>
-          <select
+          <Lista
             id="estado-gestion"
             value={estado}
             onChange={(e) => setEstado(e.target.value as EstadoProspecto)}
@@ -228,7 +229,7 @@ function ModalProspecto({
                 {x.texto}
               </option>
             ))}
-          </select>
+          </Lista>
           <label
             htmlFor="notas-gestion"
             className="mt-4 block text-xs font-medium text-neutral-600"

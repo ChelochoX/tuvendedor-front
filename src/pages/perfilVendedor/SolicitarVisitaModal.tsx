@@ -14,6 +14,8 @@ import Swal from "sweetalert2";
 import { crearSolicitudVisita } from "../../api/solicitudesVisitaService";
 import { PublicacionPerfilVendedor } from "../../types/perfilVendedor.types";
 import { registrarMetaAngelaLeadSolicitudVisita } from "../../utils/metaPixel";
+import Lista from "../../propios/Lista";
+import CampoFecha from "../../propios/CampoFecha";
 
 interface Props {
   abierto: boolean;
@@ -92,7 +94,7 @@ const obtenerClaseCampo = (tieneError?: boolean) => {
 
 const obtenerClaseSelect = (tieneError?: boolean) => {
   const base =
-    "premium-select w-full cursor-pointer appearance-none rounded-2xl border bg-white px-4 py-3 pr-11 text-sm text-neutral-900 outline-none transition disabled:cursor-not-allowed disabled:opacity-60";
+    "premium-select w-full cursor-pointer rounded-2xl border bg-white px-4 py-3 text-sm text-neutral-900 outline-none transition disabled:cursor-not-allowed disabled:opacity-60";
 
   if (tieneError) {
     return `${base} border-red-200 focus:border-red-400 focus:ring-2 focus:ring-red-200`;
@@ -198,14 +200,6 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
     limpiarFormulario();
     onClose();
-  };
-
-  const abrirSelectorFecha = (event: React.MouseEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-
-    if (typeof input.showPicker === "function") {
-      input.showPicker();
-    }
   };
 
   const mostrarModalGuardando = () => {
@@ -437,26 +431,19 @@ const SolicitarVisitaModal: React.FC<Props> = ({
                 </span>
 
                 <div className="relative">
-                  <input
-                    type="date"
+                  <CampoFecha
+                    tipo="date"
                     min={fechaMinima}
                     value={form.fechaVisita}
-                    onClick={abrirSelectorFecha}
-                    onKeyDown={(event) => event.preventDefault()}
-                    onPaste={(event) => event.preventDefault()}
                     onChange={(event) =>
                       actualizarCampo("fechaVisita", event.target.value)
                     }
                     aria-invalid={Boolean(errors.fechaVisita)}
                     className={`${obtenerClaseCampo(
                       Boolean(errors.fechaVisita),
-                    )} cursor-pointer pr-11`}
+                    )}`}
                   />
 
-                  <CalendarDays
-                    size={17}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7a5a00]"
-                  />
                 </div>
 
                 <FieldError mensaje={errors.fechaVisita} />
@@ -469,7 +456,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
                 </span>
 
                 <div className="relative">
-                  <select
+                  <Lista
                     value={form.horaVisita}
                     onChange={(event) =>
                       actualizarCampo("horaVisita", event.target.value)
@@ -489,12 +476,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
                         {hora}
                       </option>
                     ))}
-                  </select>
+                  </Lista>
 
-                  <Clock
-                    size={17}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7a5a00]"
-                  />
                 </div>
 
                 <FieldError mensaje={errors.horaVisita} />

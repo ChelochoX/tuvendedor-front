@@ -109,71 +109,9 @@ svg {
 }
 
 /* Scroll premium general */
-.scroll-elegante::-webkit-scrollbar,
-.tv-detail-info::-webkit-scrollbar,
-.tv-detail-thumbs-scroll::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-.scroll-elegante::-webkit-scrollbar-track,
-.tv-detail-info::-webkit-scrollbar-track,
-.tv-detail-thumbs-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scroll-elegante::-webkit-scrollbar-thumb,
-.tv-detail-info::-webkit-scrollbar-thumb,
-.tv-detail-thumbs-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(214, 179, 63, 0.55);
-  border-radius: 999px;
-}
-
-.scroll-elegante::-webkit-scrollbar-thumb:hover,
-.tv-detail-info::-webkit-scrollbar-thumb:hover,
-.tv-detail-thumbs-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(214, 179, 63, 0.9);
-}
-
-.scroll-elegante,
-.tv-detail-info,
-.tv-detail-thumbs-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 179, 63, 0.55) transparent;
-}
-
 /* =========================================================
    PREMIUM FORM / CREAR PUBLICACIÓN
    ========================================================= */
-
-.premium-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #c9c9c9 transparent;
-}
-
-.premium-scroll::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-.premium-scroll::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 999px;
-}
-
-.premium-scroll::-webkit-scrollbar-thumb {
-  background: #c9c9c9;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.premium-scroll::-webkit-scrollbar-thumb:hover {
-  background: #c9c9c9;
-}
-
-.premium-scroll::-webkit-scrollbar-corner {
-  background: transparent;
-}
 
 .premium-input,
 .premium-textarea,
@@ -191,19 +129,6 @@ svg {
 .premium-textarea {
   resize: vertical;
   min-height: 110px;
-}
-
-textarea.premium-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-textarea.premium-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-textarea.premium-scroll::-webkit-scrollbar-thumb {
-  background: #c9c9c9;
-  border-radius: 999px;
 }
 
 .premium-input:focus,
@@ -1136,39 +1061,6 @@ textarea.premium-scroll::-webkit-scrollbar-thumb {
    SCROLL TEMA TU VENDEDOR
    ========================================================= */
 
-.tv-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(250, 204, 21, 0.85) rgba(255, 255, 255, 0.04);
-}
-
-.tv-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-.tv-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
-}
-
-.tv-scroll::-webkit-scrollbar-thumb {
-  background: #c9c9c9;
-  border-radius: 999px;
-  border: 2px solid rgba(9, 12, 22, 0.95);
-}
-
-.tv-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(253, 224, 71, 1),
-    rgba(250, 204, 21, 1)
-  );
-}
-
-.tv-scroll::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
 body.tv-modal-vitrina-open {
   overflow: hidden !important;
 }
@@ -1180,34 +1072,6 @@ body.tv-modal-vitrina-open {
 /* =========================================================
    SELECTOR DE CATEGORÍAS - CREAR PUBLICACIÓN
    ========================================================= */
-
-.tv-categoria-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(250, 204, 21, 0.85) rgba(255, 255, 255, 0.04);
-}
-
-.tv-categoria-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.tv-categoria-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
-}
-
-.tv-categoria-scroll::-webkit-scrollbar-thumb {
-  background: #c9c9c9;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.25);
-}
-
-.tv-categoria-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(253, 224, 71, 1),
-    rgba(250, 204, 21, 0.9)
-  );
-}
 
 /* =========================================================
    MODAL PREMIUM - SERVICIOS COMERCIALES
@@ -1702,7 +1566,7 @@ body.tv-modal-vitrina-open {
   .tv-tarjetas-2 td[data-col="Estado"] > * { align-self: flex-start; }
   .tv-tarjetas-2 td[data-col="Acciones"] { flex-flow: row wrap; align-items: center; gap: 4px 10px; }
   .tv-tarjetas-2 td[data-col="Acciones"]::before { flex: 0 0 100%; margin: 0; }
-  .tv-tarjetas-2 input[type="date"] { font-size: 14px; }
+  .tv-tarjetas-2 .tvp-campo[data-tipo="date"] { font-size: 14px; }
   .tv-tarjetas-2 td[colspan] { grid-column: 1 / -1; }
 
   /* Menú de gestión como tira deslizable arriba. */
@@ -1772,7 +1636,7 @@ html[data-tema="oscuro"] .swal2-popup .swal2-confirm:is([style*="255, 208, 43"],
 }
 
 /* Campos y recuadros de las ventanas de Servicios Premium. */
-html[data-tema="oscuro"] .swal2-html-container :is([style*="background:#fafafa"], [style*="background:#ffffff"], input[style], textarea[style], select[style]) {
+html[data-tema="oscuro"] .swal2-html-container :is([style*="background:#fafafa"], [style*="background:#ffffff"], input[style], textarea[style], select[style], .tvp-campo[style]) {
   border-color: #54565d !important;
   background: #26272b !important;
   color: #f2f2f3 !important;

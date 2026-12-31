@@ -364,36 +364,6 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
 
   return (
     <>
-      <style>{`
-        .vitrina-carrito-scroll {
-          scrollbar-width: thin;
-          scrollbar-color: #c9c9c9 transparent;
-        }
-
-        .vitrina-carrito-scroll::-webkit-scrollbar {
-          width: 9px;
-        }
-
-        .vitrina-carrito-scroll::-webkit-scrollbar-track {
-          background: transparent;
-          border-radius: 999px;
-        }
-
-        .vitrina-carrito-scroll::-webkit-scrollbar-thumb {
-          background: #c9c9c9;
-          border-radius: 999px;
-          border: 2px solid #ffffff;
-        }
-
-        .vitrina-carrito-scroll::-webkit-scrollbar-thumb:hover {
-          background: #9a9a9a;
-        }
-
-        .vitrina-carrito-scroll::-webkit-scrollbar-corner {
-          background: transparent;
-        }
-      `}</style>
-
       <button
         type="button"
         onClick={() => setAbierto(true)}

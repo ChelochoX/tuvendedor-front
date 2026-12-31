@@ -1,3 +1,4 @@
+import ControlesVideo from "../../../propios/ControlesVideo";
 import React from "react";
 import { CreditCard } from "lucide-react";
 import {
@@ -64,14 +65,17 @@ const PublicacionPreview: React.FC<Props> = ({
       <h3 className="mb-4 text-lg font-black text-neutral-900">Vista previa</h3>
 
       <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
-        <div className="h-56 bg-neutral-100">
+        <div className="relative h-56 bg-neutral-100">
           {principal ? (
             principal.esVideo ? (
+              <>
               <video
                 src={principal.url}
                 className="h-full w-full object-cover"
-                controls
+                playsInline
               />
+              <ControlesVideo key={principal.url} />
+              </>
             ) : (
               <img
                 src={principal.url}

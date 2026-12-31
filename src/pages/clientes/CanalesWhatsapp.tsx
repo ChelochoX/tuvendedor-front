@@ -30,6 +30,7 @@ import {
   cerrarSesionCanalWhatsapp,
 } from "../../api/canalesWhatsappService";
 import BotonTema from "../../components/tema/BotonTema";
+import { confirmar } from "../../propios/avisos";
 
 function textoError(error: unknown): string {
   const e = error as {
@@ -301,10 +302,10 @@ export default function CanalesWhatsapp() {
                   ) : (
                     <button
                       disabled={ocupado || c.operativo === false || !c.listo}
-                      onClick={() => {
+                      onClick={async () => {
                         if (
                           !c.activo &&
-                          !window.confirm(
+                          !await confirmar(
                             "¿Confirmás activar Panambí? Responderá automáticamente los mensajes entrantes de este número.",
                           )
                         )
@@ -359,9 +360,9 @@ export default function CanalesWhatsapp() {
                         <>
                           <button
                             disabled={ocupado}
-                            onClick={() => {
+                            onClick={async () => {
                               if (
-                                window.confirm(
+                                await confirmar(
                                   "¿Desconectar temporalmente este número? Se conservará la vinculación, pero dejará de recibir y responder mensajes mediante TuVendedor.",
                                 )
                               )
@@ -380,9 +381,9 @@ export default function CanalesWhatsapp() {
                           </button>
                           <button
                             disabled={ocupado}
-                            onClick={() => {
+                            onClick={async () => {
                               if (
-                                window.confirm(
+                                await confirmar(
                                   "¿Reiniciar esta conexión? Conservaremos la sesión de WhatsApp.",
                                 )
                               )
@@ -400,9 +401,9 @@ export default function CanalesWhatsapp() {
                       {c.editable && c.listo && (
                         <button
                           disabled={ocupado}
-                          onClick={() => {
+                          onClick={async () => {
                             if (
-                              window.confirm(
+                              await confirmar(
                                 `ATENCIÓN: vas a cerrar la sesión de ${c.nombre} en WhatsApp. Para volver a vincular el número necesitarás escanear un QR desde el teléfono. ¿Continuar?`,
                               )
                             ) {

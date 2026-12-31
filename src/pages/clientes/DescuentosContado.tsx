@@ -29,6 +29,7 @@ import {
   DescuentoContadoMarca,
   GuardarDescuentoContadoModeloRequest,
 } from "../../types/descuentoContadoMoto";
+import Lista from "../../propios/Lista";
 
 interface ExcepcionLocal {
   activa: boolean;
@@ -716,7 +717,7 @@ const DescuentosContado: React.FC = () => {
               Marca
             </label>
 
-            <select
+            <Lista
               value={idMarca}
               disabled={cargandoMarcas}
               onChange={(e) => {
@@ -745,7 +746,7 @@ const DescuentosContado: React.FC = () => {
                   {marca.marca}
                 </option>
               ))}
-            </select>
+            </Lista>
           </div>
 
           {cargandoConfiguracion ? (

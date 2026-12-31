@@ -28,7 +28,7 @@
 .sw-page button,
 .sw-page input,
 .sw-page textarea,
-.sw-page select {
+.sw-page .tvp-campo {
   font: inherit;
 }
 .sw-page button {
@@ -539,10 +539,10 @@
   grid-column: span 2;
 }
 .sw-field input,
-.sw-field select,
+.sw-field .tvp-campo,
 .sw-field textarea,
 .sw-filters input,
-.sw-filters select {
+.sw-filters .tvp-campo {
   width: 100%;
   min-width: 0;
   border: 1px solid #d8e1ee;
@@ -556,10 +556,10 @@
   min-height: 40px;
 }
 .sw-field input:focus,
-.sw-field select:focus,
+.sw-field .tvp-campo:focus,
 .sw-field textarea:focus,
 .sw-filters input:focus,
-.sw-filters select:focus {
+.sw-filters .tvp-campo:focus {
   border-color: #5577df;
   outline: 3px solid #dbe4ff;
 }
@@ -766,7 +766,7 @@
   font-size: 10px;
   font-weight: 800;
 }
-.sw-filter-select select {
+.sw-filter-select .tvp-campo {
   min-width: 175px;
 }
 .sw-filter-count {
@@ -1389,25 +1389,25 @@
   color: #23406c;
 }
 .sw-field input,
-.sw-field select,
+.sw-field .tvp-campo,
 .sw-field textarea,
 .sw-filters input,
-.sw-filters select {
+.sw-filters .tvp-campo {
   background: #ffffff;
   color: #1b1b1b;
   border-color: #e3e3e3;
 }
 .sw-field input:hover,
-.sw-field select:hover,
+.sw-field .tvp-campo:hover,
 .sw-filters input:hover,
-.sw-filters select:hover {
+.sw-filters .tvp-campo:hover {
   border-color: #5377a3;
 }
 .sw-field input:focus,
-.sw-field select:focus,
+.sw-field .tvp-campo:focus,
 .sw-field textarea:focus,
 .sw-filters input:focus,
-.sw-filters select:focus {
+.sw-filters .tvp-campo:focus {
   border-color: #f6c62c;
   outline: 2px solid #e6d399;
 }
@@ -1633,7 +1633,7 @@
 .sw-filters {
   flex-wrap: wrap;
 }
-.sw-filter-select select {
+.sw-filter-select .tvp-campo {
   min-width: 195px;
 }
 .sw-page table {
@@ -1869,7 +1869,7 @@
   .sw-filter-select {
     flex: 1 1 100%;
   }
-  .sw-filter-select select {
+  .sw-filter-select .tvp-campo {
     width: 100%;
   }
 }

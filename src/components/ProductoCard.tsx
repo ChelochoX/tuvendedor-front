@@ -513,13 +513,14 @@ const ProductoCard: React.FC<Props> = ({
       html: `
         <p style="color:#5f5f5f;">Elegí cuántos días querés destacar.</p>
 
-        <select id="dias" class="swal2-input" style="color:black;">
+        <select data-lista id="dias" class="swal2-input" style="color:black;">
           <option value="7">7 días</option>
           <option value="15">15 días</option>
           <option value="30">30 días</option>
         </select>
       `,
       showCancelButton: true,
+      cancelButtonText: "Cancelar",
       confirmButtonText: "Destacar",
       background: "#ffffff",
       color: "#1b1b1b",
@@ -711,11 +712,12 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
         html: `
           <p style="color:#5f5f5f;">Seleccioná la temporada:</p>
 
-          <select id="temporada" class="swal2-input" style="color:black;">
+          <select data-lista id="temporada" class="swal2-input" style="color:black;">
             ${opciones}
           </select>
         `,
         showCancelButton: true,
+      cancelButtonText: "Cancelar",
         background: "#ffffff",
         color: "#1b1b1b",
         confirmButtonText: "Activar",

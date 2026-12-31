@@ -1,5 +1,6 @@
 import React from "react";
 import { CrearPublicacionForm } from "../../../types/publicacion.types";
+import Lista from "../../../propios/Lista";
 
 interface Props {
   form: CrearPublicacionForm;
@@ -28,7 +29,7 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <select
+        <Lista
           value={inmueble.tipoOperacion}
           onChange={(e) => onCampoInmueble("tipoOperacion", e.target.value)}
           className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
@@ -37,9 +38,9 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
           <option value="Venta">Venta</option>
           <option value="Alquiler">Alquiler</option>
           <option value="Venta o alquiler">Venta o alquiler</option>
-        </select>
+        </Lista>
 
-        <select
+        <Lista
           value={inmueble.tipoPropiedad}
           onChange={(e) => onCampoInmueble("tipoPropiedad", e.target.value)}
           className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
@@ -54,7 +55,7 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
           <option value="Quinta">Quinta</option>
           <option value="Tinglado">Tinglado</option>
           <option value="Campo">Campo</option>
-        </select>
+        </Lista>
 
         <input
           value={inmueble.barrio}
@@ -63,14 +64,14 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
           placeholder="Barrio / zona"
         />
 
-        <select
+        <Lista
           value={inmueble.moneda}
           onChange={(e) => onCampoInmueble("moneda", e.target.value)}
           className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
         >
           <option value="PYG">Guaraníes</option>
           <option value="USD">Dólares</option>
-        </select>
+        </Lista>
 
         <input
           value={inmueble.superficieTerreno}

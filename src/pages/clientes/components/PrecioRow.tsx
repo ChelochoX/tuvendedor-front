@@ -3,6 +3,7 @@ import { PrecioBlock } from "types/precioProducto";
 import EditIcon from "@mui/icons-material/Edit";
 import BlockIcon from "@mui/icons-material/Block";
 import CheckIcon from "@mui/icons-material/Check";
+import CampoFecha from "../../../propios/CampoFecha";
 
 type Props = {
   tipo: "normal" | "promo";
@@ -93,8 +94,8 @@ export const PrecioRow: React.FC<Props> = ({
       {tipo === "promo" ? (
         <>
           <td data-col="Desde" className="px-2 py-1">
-            <input
-              type="date"
+            <CampoFecha
+              tipo="date"
               className="w-full bg-transparent border-b border-neutral-200"
               value={block.fechaDesde || ""}
               onChange={(e) => onChange("fechaDesde", e.target.value)}
@@ -102,8 +103,8 @@ export const PrecioRow: React.FC<Props> = ({
           </td>
 
           <td data-col="Hasta" className="px-2 py-1">
-            <input
-              type="date"
+            <CampoFecha
+              tipo="date"
               className="w-full bg-transparent border-b border-neutral-200"
               value={block.fechaHasta || ""}
               onChange={(e) => onChange("fechaHasta", e.target.value)}

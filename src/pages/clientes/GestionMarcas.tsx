@@ -4,6 +4,7 @@ import { Marca } from "types/marca";
 import { useNavigate } from "react-router-dom";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import BotonTema from "../../components/tema/BotonTema";
+import { avisar } from "../../propios/avisos";
 
 const GestionMarcas: React.FC = () => {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ const GestionMarcas: React.FC = () => {
       setEditandoId(null);
       cargarMarcas();
     } catch (e) {
-      alert("Error al guardar la marca");
+      void avisar("Error al guardar la marca");
     }
   };
 

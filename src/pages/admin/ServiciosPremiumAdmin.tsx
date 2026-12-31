@@ -52,6 +52,8 @@ import {
   TIPOS_SERVICIO_PREMIUM,
 } from "../../types/servicioPremium.types";
 import BotonTema from "../../components/tema/BotonTema";
+import Lista from "../../propios/Lista";
+import CampoFecha from "../../propios/CampoFecha";
 
 const resumenInicial: ResumenServiciosPremium = {
   solicitudesPendientes: 0,
@@ -680,7 +682,7 @@ const camposPagoHtml = `
     </div>
 
   ${renderFieldLabel("Medio de pago")}
-  <select
+  <select data-lista
     id="premium-medio"
     style="${inputStyle}"
   >
@@ -965,7 +967,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
               ${renderInfoRow("Publicación", obtenerTextoPublicacion(servicio))}
 
               ${renderFieldLabel("Modo de activación")}
-              <select
+              <select data-lista
                 id="premium-modo-especial"
                 style="${inputStyle}"
               >
@@ -983,7 +985,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 style="margin-top: 12px;"
               >
                 ${renderFieldLabel("Plan especial por días")}
-                <select
+                <select data-lista
                   id="premium-plan-especial-dias"
                   style="${inputStyle}"
                 >
@@ -1023,7 +1025,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 style="display:none; margin-top: 12px;"
               >
                 ${renderFieldLabel("Temporada comercial")}
-                <select
+                <select data-lista
                   id="premium-temporada"
                   style="${inputStyle}"
                   ${tieneTemporadas ? "" : "disabled"}
@@ -1032,7 +1034,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 </select>
 
                 ${renderFieldLabel("Plan de campaña")}
-                <select
+                <select data-lista
                   id="premium-plan-temporada"
                   style="${inputStyle}"
                   ${tieneTemporadas ? "" : "disabled"}
@@ -1152,7 +1154,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
               }
 
               ${renderFieldLabel("Plan destacado")}
-              <select
+              <select data-lista
                 id="premium-plan-destacado"
                 style="${inputStyle}"
               >
@@ -1658,7 +1660,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
               className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900 xl:col-span-2"
             />
 
-            <select
+            <Lista
               value={filtrosFormulario.tipoServicio || ""}
               onChange={(event) =>
                 setFiltrosFormulario((actual) => ({
@@ -1674,9 +1676,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 Publicación destacada
               </option>
               <option value="PUBLICACION_ESPECIAL">Publicación especial</option>
-            </select>
+            </Lista>
 
-            <select
+            <Lista
               value={filtrosFormulario.estado || ""}
               onChange={(event) =>
                 setFiltrosFormulario((actual) => ({
@@ -1693,10 +1695,10 @@ const ServiciosPremiumAdmin: React.FC = () => {
               <option value="SUSPENDIDO_PAGO">Suspendidos por pago</option>
               <option value="VENCIDO">Vencidos</option>
               <option value="CANCELADO">Cancelados</option>
-            </select>
+            </Lista>
 
-            <input
-              type="date"
+            <CampoFecha
+              tipo="date"
               value={filtrosFormulario.fechaDesde || ""}
               onChange={(event) =>
                 setFiltrosFormulario((actual) => ({
@@ -1707,8 +1709,8 @@ const ServiciosPremiumAdmin: React.FC = () => {
               className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none focus:border-neutral-900"
             />
 
-            <input
-              type="date"
+            <CampoFecha
+              tipo="date"
               value={filtrosFormulario.fechaHasta || ""}
               onChange={(event) =>
                 setFiltrosFormulario((actual) => ({
@@ -1934,7 +1936,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
+              <Lista
                 value={tamanioPagina}
                 onChange={(event) =>
                   cambiarTamanioPagina(Number(event.target.value))
@@ -1944,7 +1946,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 <option value="10">10 por página</option>
                 <option value="20">20 por página</option>
                 <option value="50">50 por página</option>
-              </select>
+              </Lista>
 
               <button
                 type="button"

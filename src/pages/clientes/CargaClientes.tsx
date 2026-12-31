@@ -28,6 +28,7 @@ import {
   InteresadosResumen,
   Seguimiento,
 } from "../../types/clientes";
+import CampoFecha from "../../propios/CampoFecha";
 
 const resumenVacio: InteresadosResumen = {
   totalActivos: 0,
@@ -179,8 +180,8 @@ const CargaClientes: React.FC = () => {
 
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="flex items-center gap-2">
-                <input
-                  type="date"
+                <CampoFecha
+                  tipo="date"
                   value={fechaSincronizacion}
                   max={fechaApiHoy()}
                   onChange={(event) =>

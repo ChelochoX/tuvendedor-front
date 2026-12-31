@@ -1711,3 +1711,73 @@ body.tv-modal-vitrina-open {
   .tv-panel-tira .tv-panel-lista h2 { display: none; }
   .tv-panel-tira .tv-panel-lista button { flex: 0 0 auto; white-space: nowrap; }
 }
+
+/* =========================================================
+   MODO OSCURO
+   Los colores de cada regla los genera postcss-oscuro.cjs. Acá queda
+   solo lo que viene escrito dentro de los componentes o de librerías.
+   ========================================================= */
+
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+}
+
+html[data-tema="oscuro"] body {
+  background-color: #161719;
+}
+
+html[data-tema="oscuro"] .swal2-popup {
+  background-color: #1e1f22 !important;
+  color: #f2f2f3 !important;
+}
+
+html[data-tema="oscuro"] .swal2-popup :is(.swal2-title, .swal2-html-container) {
+  color: inherit;
+}
+
+html[data-tema="oscuro"] .swal2-popup :is(.swal2-input, .swal2-textarea, .swal2-select) {
+  border-color: #54565d !important;
+  background: #161719 !important;
+  color: #f2f2f3 !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container [style*="color:#1b1b1b"] {
+  color: #f2f2f3 !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container :is([style*="#5f5f5f"], [style*="#444444"]) {
+  color: #b3b5bb !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container :is([style*="color: #7a5a00"], [style*="color:#7a5a00"]) {
+  color: #f2cc4d !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container [style*="border-radius:16px"][style*="background"] {
+  border-color: #3a3c42 !important;
+  background: #26272b !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container [style*="color:#86198f"] {
+  color: #f0abfc !important;
+}
+
+/* Sobre amarillo, el texto sigue oscuro. */
+html[data-tema="oscuro"] :is(.bg-yellow-400, .bg-yellow-300, .bg-amber-400, .hover\:bg-yellow-400:hover, .hover\:bg-yellow-300:hover):not(:disabled) {
+  color: #141414;
+}
+
+html[data-tema="oscuro"] .swal2-popup .swal2-confirm:is([style*="255, 208, 43"], [style*="#ffd02b"], [class*="bg-yellow-400"]) {
+  color: #141414 !important;
+}
+
+/* Campos y recuadros de las ventanas de Servicios Premium. */
+html[data-tema="oscuro"] .swal2-html-container :is([style*="background:#fafafa"], [style*="background:#ffffff"], input[style], textarea[style], select[style]) {
+  border-color: #54565d !important;
+  background: #26272b !important;
+  color: #f2f2f3 !important;
+}
+
+html[data-tema="oscuro"] .swal2-html-container [style*="color: #1b1b1b"] {
+  color: #f2f2f3 !important;
+}

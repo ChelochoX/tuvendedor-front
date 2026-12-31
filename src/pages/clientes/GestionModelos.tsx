@@ -10,6 +10,7 @@ import {
   ModeloProducto,
   CrearModeloProductoRequest,
 } from "types/modeloProducto";
+import BotonTema from "../../components/tema/BotonTema";
 
 const GestionModelos: React.FC = () => {
   const navigate = useNavigate();
@@ -97,6 +98,7 @@ const GestionModelos: React.FC = () => {
           Gestión de Modelos
         </h1>
 
+        <div className="flex items-center gap-3">
         <button
           onClick={() => navigate("/clientes/dashboard")}
           className="flex items-center gap-2 px-4 py-2 rounded-full
@@ -106,6 +108,8 @@ const GestionModelos: React.FC = () => {
           <ArrowBackIcon fontSize="small" />
           Volver al Dashboard
         </button>
+        <BotonTema />
+        </div>
       </div>
 
       {/* SELECT MARCA */}

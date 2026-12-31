@@ -278,7 +278,7 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                 <span
                   className={[
                     "rounded-full px-2 py-0.5 text-[10px]",
-                    activo ? "bg-white" : "bg-white text-neutral-600",
+                    activo ? "bg-white text-neutral-900" : "bg-white text-neutral-600",
                   ].join(" ")}
                 >
                   {categoria.cantidad}

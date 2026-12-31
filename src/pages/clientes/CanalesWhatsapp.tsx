@@ -29,6 +29,7 @@ import {
   configurarConexionCanalWhatsapp,
   cerrarSesionCanalWhatsapp,
 } from "../../api/canalesWhatsappService";
+import BotonTema from "../../components/tema/BotonTema";
 
 function textoError(error: unknown): string {
   const e = error as {
@@ -152,12 +153,15 @@ export default function CanalesWhatsapp() {
       <main className="w-full min-w-0 max-w-7xl mx-auto p-4 pb-24 md:p-8 space-y-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
             <button
               onClick={() => navegar("/clientes/dashboard")}
-              className="mb-3 flex items-center gap-2 text-sm text-neutral-600 hover:text-neutral-900"
+              className="flex items-center gap-2 text-sm text-neutral-600 hover:text-neutral-900"
             >
               <ArrowLeft size={16} /> Panel de clientes
             </button>
+            <BotonTema />
+            </div>
             <div className="flex items-center gap-3">
               <span className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-3 text-[#7a5a00]">
                 <MessageCircle size={26} />

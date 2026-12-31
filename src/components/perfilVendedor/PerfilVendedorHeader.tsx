@@ -15,6 +15,7 @@ import {
   limpiarTelefonoWhatsapp,
 } from "../../utils/whatsappShare";
 import PortadaPredeterminada from "./PortadaPredeterminada";
+import BotonTema from "../../components/tema/BotonTema";
 
 interface Props {
   perfil: PerfilPublicoVendedor;
@@ -82,12 +83,15 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
             Tu Vendedor Premium
           </span>
 
-          {perfil.esPremium && (
-            <span className="hidden items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-4 py-2 text-xs font-bold text-[#7a5a00] shadow-sm sm:flex">
-              <Star size={14} />
-              Premium
-            </span>
-          )}
+          <div className="flex items-center gap-3">
+            {perfil.esPremium && (
+              <span className="hidden items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-4 py-2 text-xs font-bold text-[#7a5a00] shadow-sm sm:flex">
+                <Star size={14} />
+                Premium
+              </span>
+            )}
+            <BotonTema />
+          </div>
         </div>
 
         <div className="grid gap-7 lg:grid-cols-[230px_1fr_330px] lg:items-start">

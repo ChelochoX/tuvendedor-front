@@ -382,7 +382,7 @@ const ListarInteresados: React.FC<Props> = ({
               aplicados.soloSinRespuesta === item.sinRespuesta &&
               aplicados.estadoConsulta === item.valor;
             const claseActiva: Record<string, string> = {
-              yellow: "bg-yellow-400 border-yellow-400 text-neutral-900",
+              yellow: "bg-yellow-400 border-yellow-400 text-black",
               red: "bg-red-400 border-red-400 text-neutral-900",
               emerald: "bg-emerald-400 border-emerald-400 text-neutral-900",
               sky: "bg-sky-400 border-sky-400 text-neutral-900",

@@ -51,6 +51,7 @@ import {
   ServicioPremium,
   TIPOS_SERVICIO_PREMIUM,
 } from "../../types/servicioPremium.types";
+import BotonTema from "../../components/tema/BotonTema";
 
 const resumenInicial: ResumenServiciosPremium = {
   solicitudesPendientes: 0,
@@ -1580,14 +1581,17 @@ const ServiciosPremiumAdmin: React.FC = () => {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-[11px] font-bold transition hover:bg-yellow-400 hover:text-black"
+              className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-[11px] font-bold transition hover:bg-yellow-400 hover:text-black"
             >
               <ArrowLeft size={14} />
               Volver al marketplace
             </button>
+            <BotonTema />
+            </div>
 
             <div className="flex items-start gap-3">
               <div className="mt-1 text-[#7a5a00]">

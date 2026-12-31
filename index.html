@@ -24,6 +24,14 @@
 
     <meta charset="UTF-8" />
 
+    <!-- Modo oscuro: se aplica antes de pintar para que no parpadee -->
+    <script>
+      try {
+        if (localStorage.getItem("tuvendedor-tema") === "oscuro")
+          document.documentElement.dataset.tema = "oscuro";
+      } catch (e) {}
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>TuVendedor Marketplace</title>

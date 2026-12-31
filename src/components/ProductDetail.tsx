@@ -26,6 +26,7 @@ import MarcasPublicacion from "./marketplace/MarcasPublicacion";
 import MediaPublicacion from "./marketplace/MediaPublicacion";
 import VisorFotos from "./marketplace/VisorFotos";
 import "../styles/marketplace.css";
+import BotonTema from "../components/tema/BotonTema";
 
 interface Props {
   producto: Producto;
@@ -573,6 +574,8 @@ const ProductDetail: React.FC<Props> = ({
           >
             Ver todos los productos
           </button>
+
+          <BotonTema className="tv-tema" />
 
           <button
             type="button"

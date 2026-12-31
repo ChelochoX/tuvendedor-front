@@ -10,6 +10,7 @@ import { AVATAR_POR_DEFECTO } from "./Cabecera";
 import Icono, { NombreIcono } from "./marketplace/Icono";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
+import BotonTema from "../components/tema/BotonTema";
 
 interface Props {
   categorias: Categoria[];
@@ -200,6 +201,9 @@ const CategoriasPanel: React.FC<Props> = ({
                 )}
               </>
             )}
+
+            <h3>Apariencia</h3>
+            <BotonTema className="tv-menu-opcion" conTexto tamano={24} />
 
             <h3>Categorías</h3>
             <div className="tv-menu-categorias">

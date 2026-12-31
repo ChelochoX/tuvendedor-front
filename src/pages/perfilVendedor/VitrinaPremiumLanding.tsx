@@ -16,6 +16,7 @@ import { ADMIN_WHATSAPP } from "../../config/comercialConfig";
 import { abrirWhatsapp } from "../../utils/whatsapp";
 import { intentarRegistrarSolicitudPremium } from "../../api/serviciosPremiumService";
 import { TIPOS_SERVICIO_PREMIUM } from "../../types/servicioPremium.types";
+import BotonTema from "../../components/tema/BotonTema";
 
 interface VitrinaPremiumLandingProps {
   idVendedor?: number;
@@ -101,14 +102,17 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
   return (
     <div className="min-h-screen bg-[#f7f7f7] px-3 py-4 text-neutral-900 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-6xl">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => navigate("/")}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#fafafa] px-4 py-2 text-xs font-black text-neutral-900 transition hover:border-neutral-400 hover:bg-yellow-400 hover:text-black sm:text-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#fafafa] px-4 py-2 text-xs font-black text-neutral-900 transition hover:border-neutral-400 hover:bg-yellow-400 hover:text-black sm:text-sm"
         >
           <ArrowLeft size={16} />
           Volver al marketplace
         </button>
+        <BotonTema />
+        </div>
 
         <section className="overflow-hidden rounded-[26px] border border-[#ecd58a] bg-white shadow-sm">
           <div className="relative overflow-hidden">

@@ -14,6 +14,7 @@ import {
 } from "types/precioProducto";
 
 import { PreciosTable } from "./components/PreciosTable";
+import BotonTema from "../../components/tema/BotonTema";
 
 /* =======================
    Helpers
@@ -288,15 +289,18 @@ const GestionPrecios: React.FC = () => {
             Gestión de Precios
           </h1>
 
-          <button
-            onClick={() => navigate("/clientes/dashboard")}
-            className="flex items-center gap-2 px-4 py-2 rounded-full
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/clientes/dashboard")}
+              className="flex items-center gap-2 px-4 py-2 rounded-full
               border border-neutral-300 text-[#7a5a00]
               hover:bg-yellow-400 hover:text-black transition"
-          >
-            <ArrowBackIcon fontSize="small" />
-            Volver
-          </button>
+            >
+              <ArrowBackIcon fontSize="small" />
+              Volver
+            </button>
+            <BotonTema />
+          </div>
         </div>
 
         {/* SELECT MARCAS */}

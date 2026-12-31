@@ -3,6 +3,12 @@
 
 .tvm {
   --k: #1b1b1b;
+  --k2: #000;
+  /* Sobre amarillo o blanco fijo: no cambian con el modo oscuro. */
+  --n: #1b1b1b;
+  --n2: #1b1b1b;
+  --b: #fff;
+  --b2: #fff;
   --g: #666;
   --l: #e3e3e3;
   --y: #ffd02b;
@@ -92,7 +98,7 @@
   border-radius: 99px;
   font-weight: 700;
   background: var(--k);
-  color: #fff;
+  color: var(--b2);
   transition: transform .15s,background .15s;
   max-width: 100%;
   padding-block: 8px;
@@ -107,7 +113,7 @@
 }
 .tvm .tv-btn.tv-btn-amarillo {
   background: var(--y);
-  color: var(--k);
+  color: var(--n);
 }
 .tvm .tv-btn.tv-btn-borde {
   background: #fff;
@@ -123,7 +129,7 @@
 }
 .tvm .tv-top-barra {
   display: grid;
-  grid-template-columns: 1fr minmax(0,620px) 1fr;
+  grid-template-columns: minmax(max-content,1fr) minmax(0,620px) minmax(max-content,1fr);
   align-items: center;
   gap: 24px;
   padding-block: 14px;
@@ -196,6 +202,7 @@
   height: 46px;
   border-radius: 50%;
   background: var(--y);
+  color: var(--n);
   display: grid;
   place-items: center;
 }
@@ -300,8 +307,8 @@
 }
 .tvm .tv-temporada-slide .tv-btn {
   margin-top: 18px;
-  background: #fff;
-  color: var(--k);
+  background: var(--b);
+  color: var(--n);
 }
 .tvm .tv-temporada-slide .tv-imagen {
   position: relative;
@@ -354,6 +361,7 @@
   border-radius: 28px;
   overflow: hidden;
   background: var(--y);
+  color: var(--n);
   min-height: clamp(320px,30vw,420px);
 }
 .tvm .tv-portada>div:first-child {
@@ -518,7 +526,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--b);
   opacity: .6;
   box-shadow: 0 0 3px rgba(0,0,0,.5);
 }
@@ -648,7 +656,7 @@
 }
 .tvm mark {
   background: #ffdb5c;
-  color: inherit;
+  color: var(--n);
   border-radius: 5px;
   padding: 0 4px;
 }
@@ -716,7 +724,7 @@
     transform: scale(1.03);
   }
   .tvm .tv-btn:hover {
-    background: #000;
+    background: var(--k2);
   }
   .tvm .tv-btn.tv-btn-amarillo:hover {
     background: #ffc400;
@@ -732,7 +740,7 @@
   grid-template-columns: minmax(0,6fr) minmax(0,5fr);
   gap: 32px;
   align-items: center;
-  background: var(--k);
+  background: var(--n2);
   color: #fff;
   border-radius: 28px;
   padding: clamp(28px,4vw,56px);
@@ -854,6 +862,7 @@
 }
 .tvm .tv-btn-whatsapp {
   background: #17693a;
+  color: #fff;
 }
 .tvm .tv-vendedor {
   display: flex;
@@ -865,6 +874,7 @@
   height: 52px;
   border-radius: 50%;
   background: var(--y);
+  color: var(--n);
   display: grid;
   place-items: center;
   font: 800 20px Figtree,sans-serif;
@@ -930,7 +940,8 @@
     display: none;
   }
   .tvm .tv-top-acciones .tv-btn-borde {
-    padding-inline: 12px;
+    padding-inline: 14px;
+    min-width: 88px;
   }
   .tvm .tv-fila>* {
     flex-basis: calc((100% - 60px)/3.6);
@@ -1208,6 +1219,7 @@
   }
   .tvm .tv-tab .publicar svg {
     background: var(--y);
+    color: var(--n);
     border-radius: 50%;
     width: 32px;
     height: 32px;
@@ -1425,6 +1437,7 @@ body:has(.tvm) {
 
 .tvm .tv-menu-opcion[aria-pressed="true"] {
   background: var(--y);
+  color: var(--n);
 }
 
 .tvm .tv-menu-opcion > span:first-child {
@@ -1792,4 +1805,63 @@ body:has(.tvm) {
   .tvm .tv-fila.n1 .tv-card-datos > b {
     font-size: 22px;
   }
+}
+
+/* Botón de sol y luna */
+.tvm .tv-tema {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--l);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--k);
+}
+
+.tvm .tv-tema:hover {
+  background: #f5f5f5;
+}
+
+.tvm .tv-top-cuenta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tvm .tv-top-acciones > *,
+.tvm .tv-top .tv-avatar,
+.tvm .tv-top .tv-btn > svg,
+.tvm .tv-top-movil > .tv-logo {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .tvm .tv-top-movil {
+    gap: 8px;
+  }
+
+  .tvm .tv-top-cuenta .tv-btn {
+    gap: 6px;
+    padding-inline: 14px;
+  }
+}
+
+/* Modo oscuro: variables. El resto de los colores los pasa postcss-oscuro.cjs. */
+html[data-tema="oscuro"] .tvm {
+  --k: #f2f2f3;
+  --k2: #fff;
+  --n2: #26272b;
+  --b2: #141414;
+  --g: #b3b5bb;
+  --l: #3a3c42;
+  --ys: #3a3013;
+  background: #161719;
+  color-scheme: dark;
+}
+
+.tvm .tv-ficha-barra-acciones > :is(.tv-menu-cerrar, .tv-tema) {
+  flex: 0 0 auto;
 }

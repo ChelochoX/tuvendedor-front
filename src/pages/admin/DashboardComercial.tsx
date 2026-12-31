@@ -39,6 +39,7 @@ import type {
   ComercialDashboardSerieDiaria,
   MetricaGraficoComercial,
 } from "../../types/comercialDashboard";
+import BotonTema from "../../components/tema/BotonTema";
 
 interface TarjetaResumenProps {
   titulo: string;
@@ -1614,14 +1615,17 @@ export default function DashboardComercial() {
       <section className="mx-auto max-w-[1600px]">
         <header className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
           <div>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 print:hidden sm:text-sm"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 print:hidden sm:text-sm"
             >
               <ArrowLeft size={16} />
               Volver al marketplace
             </button>
+            <BotonTema />
+            </div>
 
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00] sm:text-xs sm:tracking-[0.18em]">
               Tu Vendedor · Métricas comerciales

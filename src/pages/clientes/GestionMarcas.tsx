@@ -3,6 +3,7 @@ import marcasService from "api/marcasService";
 import { Marca } from "types/marca";
 import { useNavigate } from "react-router-dom";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import BotonTema from "../../components/tema/BotonTema";
 
 const GestionMarcas: React.FC = () => {
   const navigate = useNavigate();
@@ -63,6 +64,7 @@ const GestionMarcas: React.FC = () => {
           Gestión de Marcas
         </h1>
 
+        <div className="flex items-center gap-3">
         <button
           onClick={() => navigate("/clientes/dashboard")}
           className="flex items-center gap-2 px-4 py-2 rounded-full
@@ -73,6 +75,8 @@ const GestionMarcas: React.FC = () => {
           <ArrowBackIcon fontSize="small" />
           Volver al Dashboard
         </button>
+        <BotonTema />
+        </div>
       </div>
 
       {/* Formulario */}

@@ -15,6 +15,7 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import { useUsuario } from "../../context/UsuarioContext";
+import BotonTema from "../../components/tema/BotonTema";
 
 const Panel: React.FC = () => {
   const navigate = useNavigate();
@@ -120,6 +121,8 @@ const Panel: React.FC = () => {
           <PercentIcon fontSize="small" />
           Descuentos contado
         </button>
+
+        <BotonTema className={itemClass("")} conTexto tamano={20} />
       </div>
 
       <div className="hidden md:block mt-4">

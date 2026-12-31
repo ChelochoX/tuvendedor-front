@@ -48,6 +48,7 @@ import {
   type ConfiguracionBannersPublicitarios,
   type ResumenBannersPublicitarios,
 } from "../../types/bannerPublicitario";
+import BotonTema from "../../components/tema/BotonTema";
 
 const RESUMEN_INICIAL: ResumenBannersPublicitarios = {
   totalBanners: 0,
@@ -494,14 +495,17 @@ export default function BannersPublicitariosAdmin() {
       <section className="mx-auto max-w-[1600px]">
         <header className="flex flex-col justify-between gap-3 md:flex-row md:items-center md:gap-4">
           <div>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 sm:text-sm"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 sm:text-sm"
             >
               <ArrowLeft size={16} />
               Volver al marketplace
             </button>
+            <BotonTema />
+            </div>
 
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00] sm:text-xs sm:tracking-[0.18em]">
               Tu Vendedor · Publicidad

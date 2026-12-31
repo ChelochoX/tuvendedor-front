@@ -4,6 +4,7 @@ import { useUsuario } from "../context/UsuarioContext";
 import type { Categoria } from "../types/categoria";
 import { iconoDeCategoria } from "../utils/publicacionVista";
 import Icono from "./marketplace/Icono";
+import BotonTema from "../components/tema/BotonTema";
 
 interface CabeceraProps {
   busqueda: string;
@@ -89,7 +90,10 @@ const Cabecera: React.FC<CabeceraProps> = ({
               >
                 {logo}
               </button>
-              {cuenta}
+              <div className="tv-top-cuenta">
+                <BotonTema className="tv-tema" />
+                {cuenta}
+              </div>
             </div>
 
             <button
@@ -167,6 +171,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
                   Publicar
                 </button>
               )}
+              <BotonTema className="tv-tema" />
               {cuenta}
             </div>
           </div>

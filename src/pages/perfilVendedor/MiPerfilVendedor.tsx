@@ -18,6 +18,7 @@ import HerramientasPremiumVitrina from "../../components/perfilVendedor/Herramie
 import GestionPublicacionesVitrina from "./GestionPublicacionesVitrina";
 import VitrinaPremiumLanding from "./VitrinaPremiumLanding";
 import PortadaPredeterminada from "../../components/perfilVendedor/PortadaPredeterminada";
+import BotonTema from "../../components/tema/BotonTema";
 
 interface MiPerfilVendedorForm {
   idVendedor?: number;
@@ -312,14 +313,17 @@ const MiPerfilVendedor: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#f7f7f7] px-3 py-4 pb-32 text-neutral-900 sm:px-6 sm:py-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          className="mb-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-xs font-bold text-neutral-900 transition hover:bg-yellow-400 hover:text-black sm:mb-5 sm:px-5 sm:text-sm"
-        >
-          <ArrowLeft size={15} />
-          Volver al marketplace
-        </button>
+        <div className="mb-4 sm:mb-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-xs font-bold text-neutral-900 transition hover:bg-yellow-400 hover:text-black sm:px-5 sm:text-sm"
+          >
+            <ArrowLeft size={15} />
+            Volver al marketplace
+          </button>
+          <BotonTema />
+        </div>
 
         <section className="overflow-hidden rounded-[26px] border border-neutral-200 bg-white shadow-sm sm:rounded-3xl">
           <div className="relative min-h-[220px] overflow-hidden sm:min-h-[255px]">

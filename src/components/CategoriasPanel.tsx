@@ -67,6 +67,11 @@ const CategoriasPanel: React.FC<Props> = ({
     }
   };
 
+  const irAMiPerfil = () => {
+    navigate("/mi-perfil");
+    onCerrarSidebar?.();
+  };
+
   const irAMiVitrinaPublica = () => {
     navigate("/clientes/perfil-vendedor");
     onCerrarSidebar?.();
@@ -130,16 +135,26 @@ const CategoriasPanel: React.FC<Props> = ({
 
           <aside className="tv-menu" role="dialog" aria-label="Menú">
             <div className="tv-menu-cabecera">
-              {usuario && (
-                <img
-                  src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
-                  alt=""
-                />
+              {usuario ? (
+                <button
+                  type="button"
+                  className="tv-menu-perfil"
+                  onClick={irAMiPerfil}
+                >
+                  <img
+                    src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
+                    alt=""
+                  />
+                  <span>
+                    <b>{usuario.nombreUsuario || "Usuario"}</b>
+                    Editar mi perfil
+                  </span>
+                </button>
+              ) : (
+                <div>
+                  <b>Menú</b>
+                </div>
               )}
-
-              <div>
-                <b>{usuario ? usuario.nombreUsuario || "Usuario" : "Menú"}</b>
-              </div>
 
               <button
                 type="button"

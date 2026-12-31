@@ -53,7 +53,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
       if (data?.parTokens?.bearerToken) {
         localStorage.setItem("token", data.parTokens.bearerToken);
         localStorage.setItem("usuario", data?.parUsuario?.nombreUsuario || "");
-        localStorage.setItem("fotoUrl", "");
+        localStorage.setItem("fotoUrl", data.parUsuario?.fotoPerfil || "");
 
         const roles = data?.parUsuario?.roles || ["Comprador"];
         const permisos = data?.parUsuario?.permisos || [];
@@ -64,7 +64,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
 
       setUsuario({
         nombreUsuario: data?.parUsuario?.nombreUsuario || "",
-        fotoUrl: undefined,
+        fotoUrl: data?.parUsuario?.fotoPerfil || undefined,
         roles: data?.parUsuario?.roles || ["Comprador"],
         permisos: data?.parUsuario?.permisos || [],
       });
@@ -120,9 +120,18 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
       if (data.esNuevo) {
         onSwitchToRegister(data.datosPrevios);
       } else {
+        const guardada = data.parUsuario?.fotoPerfil;
+        // Lo que se cambió en "Mi perfil" vale más que lo de Google. Si la
+        // foto guardada es la de Google, se usa la más reciente.
+        const fotoActual =
+          guardada == null || guardada.includes("googleusercontent.com")
+            ? fotoUrl
+            : guardada;
+        const nombreActual = data.parUsuario?.nombreUsuario || nombre;
+
         localStorage.setItem("token", data.parTokens?.bearerToken || "");
-        localStorage.setItem("usuario", nombre);
-        localStorage.setItem("fotoUrl", fotoUrl);
+        localStorage.setItem("usuario", nombreActual);
+        localStorage.setItem("fotoUrl", fotoActual);
 
         const roles = data?.parUsuario?.roles || ["Comprador"];
         const permisos = data?.parUsuario?.permisos || [];
@@ -131,8 +140,8 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
         localStorage.setItem("permisos", JSON.stringify(permisos));
 
         setUsuario({
-          nombreUsuario: nombre,
-          fotoUrl,
+          nombreUsuario: nombreActual,
+          fotoUrl: fotoActual,
           roles,
           permisos,
         });

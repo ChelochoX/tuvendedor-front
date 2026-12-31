@@ -1,0 +1,353 @@
+/* Mi perfil: foto y datos del usuario o vendedor. Usa las variables de .tvm. */
+
+.tvm.tv-perfil-pagina {
+  padding-bottom: 120px;
+  background: #f7f7f7;
+}
+html[data-tema="oscuro"] .tvm.tv-perfil-pagina {
+  background: #161719;
+}
+
+.tvm .tv-perfil-barra {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+}
+.tvm .tv-perfil-barra b {
+  flex: 1;
+  font-size: 18px;
+}
+
+.tvm .tv-perfil {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-top: 28px;
+}
+
+.tvm .tv-perfil-quien,
+.tvm .tv-perfil-tarjeta {
+  border: 1px solid var(--l);
+  border-radius: 24px;
+  background: #fff;
+  padding: 24px;
+}
+
+.tvm .tv-perfil-quien {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.tvm .tv-perfil-foto img {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 6px var(--y);
+}
+html[data-tema="oscuro"] .tvm .tv-perfil-foto img {
+  box-shadow:
+    0 0 0 4px #1e1f22,
+    0 0 0 6px var(--y);
+}
+.tvm .tv-perfil-nombre {
+  max-width: 100%;
+}
+.tvm .tv-perfil-nombre h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.tvm .tv-perfil-nombre p {
+  margin-top: 4px;
+  color: var(--g);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tvm .tv-perfil-tipo {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--ys);
+  font-size: 13px;
+  font-weight: 700;
+}
+.tvm .tv-perfil-foto-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.tvm .tv-perfil-foto-acciones .tv-btn {
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.tvm .tv-perfil-foto-acciones label:focus-within {
+  outline: 3px solid #1f5c99;
+  outline-offset: 2px;
+}
+.tvm .tv-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.tvm .tv-perfil-datos {
+  display: grid;
+  gap: 20px;
+}
+.tvm .tv-perfil-tarjeta h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+.tvm .tv-perfil-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.tvm .tv-perfil-campo {
+  display: block;
+}
+.tvm .tv-perfil-campo > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tvm .tv-perfil-campo > :is(input, .tvp-campo) {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #c9c9c9;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  outline: 0;
+  transition: border-color 0.15s;
+}
+.tvm .tv-perfil-campo > :is(input, .tvp-campo):focus {
+  border-color: var(--k);
+  box-shadow: 0 0 0 1px var(--k);
+}
+.tvm .tv-perfil-campo small {
+  display: block;
+  margin-top: 6px;
+  color: var(--g);
+  font-size: 13px;
+}
+
+.tvm .tv-perfil-enlace {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f5f5f5;
+}
+.tvm .tv-perfil-enlace > span {
+  flex: 1;
+  color: var(--g);
+  font-size: 14px;
+}
+.tvm .tv-perfil-enlace b {
+  display: block;
+  color: var(--k);
+  font-size: 16px;
+}
+
+.tvm .tv-perfil-cuenta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.tvm .tv-perfil-cuenta dt {
+  color: var(--g);
+  font-size: 14px;
+}
+.tvm .tv-perfil-cuenta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tvm .tv-perfil-nota {
+  margin-top: 14px;
+  color: var(--g);
+  font-size: 14px;
+}
+
+/* Barra que aparece solo cuando hay algo para guardar. */
+.tvm .tv-perfil-guardar {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px max(var(--gut), calc((100vw - 1040px) / 2))
+    calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--l);
+  background: #fff;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 0.2s,
+    visibility 0.2s;
+}
+.tvm .tv-perfil-guardar[data-visible] {
+  visibility: visible;
+  transform: none;
+}
+.tvm .tv-perfil-guardar p {
+  flex: 1;
+  font-weight: 600;
+}
+
+.tvm .tv-perfil-mensaje {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 90px 0;
+  text-align: center;
+}
+.tvm .tv-perfil-mensaje h1 {
+  font-size: 28px;
+}
+
+/* Acomodar la foto */
+.tvm .tv-recorte-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  padding: 16px;
+  overflow-y: auto;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.tvm .tv-recorte {
+  display: grid;
+  width: min(400px, 100%);
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+.tvm .tv-recorte > p {
+  margin-top: -8px;
+  color: var(--g);
+  font-size: 15px;
+}
+.tvm .tv-recorte-marco {
+  position: relative;
+  width: min(280px, 100%, 46vh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f0f0f0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tvm .tv-recorte-marco:active {
+  cursor: grabbing;
+}
+.tvm .tv-recorte-marco img {
+  position: absolute;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.tvm .tv-recorte-zoom {
+  display: flex;
+  gap: 12px;
+}
+.tvm .tv-recorte-zoom button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3f3f3;
+}
+.tvm .tv-recorte-zoom button:disabled {
+  opacity: 0.4;
+}
+.tvm .tv-recorte-acciones {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+.tvm .tv-recorte-acciones .tv-btn {
+  white-space: nowrap;
+  padding-inline: 12px;
+}
+
+@media (max-width: 860px) {
+  .tvm .tv-perfil {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 16px;
+  }
+  .tvm .tv-perfil-quien {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .tvm .tv-perfil-barra {
+    min-height: 60px;
+  }
+  .tvm .tv-perfil-quien,
+  .tvm .tv-perfil-tarjeta {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+  .tvm .tv-perfil-foto img {
+    width: 120px;
+    height: 120px;
+  }
+  .tvm .tv-perfil-campos,
+  .tvm .tv-perfil-cuenta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tvm .tv-perfil-guardar {
+    flex-wrap: wrap;
+  }
+  .tvm .tv-perfil-guardar p {
+    flex: 1 0 100%;
+    text-align: center;
+  }
+  .tvm .tv-perfil-guardar .tv-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvm .tv-perfil-guardar {
+    transition: none;
+  }
+}

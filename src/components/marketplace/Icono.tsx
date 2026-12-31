@@ -15,6 +15,8 @@ const TRAZOS = {
     '<path d="M4 10v4h3l9 4.500v-13L7 10zM19 9.500a4 4 0 0 1 0 5M7.5 14l1.5 5"/>',
   mas:
     '<path d="M12 5v14M5 12h14"/>',
+  menos:
+    '<path d="M5 12h14"/>',
   usuario:
     '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.500c1-4 4-5.5 7.5-5.500s6.5 1.5 7.5 5.5"/>',
   corazon:

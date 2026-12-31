@@ -162,7 +162,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 px-4 py-3 backdrop-blur-sm">
-      <div className="relative isolate w-[92%] max-w-md overflow-hidden rounded-[28px] border border-[#ecd58a] bg-white px-6 pb-6 pt-7 text-neutral-900 shadow-sm">
+      <div className="relative isolate w-[92%] max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-[28px] border border-[#ecd58a] bg-white px-6 pb-6 pt-7 text-neutral-900 shadow-sm">
         {/* Luz superior suave */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#fff6d6] via-[#fff6d6] to-transparent" />
 
@@ -208,7 +208,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
               name="usuarioLogin"
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
-              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-neutral-900 shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
             />
           </div>
 
@@ -223,7 +223,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
               name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-neutral-900 shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
             />
           </div>
 

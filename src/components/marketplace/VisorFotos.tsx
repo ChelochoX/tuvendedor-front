@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 
 import Icono from "./Icono";
 import MediaPublicacion from "./MediaPublicacion";
@@ -24,6 +24,45 @@ const VisorFotos: React.FC<Props> = ({
   onCerrar,
 }) => {
   const actual = medios[indice];
+  const inicioToque = useRef<{ x: number; y: number } | null>(null);
+  const miniaturasRef = useRef<HTMLDivElement>(null);
+
+  /* La miniatura de la foto abierta queda siempre a la vista. */
+  useEffect(() => {
+    const tira = miniaturasRef.current;
+    const boton = tira?.children[indice] as HTMLElement | undefined;
+
+    if (tira && boton) {
+      tira.scrollTo({
+        left: boton.offsetLeft - (tira.clientWidth - boton.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [indice]);
+
+  const alTocar = (e: React.TouchEvent) => {
+    const conZoom = (window.visualViewport?.scale ?? 1) > 1.05;
+
+    inicioToque.current =
+      e.touches.length === 1 && !conZoom
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+  };
+
+  const alSoltar = (e: React.TouchEvent) => {
+    const inicio = inicioToque.current;
+    inicioToque.current = null;
+
+    if (!inicio || medios.length < 2) return;
+
+    const dx = e.changedTouches[0].clientX - inicio.x;
+    const dy = e.changedTouches[0].clientY - inicio.y;
+
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+    if (dx < 0) onSiguiente();
+    else onAnterior();
+  };
 
   useEffect(() => {
     const alPresionar = (e: KeyboardEvent) => {
@@ -60,7 +99,11 @@ const VisorFotos: React.FC<Props> = ({
         </button>
       </div>
 
-      <div className="tv-visor-foto">
+      <div
+        className="tv-visor-foto"
+        onTouchStart={alTocar}
+        onTouchEnd={alSoltar}
+      >
         <MediaPublicacion
           key={actual.url}
           url={actual.url}
@@ -94,7 +137,7 @@ const VisorFotos: React.FC<Props> = ({
       </div>
 
       {medios.length > 1 && (
-        <div className="tv-visor-miniaturas">
+        <div ref={miniaturasRef} className="tv-visor-miniaturas">
           {medios.map((medio, i) => (
             <button
               key={`${medio.url}-${i}`}

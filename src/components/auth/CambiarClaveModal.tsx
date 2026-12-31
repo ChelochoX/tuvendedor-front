@@ -77,7 +77,7 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
-      <div className="bg-white p-6 rounded-3xl shadow-xl w-[90%] max-w-md text-neutral-900 relative">
+      <div className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-white p-6 rounded-3xl shadow-xl w-[90%] max-w-md text-neutral-900 relative">
         <button
           onClick={onClose}
           className="absolute top-2 right-3 text-neutral-900 text-xl"
@@ -96,7 +96,7 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
               type="text"
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -107,7 +107,7 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
               value={nuevaClave}
               onChange={(e) => setNuevaClave(e.target.value)}
               placeholder="Mínimo 6 caracteres"
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -117,7 +117,7 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
               type="password"
               value={confirmarClave}
               onChange={(e) => setConfirmarClave(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 

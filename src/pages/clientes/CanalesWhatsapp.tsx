@@ -493,7 +493,7 @@ export default function CanalesWhatsapp() {
             role="dialog"
             aria-modal="true"
             aria-label="Vincular WhatsApp"
-            className="w-full max-w-md rounded-3xl border border-[#ecd58a] bg-white p-5 shadow-sm space-y-4"
+            className="w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl border border-[#ecd58a] bg-white p-5 shadow-sm space-y-4"
           >
             <div className="flex justify-between gap-3">
               <div>

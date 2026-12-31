@@ -1094,7 +1094,7 @@ ${urlPublicacion}`;
                         media={mediaActiva}
                         alt={publicacion.titulo}
                         className="h-full w-full"
-                        objectFit="cover"
+                        objectFit="contain"
                         controls
                         muted
                         showVideoBadge

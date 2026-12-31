@@ -233,7 +233,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="nombreUsuario"
               value={formData.nombreUsuario}
               onChange={handleNombreChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -247,7 +247,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               value={formData.usuarioLogin}
               onChange={handleUsuarioChange}
               onBlur={handleUsuarioBlur}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
             {checkingUsuario && (
               <p className="text-[#7a5a00] text-xs mt-1">
@@ -270,7 +270,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -284,7 +284,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
                 autoComplete="new-password" // 👈 Chrome entiende que es una nueva clave, no la guardada
                 value={formData.clave}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900 pr-10"
+                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900 pr-10"
               />
               <button
                 type="button"
@@ -304,7 +304,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="telefono"
               value={formData.telefono}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -316,7 +316,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="ciudad"
               value={formData.ciudad}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -328,7 +328,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="direccion"
               value={formData.direccion}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -339,7 +339,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               name="sexo"
               value={(formData as any).sexo || ""}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
             >
               <option value="">Seleccioná una opción</option>
               <option value="M">Masculino</option>
@@ -369,7 +369,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
                   name="nombreNegocio"
                   value={formData.nombreNegocio}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -381,7 +381,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
                   name="ruc"
                   value={formData.ruc}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -392,7 +392,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
                   name="rubro"
                   value={formData.rubro}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 outline-none focus:border-neutral-900"
                 >
                   <option value="">Seleccioná una categoría</option>
                   {categorias.map((cat) => (

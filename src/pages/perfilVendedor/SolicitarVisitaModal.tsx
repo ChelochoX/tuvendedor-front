@@ -318,7 +318,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/80 px-4 py-5 backdrop-blur-md">
-      <div className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-neutral-200 bg-white text-neutral-900 shadow-sm">
+      <div className="relative w-full max-w-xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-[2rem] border border-neutral-200 bg-white text-neutral-900 shadow-sm">
         <div className="border-b border-neutral-200 bg-gradient-to-r from-[#fff6d6] via-transparent to-emerald-50 px-5 py-5 sm:px-6">
           <button
             type="button"

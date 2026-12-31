@@ -1238,7 +1238,8 @@ const DescuentosContado: React.FC = () => {
             className="
               w-full max-w-2xl bg-white
               border border-[#ecd58a]
-              rounded-2xl shadow-sm overflow-hidden
+              rounded-2xl shadow-sm
+              max-h-[calc(100dvh-2rem)] overflow-y-auto
             "
           >
             <div

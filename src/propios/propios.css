@@ -700,7 +700,6 @@ input::-ms-reveal {
 /* Filas que se mueven con flechas o con el dedo: sin barra. */
 :is(
   .tv-rubros,
-  .tv-temporada-pista,
   .tv-fila,
   .tv-card-fotos,
   .tv-mosaico,

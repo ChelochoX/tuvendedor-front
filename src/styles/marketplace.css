@@ -235,155 +235,6 @@
   margin-left: auto;
   color: var(--k);
 }
-.tvm .tv-temporada {
-  position: relative;
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--tc);
-  color: var(--ti);
-}
-.tvm .tv-temporada-pista {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.tvm .tv-temporada-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  display: grid;
-  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
-  min-height: clamp(430px,34vw,490px);
-}
-.tvm .tv-temporada-slide .tv-texto {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 28px 28px 84px clamp(28px,4vw,60px);
-}
-.tvm .tv-temporada-slide .tv-temporada-nombre {
-  font-weight: 800;
-  font-size: clamp(38px,4.9vw,70px);
-  line-height: .95;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.tvm .tv-temporada-slide .tv-temporada-hasta {
-  font-weight: 600;
-  padding-top: 10px;
-}
-.tvm .tv-temporada-slide .tv-temporada-producto {
-  font-size: 21px;
-  font-weight: 700;
-  padding-top: 26px;
-  line-height: 1.2;
-}
-.tvm .tv-temporada-slide .tv-temporada-producto {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-.tvm .tv-temporada-detalle span {
-  display: block;
-  line-height: 1.35;
-}
-.tvm .tv-temporada-slide .tv-etiquetas-foto {
-  top: 16px;
-  left: auto;
-  right: 74px;
-  align-items: flex-end;
-}
-.tvm .tv-temporada-slide .tv-marcas {
-  top: 16px;
-  right: 16px;
-}
-.tvm .tv-temporada-slide .tv-temporada-precio {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-  line-height: 1.2;
-}
-.tvm .tv-temporada-slide .tv-btn {
-  margin-top: 18px;
-  background: var(--b);
-  color: var(--n);
-}
-.tvm .tv-temporada-slide .tv-imagen {
-  position: relative;
-  overflow: hidden;
-  border-radius: 120px 0 0 0;
-}
-.tvm .tv-temporada-slide .tv-imagen :is(img, video) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.tvm .tv-temporada-controles {
-  position: absolute;
-  left: clamp(28px,4vw,60px);
-  bottom: 22px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.tvm .tv-temporada-controles button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid currentColor;
-}
-.tvm .tv-puntos {
-  display: flex;
-  gap: 6px;
-  padding-left: 8px;
-}
-.tvm .tv-puntos i {
-  width: 8px;
-  height: 8px;
-  border-radius: 9px;
-  background: currentColor;
-  opacity: .45;
-  transition: .25s;
-}
-.tvm .tv-puntos i.activo {
-  width: 26px;
-  opacity: 1;
-}
-.tvm .tv-portada {
-  display: grid;
-  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--y);
-  color: var(--n);
-  min-height: clamp(320px,30vw,420px);
-}
-.tvm .tv-portada>div:first-child {
-  padding: 36px clamp(28px,4vw,60px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 16px;
-}
-.tvm .tv-portada .tv-imagen {
-  position: relative;
-  border-radius: 120px 0 0 0;
-  overflow: hidden;
-}
-.tvm .tv-portada .tv-imagen img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .tvm .tv-publicidad {
   flex-wrap: wrap;
   display: flex;
@@ -726,8 +577,7 @@
   .tvm .tv-btn.tv-btn-amarillo:hover {
     background: #ffc400;
   }
-  .tvm .tv-btn.tv-btn-borde:hover,
-  .tvm .tv-temporada-slide .tv-btn:hover {
+  .tvm .tv-btn.tv-btn-borde:hover {
     background: #f3f3f3;
   }
 }
@@ -910,22 +760,6 @@
   background: #f3f3f3;
 }
 @media(max-width:1100px) {
-  .tvm .tv-temporada-slide {
-    min-height: 440px;
-  }
-  .tvm .tv-temporada-slide .tv-texto {
-    padding: 22px 16px 80px 28px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-producto {
-    padding-top: 16px;
-    font-size: 19px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-precio {
-    font-size: 25px;
-  }
-  .tvm .tv-temporada-slide .tv-btn {
-    margin-top: 14px;
-  }
   .tvm .tv-vender {
     grid-template-columns: minmax(0,1fr);
   }
@@ -949,9 +783,6 @@
   .tvm .tv-ficha {
     grid-template-columns: minmax(0,1fr) 320px;
     gap: 32px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-nombre {
-    font-size: clamp(32px,4.6vw,48px);
   }
   .tvm .tv-rubros .tv-rubro-final {
     margin-left: 0;
@@ -1023,58 +854,6 @@
   .tvm main>.tv-sec:first-child {
     padding-top: 12px;
   }
-  .tvm .tv-temporada,
-  .tvm .tv-portada {
-    border-radius: 22px;
-  }
-  .tvm .tv-temporada-slide {
-    display: flex;
-    flex-direction: column-reverse;
-    min-height: 0;
-  }
-  .tvm .tv-temporada-slide .tv-imagen {
-    flex: none;
-    height: clamp(120px,calc(100svh - 590px),200px);
-    border-radius: 0 0 0 64px;
-  }
-  .tvm .tv-temporada-slide .tv-texto {
-    flex: 1;
-    justify-content: flex-start;
-    padding: 14px 20px 70px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-nombre {
-    font-size: 36px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-hasta {
-    padding-top: 6px;
-    font-size: 15px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-producto {
-    padding-top: 10px;
-    font-size: 18px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-precio {
-    font-size: 25px;
-  }
-  .tvm .tv-temporada-slide .tv-btn {
-    margin-top: 12px;
-  }
-  .tvm .tv-temporada-controles {
-    left: 20px;
-    bottom: 14px;
-  }
-  .tvm .tv-portada {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .tvm .tv-portada .tv-imagen {
-    height: 190px;
-    border-radius: 0 0 0 64px;
-  }
-  .tvm .tv-portada>div:first-child {
-    padding: 22px 20px;
-    gap: 12px;
-  }
   .tvm .tv-publicidad {
     padding: 16px 18px;
     border-radius: 18px;
@@ -1118,10 +897,6 @@
   }
   .tvm .tv-card-foto {
     border-radius: 16px;
-  }
-  .tvm .tv-card .tv-marcas {
-    top: 6px;
-    right: 6px;
   }
   .tvm .tv-card .tv-etiquetas-foto {
     top: 6px;
@@ -1174,9 +949,6 @@
   }
   .tvm .tv-vender {
     padding: 26px 18px;
-  }
-  .tvm .tv-temporada-slide .tv-temporada-nombre {
-    overflow-wrap: anywhere;
   }
   .tvm .tv-ficha {
     display: block;
@@ -1297,12 +1069,6 @@ body:has(.tvm) {
   z-index: 3;
 }
 
-.tvm .tv-temporada-slide .tv-temporada-producto {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
 
 .tvm .tv-cargando {
   display: flex;
@@ -1499,7 +1265,7 @@ body:has(.tvm) {
   background: #f3f3f3;
 }
 
-.tvm .tv-mosaico-contenedor > :is(.tv-etiquetas-foto, .tv-marcas) {
+.tvm .tv-mosaico-contenedor > .tv-etiquetas-foto {
   top: 16px;
 }
 
@@ -1929,4 +1695,472 @@ html[data-tema="oscuro"] .tvm {
 
 .tvm .tv-no-encontrado p {
   color: var(--g);
+}
+
+/* ---------- Portada: la foto es la protagonista ---------- */
+.tvm .tv-heroe {
+  /* oscuro: no */
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #141416;
+  color: #ffffff;
+}
+.tvm .tv-heroe-pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.tvm .tv-heroe-pista::-webkit-scrollbar {
+  display: none;
+}
+.tvm .tv-heroe-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  height: clamp(400px, 29vw, 580px);
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.tvm .tv-heroe-enlace,
+.tvm .tv-heroe-foto {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.tvm .tv-heroe-foto :is(img, video) {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+.tvm .tv-heroe-foto .tv-heroe-fondo {
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  filter: blur(34px) brightness(0.5) saturate(1.15);
+}
+.tvm .tv-heroe-foto :is(.tv-heroe-imagen, video) {
+  top: 0;
+  right: 0;
+  width: min(72%, calc(clamp(400px, 29vw, 580px) * 2.05));
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%);
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+.tvm .tv-heroe-foto.entera .tv-heroe-imagen {
+  top: 5%;
+  right: max(9%, 156px);
+  width: 40%;
+  height: 90%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  object-fit: contain;
+  object-position: right center;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+}
+/* Oscurece solo donde va el texto. */
+.tvm .tv-heroe-enlace::after,
+.tvm .tv-heroe-foto::after {
+  /* oscuro: no */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 14, 0.86) 0%,
+    rgba(12, 12, 14, 0.7) 32%,
+    rgba(12, 12, 14, 0) 62%
+  );
+  content: "";
+}
+.tvm .tv-heroe-enlace::after {
+  content: none;
+}
+.tvm .tv-heroe-texto {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(48%, 620px);
+  padding: 58px 0 34px clamp(64px, 5vw, 92px);
+  pointer-events: none;
+}
+.tvm .tv-heroe-texto .tv-btn {
+  pointer-events: auto;
+}
+.tvm .tv-heroe-arriba {
+  position: absolute;
+  top: 22px;
+  left: clamp(64px, 5vw, 92px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 230px);
+  pointer-events: none;
+}
+.tvm .tv-heroe-temporada {
+  overflow: hidden;
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--tc);
+  color: var(--ti);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tvm .tv-heroe-arriba .tv-etiquetas-foto {
+  position: static;
+  max-width: none;
+}
+/* La temporada ya va en su propia etiqueta. */
+.tvm .tv-heroe-arriba .tv-etiquetas-foto > span:not(.tv-etiqueta-destacada) {
+  display: none;
+}
+.tvm .tv-heroe-hasta {
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+.tvm .tv-heroe-titulo {
+  display: -webkit-box;
+  padding-top: 8px;
+  overflow: hidden;
+  font-size: clamp(26px, 2.3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.tvm .tv-heroe-precio {
+  /* oscuro: no */
+  padding-top: 10px;
+  color: #ffd02b;
+  font-size: clamp(30px, 2.7vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.tvm .tv-heroe-detalle {
+  max-width: 100%;
+  padding-top: 8px;
+  font-size: 15px;
+}
+.tvm .tv-heroe-detalle span {
+  display: block;
+  overflow: hidden;
+  line-height: 1.4;
+  opacity: 0.88;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tvm .tv-heroe-texto .tv-btn {
+  margin-top: 20px;
+  padding-inline: 26px 20px;
+  font-size: 17px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.tvm .tv-heroe-texto h1 {
+  font-size: clamp(30px, 3.1vw, 54px);
+}
+.tvm .tv-heroe-texto p {
+  padding-top: 12px;
+  font-size: 18px;
+}
+.tvm .tv-heroe-flecha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
+  width: 56px;
+  place-items: center;
+  color: var(--b);
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+.tvm .tv-heroe-flecha svg {
+  stroke-width: 1.4;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.7));
+}
+.tvm .tv-heroe-flecha:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.tvm .tv-heroe-flecha:focus-visible {
+  outline-offset: -6px;
+}
+.tvm .tv-heroe-flecha.anterior {
+  left: 0;
+}
+.tvm .tv-heroe-flecha.siguiente {
+  right: 0;
+}
+.tvm .tv-heroe-avance {
+  position: absolute;
+  bottom: 2px;
+  left: clamp(64px, 5vw, 92px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tvm .tv-heroe-avance > div {
+  display: flex;
+  gap: 5px;
+}
+.tvm .tv-heroe-avance i {
+  /* oscuro: no */
+  position: relative;
+  width: clamp(8px, calc(180px / var(--tv-cuantas, 4)), 34px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.38);
+}
+.tvm .tv-heroe-avance i.activo::after {
+  /* oscuro: no */
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  content: "";
+}
+.tvm .tv-heroe-avance i.corre::after {
+  transform-origin: left;
+  animation: tv-heroe-avance var(--tv-avance, 3s) linear both;
+}
+@keyframes tv-heroe-avance {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tvm .tv-heroe-avance button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--b);
+  opacity: 0.8;
+}
+.tvm .tv-heroe-avance button:hover {
+  opacity: 1;
+}
+.tvm .tv-heroe .tv-marcas {
+  top: 18px;
+  right: 18px;
+}
+@media (max-width: 1000px) {
+  .tvm .tv-heroe-slide {
+    height: 380px;
+  }
+}
+@media (max-width: 700px) {
+  .tvm .tv-heroe {
+    border-radius: 22px;
+  }
+  .tvm .tv-heroe-slide {
+    align-items: flex-end;
+    height: clamp(350px, 98vw, 410px);
+  }
+  .tvm .tv-heroe-foto :is(.tv-heroe-imagen, video) {
+    width: 100%;
+    height: 76%;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent);
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+  .tvm .tv-heroe-foto.entera .tv-heroe-imagen {
+    top: 54px;
+    right: 14px;
+    width: 41%;
+    height: calc(100% - 164px);
+    object-position: right center;
+  }
+  .tvm .tv-heroe-foto::after {
+    /* oscuro: no */
+    background: linear-gradient(
+      rgba(12, 12, 14, 0.12) 0%,
+      rgba(12, 12, 14, 0) 26%,
+      rgba(12, 12, 14, 0.1) 40%,
+      rgba(12, 12, 14, 0.82) 66%,
+      rgba(12, 12, 14, 0.95) 100%
+    );
+  }
+  .tvm .tv-heroe-foto.entera::after {
+    /* oscuro: no */
+    background: rgba(12, 12, 14, 0.38);
+  }
+  .tvm .tv-heroe-foto.entera .tv-heroe-imagen {
+    z-index: 1;
+  }
+  .tvm .tv-heroe-texto {
+    width: 100%;
+    padding: 0 16px 42px;
+  }
+  /* Con afiche: el texto a la izquierda y el afiche entero a la derecha. */
+  .tvm .tv-heroe-slide:has(.entera) .tv-heroe-texto {
+    height: calc(100% - 54px);
+  }
+  .tvm .tv-heroe-slide:has(.entera) .tv-heroe-texto > :not(.tv-btn) {
+    width: 54%;
+  }
+  .tvm .tv-heroe-slide:has(.entera) .tv-heroe-titulo {
+    -webkit-line-clamp: 4;
+  }
+  .tvm .tv-heroe-slide:has(.entera) .tv-heroe-precio {
+    padding-top: 8px;
+    font-size: clamp(18px, 5.6vw, 23px);
+  }
+  .tvm .tv-heroe-slide:has(.entera) .tv-btn {
+    margin-top: auto;
+  }
+  .tvm .tv-heroe-arriba {
+    top: 12px;
+    left: 12px;
+    gap: 6px;
+    max-width: calc(100% - 132px);
+  }
+  .tvm .tv-heroe-temporada {
+    padding: 5px 12px;
+    font-size: 14px;
+  }
+  .tvm .tv-heroe-arriba .tv-etiqueta-destacada {
+    padding: 7px;
+  }
+  .tvm .tv-heroe-arriba .tv-etiqueta-destacada > span {
+    display: none;
+  }
+  .tvm .tv-heroe .tv-marcas {
+    top: 8px;
+    right: 8px;
+  }
+  .tvm .tv-heroe-hasta {
+    font-size: 13px;
+  }
+  .tvm .tv-heroe-titulo {
+    padding-top: 2px;
+    font-size: 19px;
+    -webkit-line-clamp: 2;
+  }
+  .tvm .tv-heroe-precio {
+    padding-top: 3px;
+    font-size: 26px;
+  }
+  .tvm .tv-heroe-detalle {
+    padding: 2px 0 0;
+    font-size: 13px;
+  }
+  .tvm .tv-heroe-texto .tv-btn {
+    align-self: stretch;
+    margin-top: 10px;
+    min-height: 46px;
+  }
+  .tvm .tv-heroe-texto h1 {
+    font-size: 27px;
+  }
+  .tvm .tv-heroe-texto p {
+    padding-top: 6px;
+    font-size: 15px;
+  }
+  /* En celular se pasa con el dedo; las flechas quedan para el teclado. */
+  .tvm .tv-heroe-flecha:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tvm .tv-heroe-avance {
+    right: 4px;
+    bottom: 0;
+    left: 16px;
+  }
+  .tvm .tv-heroe-avance > div {
+    flex: 1;
+  }
+  .tvm .tv-heroe-avance i {
+    flex: 1;
+    width: auto;
+    max-width: 64px;
+  }
+  .tvm .tv-heroe-avance button {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Corazón y vistas: una pastilla chica, abajo de la foto ---------- */
+.tvm .tv-marcas {
+  top: auto;
+  right: 8px;
+  bottom: 8px;
+  /* El corazón queda en la esquina, lejos de donde se toca para abrir. */
+  flex-direction: row-reverse;
+  align-items: center;
+  min-width: 0;
+  padding: 0 2px 0 4px;
+}
+.tvm .tv-marcas :is(.tv-fav, .tv-marca) {
+  position: relative;
+  flex-direction: row;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px;
+}
+/* El dedo tiene más lugar que lo que se ve. */
+.tvm .tv-marcas .tv-fav::after {
+  position: absolute;
+  inset: -8px -8px -8px 0;
+  content: "";
+}
+.tvm .tv-marcas svg {
+  width: 17px;
+  height: 17px;
+}
+/* En la portada y en la ficha va arriba: abajo están el avance y las fotos. */
+.tvm :is(.tv-heroe, .tv-mosaico-contenedor) .tv-marcas {
+  bottom: auto;
+}
+.tvm .tv-mosaico-contenedor > .tv-marcas {
+  top: 16px;
+}
+@container (max-width: 210px) {
+  .tvm .tv-card .tv-marcas {
+    right: 6px;
+    bottom: 6px;
+    padding: 0 2px 0 0;
+  }
+  .tvm .tv-card .tv-marcas :is(.tv-fav, .tv-marca) {
+    gap: 3px;
+    min-height: 28px;
+    padding: 0 5px;
+  }
+  .tvm .tv-card .tv-marcas svg {
+    width: 15px;
+    height: 15px;
+  }
+  .tvm .tv-card .tv-marcas b {
+    font-size: 11px;
+  }
+}
+/* Los puntos de las fotos, debajo de las pastillas. */
+.tvm .tv-card-foto .tv-card-puntos {
+  bottom: 5px;
+}
+.tvm .tv-card :is(.tv-marcas, .tv-card-cantidad) {
+  bottom: 15px;
+}
+@container (max-width: 210px) {
+  .tvm .tv-card :is(.tv-marcas, .tv-card-cantidad) {
+    bottom: 6px;
+  }
+}
+/* En la ficha del celular no tapa el precio del afiche. */
+.tvm .tv-contador-fotos {
+  right: 16px;
+  bottom: 72px;
+  left: auto;
 }

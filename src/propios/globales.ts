@@ -49,7 +49,8 @@ const prepararAyuda = (elemento: Element | null, demora: number) => {
   if (dueno === ayudaDe) return;
   ocultarAyuda();
   const texto = dueno?.getAttribute("data-ayuda");
-  if (!dueno || !texto) return;
+  // Si el texto ya se lee ahí mismo (una tarjeta, por ejemplo), no se repite.
+  if (!dueno || !texto || dueno.textContent?.includes(texto)) return;
   ayudaDe = dueno;
   espera = window.setTimeout(() => {
     if (dueno.isConnected) ayuda = mostrarGlobo(dueno, texto);

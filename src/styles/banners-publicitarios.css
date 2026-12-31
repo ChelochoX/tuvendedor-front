@@ -74,78 +74,92 @@
   object-position: center;
 }
 
-/* Flechas */
+/* Flechas finas, como las de la portada */
 .banner-publicidad__flecha {
+  /* oscuro: no */
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   z-index: 5;
   display: flex;
-  width: 44px;
-  height: 44px;
+  width: 52px;
   align-items: center;
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #1b1b1b;
+  background: transparent;
+  color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
-  transform: translateY(-50%);
+  opacity: 0.85;
+  transition: opacity 0.15s;
 }
 
-.banner-publicidad__flecha:hover {
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.36);
+.banner-publicidad__flecha:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.banner-publicidad__flecha:focus-visible {
+  outline-offset: -6px;
 }
 
 .banner-publicidad__flecha--izquierda {
-  left: 14px;
+  left: 0;
 }
 
 .banner-publicidad__flecha--derecha {
-  right: 14px;
+  right: 0;
 }
 
 .banner-publicidad__flecha-icon {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 34px;
+  height: 34px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 1px 5px rgba(0, 0, 0, 0.55));
 }
 
-/* Indicadores */
+/* Avance: barras finas */
 .banner-publicidad__indicadores {
   position: absolute;
   right: 14px;
-  bottom: 12px;
+  bottom: 0;
   left: 14px;
-  z-index: 4;
+  z-index: 6;
   display: flex;
   justify-content: center;
-  gap: 7px;
   pointer-events: none;
 }
 
 .banner-publicidad__indicador {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
   /* oscuro: no */
-  background: #fff;
-  opacity: 0.65;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+  display: grid;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 3px;
+  place-items: center;
+  border: 0;
+  background: transparent;
   cursor: pointer;
   pointer-events: auto;
 }
 
-.banner-publicidad__indicador--activo {
-  width: 26px;
+.banner-publicidad__indicador::before {
+  /* oscuro: no */
+  width: 100%;
+  height: 3px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+  content: "";
+  opacity: 0.55;
+}
+
+.banner-publicidad__indicador--activo::before {
   opacity: 1;
 }
 
@@ -254,25 +268,12 @@
     padding-inline: 12px;
   }
 
-  /* En celular van abajo, juntas, para no tapar el centro de la imagen. */
   .banner-publicidad__flecha {
-    top: auto;
-    bottom: 10px;
-    width: 40px;
-    height: 40px;
-    transform: none;
+    width: 44px;
   }
 
-  .banner-publicidad__flecha--izquierda {
-    right: 58px;
-    left: auto;
-  }
-
-  .banner-publicidad__flecha--derecha {
-    right: 10px;
-  }
-
-  .banner-publicidad__indicadores {
-    justify-content: flex-start;
+  .banner-publicidad__flecha-icon {
+    width: 28px;
+    height: 28px;
   }
 }

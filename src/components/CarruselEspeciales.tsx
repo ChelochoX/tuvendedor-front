@@ -1,13 +1,19 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Link } from "react-router-dom";
 
 import type { Producto } from "../types/producto";
 import {
   colorDeTexto,
-  esVideo,
   formatearPrecio,
   obtenerPrimeraCuota,
 } from "../utils/publicacionVista";
+import FotoHeroe from "./marketplace/FotoHeroe";
 import EtiquetasPublicacion from "./marketplace/EtiquetasPublicacion";
 import Icono from "./marketplace/Icono";
 import MarcasPublicacion from "./marketplace/MarcasPublicacion";
@@ -165,11 +171,12 @@ const CarruselEspeciales: React.FC<Props> = ({ productos }) => {
       aria-label={`Temporada ${temporada.nombre}`}
     >
       <div
-        className="tv-temporada"
+        className="tv-heroe"
         style={
           {
             "--tc": temporada.color,
             "--ti": colorDeTexto(temporada.color),
+            "--tv-avance": `${INTERVALO_AUTOPLAY_MS}ms`,
           } as React.CSSProperties
         }
         onMouseEnter={() => setPausado(true)}
@@ -180,7 +187,7 @@ const CarruselEspeciales: React.FC<Props> = ({ productos }) => {
       >
         <div
           ref={pistaRef}
-          className="tv-temporada-pista"
+          className="tv-heroe-pista"
           onScroll={(e) =>
             setIndiceActivo(
               Math.round(
@@ -196,22 +203,42 @@ const CarruselEspeciales: React.FC<Props> = ({ productos }) => {
             const destino = `/producto/${producto.id}`;
 
             return (
-              <div key={producto.id} className="tv-temporada-slide">
-                <div className="tv-texto">
-                  <div className="tv-temporada-nombre">{temporada.nombre}</div>
-                  <div className="tv-temporada-hasta">{temporada.hasta}</div>
+              <div key={producto.id} className="tv-heroe-slide">
+                <Link
+                  className="tv-heroe-enlace"
+                  to={destino}
+                  tabIndex={-1}
+                  aria-label={producto.nombre}
+                >
+                  {foto && (
+                    <FotoHeroe
+                      url={foto.mainUrl || foto.thumbUrl}
+                      miniatura={foto.thumbUrl}
+                      alt={producto.nombre}
+                    />
+                  )}
+                </Link>
 
-                  <div className="tv-temporada-producto">
+                <div className="tv-heroe-arriba">
+                  <span className="tv-heroe-temporada">{temporada.nombre}</span>
+                  <EtiquetasPublicacion producto={producto} />
+                </div>
+                <MarcasPublicacion producto={producto} />
+
+                <div className="tv-heroe-texto">
+                  <span className="tv-heroe-hasta">{temporada.hasta}</span>
+
+                  <div className="tv-heroe-titulo">
                     <TituloPublicacion texto={producto.nombre} />
                   </div>
 
-                  <div className="tv-temporada-precio">
+                  <div className="tv-heroe-precio">
                     {cuota
                       ? `${cuota.cuotas} x ${formatearPrecio(cuota.valorCuota, producto.moneda)}`
                       : formatearPrecio(producto.precio, producto.moneda)}
                   </div>
 
-                  <div className="tv-temporada-detalle">
+                  <div className="tv-heroe-detalle">
                     {cuota && producto.precio > 0 && (
                       <span>
                         Contado{" "}
@@ -224,77 +251,61 @@ const CarruselEspeciales: React.FC<Props> = ({ productos }) => {
                     </span>
                   </div>
 
-                  <Link className="tv-btn" to={destino}>
+                  <Link className="tv-btn tv-btn-amarillo" to={destino}>
                     {producto.estado === "Vendido" ? "Vendido" : "Ver oferta"}
+                    <Icono nombre="derecha" tamano={18} />
                   </Link>
                 </div>
-
-                <Link
-                  className="tv-imagen"
-                  to={destino}
-                  tabIndex={-1}
-                  aria-label={producto.nombre}
-                >
-                  {esVideo(foto?.mainUrl) ? (
-                    <video
-                      src={foto?.mainUrl}
-                      muted
-                      autoPlay
-                      loop
-                      playsInline
-                    />
-                  ) : (
-                    foto && (
-                      <img
-                        src={foto.mainUrl || foto.thumbUrl}
-                        alt={producto.nombre}
-                      />
-                    )
-                  )}
-
-                  <EtiquetasPublicacion producto={producto} />
-                  <MarcasPublicacion producto={producto} />
-                </Link>
               </div>
             );
           })}
         </div>
 
         {total > 1 && (
-          <div className="tv-temporada-controles">
+          <>
             <button
               type="button"
+              className="tv-heroe-flecha anterior"
               aria-label="Ver publicación anterior"
               onClick={() => mover(-1)}
             >
-              <Icono nombre="izquierda" tamano={20} />
+              <Icono nombre="izquierda" tamano={34} />
             </button>
 
             <button
               type="button"
+              className="tv-heroe-flecha siguiente"
               aria-label="Ver publicación siguiente"
               onClick={() => mover(1)}
             >
-              <Icono nombre="derecha" tamano={20} />
+              <Icono nombre="derecha" tamano={34} />
             </button>
 
-            <button
-              type="button"
-              aria-label={detenido ? "Reanudar carrusel" : "Pausar carrusel"}
-              onClick={() => setDetenido((actual) => !actual)}
-            >
-              <Icono nombre={detenido ? "reproducir" : "pausa"} tamano={20} />
-            </button>
+            <div className="tv-heroe-avance">
+              <div aria-hidden="true">
+                {productos.map((producto, indice) => (
+                  <i
+                    key={producto.id}
+                    className={
+                      indice !== indiceActivo
+                        ? ""
+                        : pausado || detenido
+                          ? "activo"
+                          : "activo corre"
+                    }
+                  />
+                ))}
+              </div>
 
-            <div className="tv-puntos" aria-hidden="true">
-              {productos.map((producto, indice) => (
-                <i
-                  key={producto.id}
-                  className={indice === indiceActivo ? "activo" : ""}
-                />
-              ))}
+              <button
+                type="button"
+                aria-label={detenido ? "Reanudar carrusel" : "Pausar carrusel"}
+                onClick={() => setDetenido((actual) => !actual)}
+              >
+                <Icono nombre={detenido ? "reproducir" : "pausa"} tamano={16} />
+              </button>
             </div>
-          </div>
+          </>
         )}
       </div>
     </section>

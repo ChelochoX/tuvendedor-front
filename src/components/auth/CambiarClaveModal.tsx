@@ -58,7 +58,7 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
         icon: "success",
         title: "¡Listo!",
         text: "Tu contraseña ha sido actualizada correctamente.",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       onClose();
@@ -77,47 +77,47 @@ const CambiarClaveModal: React.FC<Props> = ({ open, onClose }) => {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
-      <div className="bg-[#1a1a1a] p-6 rounded-lg w-[90%] max-w-md text-white relative">
+      <div className="bg-white p-6 rounded-3xl shadow-xl w-[90%] max-w-md text-neutral-900 relative">
         <button
           onClick={onClose}
-          className="absolute top-2 right-3 text-white text-xl"
+          className="absolute top-2 right-3 text-neutral-900 text-xl"
         >
           ×
         </button>
 
-        <h2 className="text-xl font-bold mb-4 text-yellow-400 text-center">
+        <h2 className="text-xl font-bold mb-4 text-neutral-900 text-center">
           Recuperar Contraseña
         </h2>
 
         <div className="flex flex-col gap-3">
           <div>
-            <label className="text-sm text-white">Correo o usuario</label>
+            <label className="text-sm text-neutral-900">Correo o usuario</label>
             <input
               type="text"
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           <div>
-            <label className="text-sm text-white">Nueva contraseña</label>
+            <label className="text-sm text-neutral-900">Nueva contraseña</label>
             <input
               type="password"
               value={nuevaClave}
               onChange={(e) => setNuevaClave(e.target.value)}
               placeholder="Mínimo 6 caracteres"
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           <div>
-            <label className="text-sm text-white">Confirmar contraseña</label>
+            <label className="text-sm text-neutral-900">Confirmar contraseña</label>
             <input
               type="password"
               value={confirmarClave}
               onChange={(e) => setConfirmarClave(e.target.value)}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 

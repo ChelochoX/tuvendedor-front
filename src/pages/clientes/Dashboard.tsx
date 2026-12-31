@@ -176,25 +176,25 @@ const estadoClass = (tipo: "CONTADO" | "CREDITO", estado?: string | null) => {
   if (tipo === "CONTADO") {
     switch (estado) {
       case "PENDIENTE_CONTACTO":
-        return "border-orange-400/40 bg-orange-400/10 text-orange-300";
+        return "border-orange-200 bg-orange-50 text-orange-700";
       case "CONTACTADO":
-        return "border-sky-400/40 bg-sky-400/10 text-sky-300";
+        return "border-sky-200 bg-sky-50 text-sky-700";
       case "CONCRETADA":
-        return "border-emerald-400/40 bg-emerald-400/10 text-emerald-300";
+        return "border-emerald-200 bg-emerald-50 text-emerald-700";
       case "NO_CONCRETADA":
-        return "border-red-400/40 bg-red-400/10 text-red-300";
+        return "border-red-200 bg-red-50 text-red-700";
       default:
-        return "border-gray-500/40 bg-gray-500/10 text-gray-300";
+        return "border-neutral-200 bg-neutral-100 text-neutral-700";
     }
   }
 
   switch (estado) {
     case "PENDIENTE_ENVIO":
-      return "border-yellow-400/40 bg-yellow-400/10 text-yellow-300";
+      return "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]";
     case "ENVIADA_EMPRESA":
-      return "border-emerald-400/40 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-200 bg-emerald-50 text-emerald-700";
     default:
-      return "border-gray-500/40 bg-gray-500/10 text-gray-300";
+      return "border-neutral-200 bg-neutral-100 text-neutral-700";
   }
 };
 
@@ -794,14 +794,14 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-950 text-white relative">
+    <div className="flex h-screen bg-[#f7f7f7] text-neutral-900 relative">
       <aside
-        className={`fixed md:static top-0 left-0 h-full w-64 bg-gray-900 border-r border-yellow-400 p-4 transform ${
+        className={`fixed md:static top-0 left-0 h-full w-64 bg-white border-r border-neutral-300 p-4 transform ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         } md:translate-x-0 transition-transform duration-300 z-40`}
       >
         <div className="flex items-center justify-between md:hidden mb-4">
-          <h2 className="text-yellow-400 font-bold text-lg">Menú</h2>
+          <h2 className="text-neutral-900 font-bold text-lg">Menú</h2>
           <button
             onClick={() => setMenuOpen(false)}
             className="bg-yellow-400 text-black rounded p-1"
@@ -832,13 +832,13 @@ const Dashboard: React.FC = () => {
         <div className="max-w-[1500px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-yellow-400/80 mb-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a5a00] mb-1">
                 Gestión de clientes
               </p>
               <h1 className="text-2xl md:text-3xl font-bold">
                 Solicitudes de venta
               </h1>
-              <p className="text-gray-400 mt-2 max-w-3xl">
+              <p className="text-neutral-600 mt-2 max-w-3xl">
                 Visualizá las compras al contado y solicitudes de crédito
                 recibidas por Panambí. Las ventas al contado pendientes aparecen
                 primero para que el vendedor pueda actuar de inmediato.
@@ -848,20 +848,20 @@ const Dashboard: React.FC = () => {
             <button
               onClick={() => void cargarSolicitudes()}
               disabled={cargando}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-gray-700 bg-gray-900 hover:border-yellow-400 hover:text-yellow-300 transition disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-200 bg-white hover:border-neutral-400 hover:text-neutral-900 transition disabled:opacity-50"
             >
               <RefreshIcon fontSize="small" />
               Actualizar
             </button>
           </div>
 
-          <section className="mb-5 rounded-2xl border border-gray-800 bg-gray-900 p-4">
+          <section className="mb-5 rounded-2xl border border-neutral-200 bg-white p-4">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
               <div>
-                <div className="text-xs uppercase tracking-[0.15em] font-bold text-yellow-400/80">
+                <div className="text-xs uppercase tracking-[0.15em] font-bold text-[#7a5a00]">
                   Oportunidades comerciales
                 </div>
-                <div className="text-sm text-gray-400 mt-1">
+                <div className="text-sm text-neutral-600 mt-1">
                   Contactos que consultaron por WhatsApp y necesitan
                   seguimiento, aunque todavía no hayan iniciado una compra.
                 </div>
@@ -870,7 +870,7 @@ const Dashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate("/clientes/cargar")}
-                className="px-4 py-2 rounded-lg border border-yellow-400/40 bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 font-bold text-sm inline-flex items-center justify-center gap-2"
+                className="px-4 py-2 rounded-lg border border-[#ecd58a] bg-[#fff6d6] hover:bg-[#fff6d6] text-[#7a5a00] font-bold text-sm inline-flex items-center justify-center gap-2"
               >
                 <GroupsIcon fontSize="small" />
                 Ver interesados y seguimiento
@@ -882,32 +882,32 @@ const Dashboard: React.FC = () => {
                 label="Nuevos del día"
                 value={resumenInteresados.nuevosDelDia}
                 icon={<GroupsIcon />}
-                className="text-sky-300"
+                className="text-sky-700"
               />
 
               <ResumenCard
                 label="Seguimientos pendientes"
                 value={resumenInteresados.pendientesSeguimiento}
                 icon={<ScheduleIcon />}
-                className="text-yellow-300"
+                className="text-[#7a5a00]"
               />
 
               <ResumenCard
                 label="Seguimientos vencidos"
                 value={resumenInteresados.seguimientosVencidos}
                 icon={<WarningAmberIcon />}
-                className="text-orange-300"
+                className="text-orange-700"
               />
 
               <ResumenCard
                 label="Sin respuesta"
                 value={resumenInteresados.sinRespuesta}
                 icon={<MarkUnreadChatAltIcon />}
-                className="text-red-300"
+                className="text-red-700"
               />
             </div>
 
-            <div className="mt-3 text-xs text-gray-500">
+            <div className="mt-3 text-xs text-neutral-600">
               Activos: {resumenInteresados.totalActivos} · Cotizados:{" "}
               {resumenInteresados.cotizados} · Crédito en proceso:{" "}
               {resumenInteresados.creditoEnProceso} · Contado en proceso:{" "}
@@ -919,12 +919,12 @@ const Dashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => moverFecha(-1)}
-              className="h-10 w-10 rounded-lg border border-gray-700 bg-gray-900 text-yellow-300 grid place-items-center hover:border-yellow-400 transition"
+              className="h-10 w-10 rounded-lg border border-neutral-200 bg-white text-[#7a5a00] grid place-items-center hover:border-neutral-400 transition"
             >
               <ChevronLeftIcon />
             </button>
 
-            <div className="min-w-[220px] h-10 px-4 rounded-lg border border-yellow-400/40 bg-gray-900 flex items-center justify-center font-bold text-yellow-300">
+            <div className="min-w-[220px] h-10 px-4 rounded-lg border border-[#ecd58a] bg-white flex items-center justify-center font-bold text-[#7a5a00]">
               {formatearFechaSelector(fechaSeleccionada)}
             </div>
 
@@ -932,20 +932,20 @@ const Dashboard: React.FC = () => {
               type="button"
               onClick={() => moverFecha(1)}
               disabled={esHoy(fechaSeleccionada)}
-              className="h-10 w-10 rounded-lg border border-gray-700 bg-gray-900 text-yellow-300 grid place-items-center hover:border-yellow-400 transition disabled:opacity-30"
+              className="h-10 w-10 rounded-lg border border-neutral-200 bg-white text-[#7a5a00] grid place-items-center hover:border-neutral-400 transition disabled:opacity-30"
             >
               <ChevronRightIcon />
             </button>
           </div>
 
           {nuevaUrgente && (
-            <div className="mb-5 rounded-xl border border-orange-400/40 bg-orange-400/10 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="mb-5 rounded-xl border border-orange-200 bg-orange-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <div className="font-bold text-orange-300 flex items-center gap-2">
+                <div className="font-bold text-orange-700 flex items-center gap-2">
                   <LocalFireDepartmentIcon fontSize="small" />
                   Nueva compra al contado pendiente
                 </div>
-                <p className="text-sm text-gray-300 mt-1">
+                <p className="text-sm text-neutral-700 mt-1">
                   Hay una oportunidad nueva esperando contacto del vendedor.
                 </p>
               </div>
@@ -955,7 +955,7 @@ const Dashboard: React.FC = () => {
                   setNuevaUrgente(false);
                   document.title = "TuVendedor Marketplace";
                 }}
-                className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-white font-bold"
+                className="px-4 py-2 rounded-lg bg-orange-700 hover:bg-orange-800 text-white font-bold"
               >
                 Ver ahora
               </button>
@@ -967,30 +967,30 @@ const Dashboard: React.FC = () => {
               label="Contado urgente"
               value={resumen.contadoPendiente}
               icon={<LocalFireDepartmentIcon />}
-              className="text-orange-300"
+              className="text-orange-700"
             />
             <ResumenCard
               label="Contado contactado"
               value={resumen.contadoContactado}
               icon={<PhoneInTalkIcon />}
-              className="text-sky-300"
+              className="text-sky-700"
             />
             <ResumenCard
               label="Crédito pendiente"
               value={resumen.creditoPendiente}
               icon={<CreditCardIcon />}
-              className="text-yellow-300"
+              className="text-[#7a5a00]"
             />
             <ResumenCard
               label="Crédito enviado"
               value={resumen.creditoEnviado}
               icon={<SendIcon />}
-              className="text-emerald-300"
+              className="text-emerald-700"
             />
           </div>
 
-          <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
-            <div className="p-3 border-b border-gray-800 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <div className="bg-white border border-neutral-200 rounded-2xl overflow-hidden">
+            <div className="p-3 border-b border-neutral-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {(["TODAS", "CONTADO", "CREDITO"] as TipoFiltro[]).map(
                   (tipo) => (
@@ -1000,7 +1000,7 @@ const Dashboard: React.FC = () => {
                       className={`px-4 py-2 rounded-lg border text-sm font-semibold transition ${
                         tipoFiltro === tipo
                           ? "bg-yellow-400 border-yellow-400 text-black"
-                          : "border-gray-700 text-gray-300 hover:border-yellow-400"
+                          : "border-neutral-200 text-neutral-700 hover:border-neutral-400"
                       }`}
                     >
                       {tipo === "TODAS"
@@ -1020,13 +1020,13 @@ const Dashboard: React.FC = () => {
                 <div className="relative flex-1 xl:w-80">
                   <SearchIcon
                     fontSize="small"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600"
                   />
                   <input
                     value={buscar}
                     onChange={(e) => setBuscar(e.target.value)}
                     placeholder="Nombre, CI, teléfono, marca o modelo..."
-                    className="w-full bg-gray-950 border border-gray-700 rounded-l-lg py-2.5 pl-10 pr-3 outline-none text-sm focus:border-yellow-400"
+                    className="w-full bg-white border border-neutral-300 rounded-l-lg py-2.5 pl-10 pr-3 outline-none text-sm focus:border-neutral-900"
                   />
                 </div>
                 <button
@@ -1039,17 +1039,17 @@ const Dashboard: React.FC = () => {
             </div>
 
             {cargando ? (
-              <div className="py-20 text-center text-gray-500">
+              <div className="py-20 text-center text-neutral-600">
                 Cargando solicitudes...
               </div>
             ) : filasFiltradas.length === 0 ? (
-              <div className="py-20 text-center text-gray-500">
+              <div className="py-20 text-center text-neutral-600">
                 No encontramos solicitudes para esta fecha.
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1000px]">
-                  <thead className="bg-gray-950/70 text-xs text-gray-400">
+                <table className="tv-tarjetas w-full min-w-[840px]">
+                  <thead className="bg-white text-xs text-neutral-600">
                     <tr>
                       <th className="text-left px-4 py-3">Tipo</th>
                       <th className="text-left px-4 py-3">Cliente</th>
@@ -1061,7 +1061,7 @@ const Dashboard: React.FC = () => {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-gray-800">
+                  <tbody className="divide-y divide-neutral-200">
                     {filasFiltradas.map((fila) => {
                       const data = fila.data;
                       const estado = data.estadoControl;
@@ -1078,16 +1078,16 @@ const Dashboard: React.FC = () => {
                           }`}
                           className={`transition ${
                             esUrgente
-                              ? "bg-orange-500/5 hover:bg-orange-500/10"
-                              : "hover:bg-gray-800/40"
+                              ? "bg-orange-50 hover:bg-orange-50"
+                              : "hover:bg-neutral-100"
                           }`}
                         >
-                          <td className="px-4 py-4">
+                          <td data-col="Tipo" className="px-4 py-4">
                             <span
                               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
                                 fila.tipo === "CONTADO"
-                                  ? "border-orange-400/40 bg-orange-400/10 text-orange-300"
-                                  : "border-sky-400/40 bg-sky-400/10 text-sky-300"
+                                  ? "border-orange-200 bg-orange-50 text-orange-700"
+                                  : "border-sky-200 bg-sky-50 text-sky-700"
                               }`}
                             >
                               {fila.tipo === "CONTADO" && (
@@ -1099,29 +1099,29 @@ const Dashboard: React.FC = () => {
                             </span>
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td data-col="Cliente" className="px-4 py-4">
                             <div className="font-semibold">
                               {campo(data.nombreCompleto)}
                             </div>
-                            <div className="text-xs text-gray-500 mt-1">
+                            <div className="text-xs text-neutral-600 mt-1">
                               CI {campo(data.cedula)}
                             </div>
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td data-col="Moto" className="px-4 py-4">
                             <div className="font-semibold">
                               {campo(data.marca)} {campo(data.modelo)}
                             </div>
-                            <div className="text-xs text-gray-500 mt-1">
+                            <div className="text-xs text-neutral-600 mt-1">
                               {campo(data.codigoReferencia)}
                             </div>
                           </td>
 
-                          <td className="px-4 py-4 text-sm">
+                          <td data-col="Contacto" className="px-4 py-4 text-sm">
                             {campo(data.telefono)}
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td data-col="Gestión" className="px-4 py-4">
                             <span
                               className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${estadoClass(
                                 fila.tipo,
@@ -1134,17 +1134,17 @@ const Dashboard: React.FC = () => {
                             </span>
                           </td>
 
-                          <td className="px-4 py-4 text-sm text-gray-300">
+                          <td data-col="Recepción" className="px-4 py-4 text-sm text-neutral-700">
                             {formatearFecha(data.fechaRecepcion)}
                           </td>
 
-                          <td className="px-4 py-4 text-right">
+                          <td data-col="Acción" className="px-4 py-4 text-right">
                             <button
                               onClick={() => void abrirDetalle(fila)}
                               className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-semibold transition ${
                                 esUrgente
-                                  ? "border-orange-400/50 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20"
-                                  : "border-gray-700 hover:border-yellow-400 hover:text-yellow-300"
+                                  ? "border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-50"
+                                  : "border-neutral-200 hover:border-neutral-400 hover:text-neutral-900"
                               }`}
                             >
                               <VisibilityIcon fontSize="small" />
@@ -1164,10 +1164,10 @@ const Dashboard: React.FC = () => {
 
       {(detalle || cargandoDetalle) && (
         <div className="fixed inset-0 z-[80] bg-black/70 flex justify-end">
-          <div className="w-full max-w-2xl h-full bg-gray-950 border-l border-gray-800 flex flex-col">
-            <div className="p-4 border-b border-gray-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl h-full bg-white border-l border-neutral-200 flex flex-col">
+            <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
               <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-yellow-400/80">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#7a5a00]">
                   {detalle?.tipo === "CONTADO"
                     ? "Venta al contado"
                     : detalle?.tipo === "CREDITO"
@@ -1182,14 +1182,14 @@ const Dashboard: React.FC = () => {
               <button
                 onClick={() => setDetalle(null)}
                 disabled={cargandoDetalle}
-                className="h-10 w-10 rounded-lg border border-gray-700 grid place-items-center hover:border-gray-500"
+                className="h-10 w-10 rounded-lg border border-neutral-200 grid place-items-center hover:border-neutral-200"
               >
                 <CloseIcon />
               </button>
             </div>
 
             {cargandoDetalle || !detalle ? (
-              <div className="flex-1 grid place-items-center text-gray-500">
+              <div className="flex-1 grid place-items-center text-neutral-600">
                 Cargando detalle...
               </div>
             ) : (
@@ -1199,8 +1199,8 @@ const Dashboard: React.FC = () => {
                     <span
                       className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${
                         detalle.tipo === "CONTADO"
-                          ? "border-orange-400/40 bg-orange-400/10 text-orange-300"
-                          : "border-sky-400/40 bg-sky-400/10 text-sky-300"
+                          ? "border-orange-200 bg-orange-50 text-orange-700"
+                          : "border-sky-200 bg-sky-50 text-sky-700"
                       }`}
                     >
                       {detalle.tipo}
@@ -1318,10 +1318,10 @@ const Dashboard: React.FC = () => {
                           {detalle.data.referencias.map((ref) => (
                             <div
                               key={ref.id}
-                              className="rounded-lg bg-gray-950 border border-gray-800 p-3"
+                              className="rounded-lg bg-white border border-neutral-200 p-3"
                             >
                               <div className="font-semibold">{ref.nombre}</div>
-                              <div className="text-sm text-gray-400 mt-1">
+                              <div className="text-sm text-neutral-600 mt-1">
                                 {ref.telefono} · {ref.tipo}
                                 {ref.parentesco ? ` · ${ref.parentesco}` : ""}
                               </div>
@@ -1336,7 +1336,7 @@ const Dashboard: React.FC = () => {
                     icon={<DescriptionIcon fontSize="small" />}
                   >
                     {detalle.data.documentos.length === 0 ? (
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-neutral-600">
                         No hay documentos registrados.
                       </div>
                     ) : (
@@ -1345,20 +1345,20 @@ const Dashboard: React.FC = () => {
                           <button
                             key={doc.id}
                             onClick={() => void abrirDocumento(doc.id)}
-                            className="text-left rounded-lg bg-gray-950 border border-gray-800 p-3 hover:border-yellow-400/60 transition"
+                            className="text-left rounded-lg bg-white border border-neutral-200 p-3 hover:border-neutral-400 transition"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div>
                                 <div className="font-semibold text-sm">
                                   {doc.tipoDocumento}
                                 </div>
-                                <div className="text-xs text-gray-500 mt-1">
+                                <div className="text-xs text-neutral-600 mt-1">
                                   {doc.nombreArchivo}
                                 </div>
                               </div>
                               <OpenInNewIcon
                                 fontSize="small"
-                                className="text-yellow-300"
+                                className="text-[#7a5a00]"
                               />
                             </div>
                           </button>
@@ -1394,23 +1394,23 @@ const Dashboard: React.FC = () => {
                   >
                     <div className="space-y-3">
                       {detalle.data.historial.length === 0 ? (
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-neutral-600">
                           Sin movimientos registrados.
                         </div>
                       ) : (
                         detalle.data.historial.map((item) => (
                           <div
                             key={item.id}
-                            className="border-l-2 border-yellow-400 pl-3"
+                            className="border-l-2 border-neutral-300 pl-3"
                           >
                             <div className="text-sm font-semibold">
                               {item.accion}
                             </div>
-                            <div className="text-xs text-gray-500 mt-1">
+                            <div className="text-xs text-neutral-600 mt-1">
                               {formatearFecha(item.fecha)}
                             </div>
                             {item.observacion && (
-                              <div className="text-sm text-gray-300 mt-1">
+                              <div className="text-sm text-neutral-700 mt-1">
                                 {item.observacion}
                               </div>
                             )}
@@ -1421,13 +1421,13 @@ const Dashboard: React.FC = () => {
                   </Seccion>
                 </div>
 
-                <div className="p-4 border-t border-gray-800 bg-gray-900">
+                <div className="p-4 border-t border-neutral-200 bg-white">
                   {detalle.tipo === "CONTADO" &&
                     detalle.data.estadoControl === "PENDIENTE_CONTACTO" && (
                       <button
                         onClick={() => void contactarContado()}
                         disabled={procesandoAccion}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-400 text-white font-bold disabled:opacity-50"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-orange-700 hover:bg-orange-800 text-white font-bold disabled:opacity-50"
                       >
                         <PhoneInTalkIcon fontSize="small" />
                         {procesandoAccion
@@ -1442,7 +1442,7 @@ const Dashboard: React.FC = () => {
                         <button
                           onClick={() => void concretarContado()}
                           disabled={procesandoAccion}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold disabled:opacity-50"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#166a3c] hover:bg-[#0f5530] text-white font-bold disabled:opacity-50"
                         >
                           <CheckCircleIcon fontSize="small" />
                           Concretada
@@ -1476,7 +1476,7 @@ const Dashboard: React.FC = () => {
                         <button
                           onClick={() => void marcarCreditoEnviado()}
                           disabled={procesandoAccion || generandoPdf}
-                          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold disabled:opacity-50 transition"
+                          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#166a3c] hover:bg-[#0f5530] text-white font-bold disabled:opacity-50 transition"
                         >
                           <SendIcon fontSize="small" />
                           {procesandoAccion
@@ -1486,7 +1486,7 @@ const Dashboard: React.FC = () => {
                       )}
 
                       {detalle.data.estadoControl === "ENVIADA_EMPRESA" && (
-                        <div className="text-center text-sm text-gray-400 py-1">
+                        <div className="text-center text-sm text-neutral-600 py-1">
                           La solicitud ya fue marcada como enviada. Podés volver
                           a descargar el PDF cuando lo necesites.
                         </div>
@@ -1498,7 +1498,7 @@ const Dashboard: React.FC = () => {
                     ["CONCRETADA", "NO_CONCRETADA"].includes(
                       detalle.data.estadoControl,
                     ) && (
-                      <div className="text-center text-sm text-gray-400 py-1">
+                      <div className="text-center text-sm text-neutral-600 py-1">
                         Esta gestión ya no tiene acciones pendientes.
                       </div>
                     )}
@@ -1525,7 +1525,7 @@ const ResumenCard: React.FC<ResumenCardProps> = ({
   icon,
   className,
 }) => (
-  <div className="rounded-xl bg-gray-900 border border-gray-800 p-4">
+  <div className="rounded-xl bg-white border border-neutral-200 p-4">
     <div
       className={`flex items-center gap-2 text-sm font-semibold ${className}`}
     >
@@ -1543,8 +1543,8 @@ interface SeccionProps {
 }
 
 const Seccion: React.FC<SeccionProps> = ({ titulo, icon, children }) => (
-  <section className="rounded-xl bg-gray-900 border border-gray-800 overflow-hidden">
-    <div className="px-4 py-3 border-b border-gray-800 flex items-center gap-2 text-yellow-300 font-bold">
+  <section className="rounded-xl bg-white border border-neutral-200 overflow-hidden">
+    <div className="px-4 py-3 border-b border-neutral-200 flex items-center gap-2 text-[#7a5a00] font-bold">
       {icon}
       {titulo}
     </div>
@@ -1564,8 +1564,8 @@ const GridDatos: React.FC<GridDatosProps> = ({ items }) => (
       )
       .map(([label, valor]) => (
         <div key={label}>
-          <div className="text-xs text-gray-500">{label}</div>
-          <div className="text-sm text-gray-200 mt-1">
+          <div className="text-xs text-neutral-600">{label}</div>
+          <div className="text-sm text-neutral-800 mt-1">
             {campo(valor as any)}
           </div>
         </div>

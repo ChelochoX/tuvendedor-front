@@ -53,8 +53,8 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gray-950 text-white shadow-2xl">
-      <div className="absolute inset-0">
+    <section className="relative overflow-hidden bg-white text-neutral-900">
+      <div className="absolute inset-x-0 top-0 h-60 overflow-hidden sm:h-72">
         {tieneBanner ? (
           esVideoBanner ? (
             <video
@@ -63,11 +63,11 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
               muted
               loop
               playsInline
-              className="h-full w-full object-cover opacity-70"
+              className="h-full w-full object-cover"
             />
           ) : (
             <div
-              className="h-full w-full bg-cover bg-center opacity-75"
+              className="h-full w-full bg-cover bg-center"
               style={{ backgroundImage: `url(${banner})` }}
             />
           )
@@ -76,32 +76,14 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
         )}
       </div>
 
-      <div
-        className={[
-          "absolute inset-0 bg-gradient-to-b",
-          tieneBanner
-            ? "from-black/20 via-black/40 to-gray-950/75"
-            : "from-black/08 via-black/18 to-gray-950/70",
-        ].join(" ")}
-      />
-
-      <div
-        className={[
-          "absolute inset-0 bg-gradient-to-r",
-          tieneBanner
-            ? "from-black/45 via-black/18 to-black/35"
-            : "from-black/22 via-transparent to-black/20",
-        ].join(" ")}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-8 pt-20 sm:px-8 sm:pb-8 lg:px-10 lg:pb-3 lg:pt-16">
-        <div className="mb-7 flex items-center justify-between gap-4 sm:mb-9 lg:mb-5">
-          <span className="rounded-full bg-black/45 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-md">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8 lg:px-10">
+        <div className="mb-10 flex items-center justify-between gap-4 sm:mb-16">
+          <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-900 shadow-sm">
             Tu Vendedor Premium
           </span>
 
           {perfil.esPremium && (
-            <span className="hidden items-center gap-2 rounded-full border border-yellow-400/70 bg-yellow-400/15 px-4 py-2 text-xs font-bold text-yellow-300 shadow-lg backdrop-blur-md sm:flex">
+            <span className="hidden items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-4 py-2 text-xs font-bold text-[#7a5a00] shadow-sm sm:flex">
               <Star size={14} />
               Premium
             </span>
@@ -110,7 +92,7 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
 
         <div className="grid gap-7 lg:grid-cols-[230px_1fr_330px] lg:items-start">
           <div className="flex justify-center lg:justify-start">
-            <div className="relative overflow-hidden rounded-[2rem] border-2 border-white/70 bg-gray-900 shadow-2xl">
+            <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-sm">
               <img
                 src={foto}
                 alt={perfil.nombreNegocio || "Perfil vendedor"}
@@ -119,41 +101,41 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
             </div>
           </div>
 
-          <div className="text-center lg:pt-4 lg:text-left">
+          <div className="text-center lg:pt-32 lg:text-left">
             <h1 className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl lg:mx-0 lg:text-5xl">
               {perfil.nombreNegocio || perfil.nombreUsuario || "Vendedor"}
             </h1>
 
-            <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-gray-100 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-neutral-900 sm:text-base lg:mx-0">
               {perfil.descripcion ||
                 "Conocé este negocio, explorá sus publicaciones y encontrá sus formas de contacto en un solo lugar."}
             </p>
 
             <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-semibold lg:justify-start">
               {perfil.ciudadVisible && (
-                <span className="flex items-center gap-1 rounded-full bg-black/45 px-4 py-2 backdrop-blur-md">
+                <span className="flex items-center gap-1 rounded-full bg-neutral-100 px-4 py-2">
                   <MapPin size={14} />
                   {perfil.ciudadVisible}
                 </span>
               )}
 
               {perfil.rubro && (
-                <span className="flex items-center gap-1 rounded-full bg-black/45 px-4 py-2 backdrop-blur-md">
+                <span className="flex items-center gap-1 rounded-full bg-neutral-100 px-4 py-2">
                   <Store size={14} />
                   {perfil.rubro}
                 </span>
               )}
 
-              <span className="rounded-full bg-black/45 px-4 py-2 backdrop-blur-md">
+              <span className="rounded-full bg-neutral-100 px-4 py-2">
                 +{perfil.cantidadPublicaciones} publicaciones
               </span>
 
-              <span className="rounded-full bg-black/45 px-4 py-2 backdrop-blur-md">
+              <span className="rounded-full bg-neutral-100 px-4 py-2">
                 Respuesta rápida
               </span>
 
               {ofreceDelivery && (
-                <span className="rounded-full border border-green-400/30 bg-green-500/20 px-4 py-2 font-black text-green-100 backdrop-blur-md">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 font-black text-emerald-800">
                   <span className="mr-1 text-sm leading-none">🛵</span>
                   Delivery disponible
                   {zonaDelivery ? ` · ${zonaDelivery}` : ""}
@@ -164,13 +146,13 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
             {ofreceDelivery && (costoDelivery || tiempoDelivery) && (
               <div className="mx-auto mt-3 flex max-w-3xl flex-wrap justify-center gap-2 text-xs font-semibold lg:mx-0 lg:justify-start">
                 {costoDelivery && (
-                  <span className="rounded-full border border-green-400/20 bg-black/35 px-4 py-2 text-green-100 backdrop-blur-md">
+                  <span className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-emerald-800">
                     Costo: {costoDelivery}
                   </span>
                 )}
 
                 {tiempoDelivery && (
-                  <span className="rounded-full border border-green-400/20 bg-black/35 px-4 py-2 text-green-100 backdrop-blur-md">
+                  <span className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-emerald-800">
                     Tiempo: {tiempoDelivery}
                   </span>
                 )}
@@ -178,8 +160,8 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
             )}
           </div>
 
-          <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:pt-2">
-            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-300 lg:text-left">
+          <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:pt-32">
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-neutral-700 lg:text-left">
               Contacto directo
             </p>
 
@@ -189,12 +171,12 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
                   href={perfil.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex min-h-[52px] items-center justify-between rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-bold text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-yellow-400/60 hover:bg-yellow-400 hover:text-black lg:min-h-[48px] lg:py-2.5"
+                  className="group flex min-h-[52px] flex-wrap items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-bold text-neutral-900 transition hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-yellow-400 hover:text-black lg:min-h-[48px] lg:py-2.5"
                 >
                   <span className="flex items-center gap-2">
                     <Instagram
                       size={18}
-                      className="text-yellow-300 group-hover:text-black"
+                      className="text-[#7a5a00] group-hover:text-black"
                     />
                     Instagram
                   </span>
@@ -207,12 +189,12 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
                   href={perfil.facebookUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex min-h-[52px] items-center justify-between rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-bold text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-yellow-400/60 hover:bg-yellow-400 hover:text-black lg:min-h-[48px] lg:py-2.5"
+                  className="group flex min-h-[52px] flex-wrap items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-bold text-neutral-900 transition hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-yellow-400 hover:text-black lg:min-h-[48px] lg:py-2.5"
                 >
                   <span className="flex items-center gap-2">
                     <Facebook
                       size={18}
-                      className="text-yellow-300 group-hover:text-black"
+                      className="text-[#7a5a00] group-hover:text-black"
                     />
                     Facebook
                   </span>
@@ -224,12 +206,12 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
                 <a
                   href={`mailto:${perfil.email}`}
                   title={perfil.email}
-                  className="group col-span-2 flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-bold text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-yellow-400/60 hover:bg-yellow-400 hover:text-black lg:col-span-1 lg:min-h-[48px] lg:py-2.5"
+                  className="group col-span-2 flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-bold text-neutral-900 transition hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-yellow-400 hover:text-black lg:col-span-1 lg:min-h-[48px] lg:py-2.5"
                 >
                   <span className="flex shrink-0 items-center gap-2">
                     <Mail
                       size={18}
-                      className="text-yellow-300 group-hover:text-black"
+                      className="text-[#7a5a00] group-hover:text-black"
                     />
                     Correo
                   </span>
@@ -241,7 +223,7 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
               )}
 
               {telefonoComercial && perfil.mostrarTelefono && (
-                <div className="col-span-2 flex min-h-[54px] items-center justify-between gap-3 rounded-2xl border border-yellow-400/40 bg-yellow-400 px-4 py-3 text-black shadow-xl backdrop-blur-md lg:col-span-1 lg:min-h-[48px] lg:py-2.5">
+                <div className="col-span-2 flex min-h-[54px] flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ecd58a] bg-yellow-400 px-4 py-3 text-black lg:col-span-1 lg:min-h-[48px] lg:py-2.5">
                   <span className="flex shrink-0 items-center gap-2 text-sm font-extrabold">
                     <Phone size={19} />
                     Teléfono
@@ -257,7 +239,7 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
                 <button
                   type="button"
                   onClick={handleWhatsapp}
-                  className="group col-span-2 flex min-h-[52px] items-center justify-between rounded-2xl border border-green-400/30 bg-green-500/15 px-4 py-3 text-sm font-bold text-green-200 shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-green-500 hover:text-black lg:col-span-1 lg:min-h-[48px] lg:py-2.5"
+                  className="group col-span-2 flex min-h-[52px] items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 transition hover:-translate-y-0.5 hover:bg-green-500 hover:text-black lg:col-span-1 lg:min-h-[48px] lg:py-2.5"
                 >
                   <span className="flex items-center gap-2">
                     <MessageCircle size={18} />
@@ -271,7 +253,7 @@ const PerfilVendedorHeader: React.FC<Props> = ({ perfil }) => {
                 !perfil.facebookUrl &&
                 !perfil.email &&
                 !telefonoComercial && (
-                  <div className="col-span-2 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-gray-300 backdrop-blur-md lg:col-span-1">
+                  <div className="col-span-2 rounded-2xl border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-neutral-700 lg:col-span-1">
                     Sin redes configuradas.
                   </div>
                 )}

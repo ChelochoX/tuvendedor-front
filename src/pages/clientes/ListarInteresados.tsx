@@ -99,32 +99,32 @@ const estadoLabel = (estado?: string | null) => {
 
 const estadoClass = (interesado: Interesado) => {
   if (interesado.estadoConsulta === "CERRADO") {
-    return "border-rose-400/40 bg-rose-400/10 text-rose-200";
+    return "border-rose-200 bg-rose-50 text-rose-700";
   }
   if (interesado.sinRespuesta) {
-    return "border-red-400/40 bg-red-400/10 text-red-300";
+    return "border-red-200 bg-red-50 text-red-700";
   }
 
   switch (interesado.estadoGestion || interesado.estadoConsulta) {
     case "CREDITO_EN_PROCESO":
-      return "border-yellow-400/40 bg-yellow-400/10 text-yellow-300";
+      return "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]";
     case "CONTADO_EN_PROCESO":
-      return "border-orange-400/40 bg-orange-400/10 text-orange-300";
+      return "border-orange-200 bg-orange-50 text-orange-700";
     case "COTIZADO":
-      return "border-sky-400/40 bg-sky-400/10 text-sky-300";
+      return "border-sky-200 bg-sky-50 text-sky-700";
     case "DERIVADO_HUMANO":
     case "PENDIENTE_ASESOR":
-      return "border-violet-400/40 bg-violet-400/10 text-violet-300";
+      return "border-violet-200 bg-violet-50 text-violet-700";
     case "ESPERANDO_MODELO":
-      return "border-indigo-400/40 bg-indigo-400/10 text-indigo-200";
+      return "border-indigo-200 bg-indigo-50 text-indigo-700";
     case "CONSULTA_PROMO":
-      return "border-cyan-400/40 bg-cyan-400/10 text-cyan-200";
+      return "border-cyan-200 bg-sky-50 text-sky-800";
     case "SIN_RESPUESTA":
-      return "border-red-400/40 bg-red-400/10 text-red-300";
+      return "border-red-200 bg-red-50 text-red-700";
     case "CERRADO":
-      return "border-gray-500/40 bg-gray-500/10 text-gray-400";
+      return "border-neutral-200 bg-neutral-100 text-neutral-600";
     default:
-      return "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-200 bg-emerald-50 text-emerald-700";
   }
 };
 
@@ -240,14 +240,14 @@ const ListarInteresados: React.FC<Props> = ({
   };
 
   return (
-    <aside className="w-full xl:w-[42%] 2xl:w-[38%] border-b xl:border-b-0 xl:border-r border-yellow-400/40 bg-gray-950/50">
-      <div className="p-4 border-b border-gray-800 sticky top-0 z-10 bg-gray-950/95 backdrop-blur">
+    <aside className="w-full xl:w-[42%] 2xl:w-[38%] border-b xl:border-b-0 xl:border-r border-[#ecd58a] bg-white">
+      <div className="p-4 border-b border-neutral-200 sticky top-0 z-10 bg-white backdrop-blur">
         <div className="flex items-center justify-between gap-3 mb-3">
           <div>
-            <h2 className="text-lg font-bold text-yellow-400">
+            <h2 className="text-lg font-bold text-neutral-900">
               Interesados y seguimiento
             </h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-xs text-neutral-600 mt-0.5">
               {totalRegistros} cliente
               {totalRegistros === 1 ? "" : "s"} encontrado
               {totalRegistros === 1 ? "" : "s"}
@@ -257,7 +257,7 @@ const ListarInteresados: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => setMostrarFiltros((valor) => !valor)}
-            className="h-9 w-9 rounded-lg border border-gray-700 bg-gray-900 grid place-items-center text-gray-300 hover:border-yellow-400 hover:text-yellow-300 transition"
+            className="h-9 w-9 rounded-lg border border-neutral-200 bg-white grid place-items-center text-neutral-700 hover:border-neutral-400 hover:text-neutral-900 transition"
             title="Filtros"
           >
             <SlidersHorizontal size={17} />
@@ -274,7 +274,7 @@ const ListarInteresados: React.FC<Props> = ({
           <div className="relative flex-1">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600"
             />
 
             <input
@@ -286,7 +286,7 @@ const ListarInteresados: React.FC<Props> = ({
                 }))
               }
               placeholder="Nombre, teléfono, marca o modelo..."
-              className="w-full h-10 pl-9 pr-3 rounded-lg bg-gray-900 border border-gray-700 text-sm focus:outline-none focus:border-yellow-400"
+              className="w-full h-10 pl-9 pr-3 rounded-lg bg-white border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -382,18 +382,18 @@ const ListarInteresados: React.FC<Props> = ({
               aplicados.soloSinRespuesta === item.sinRespuesta &&
               aplicados.estadoConsulta === item.valor;
             const claseActiva: Record<string, string> = {
-              yellow: "bg-yellow-400 border-yellow-400 text-gray-950",
-              red: "bg-red-400 border-red-400 text-gray-950",
-              emerald: "bg-emerald-400 border-emerald-400 text-gray-950",
-              sky: "bg-sky-400 border-sky-400 text-gray-950",
-              amber: "bg-amber-400 border-amber-400 text-gray-950",
-              orange: "bg-orange-400 border-orange-400 text-gray-950",
-              purple: "bg-purple-400 border-purple-400 text-gray-950",
-              violet: "bg-violet-400 border-violet-400 text-gray-950",
-              indigo: "bg-indigo-400 border-indigo-400 text-gray-950",
-              cyan: "bg-cyan-400 border-cyan-400 text-gray-950",
-              rose: "bg-rose-400 border-rose-400 text-gray-950",
-              slate: "bg-slate-300 border-slate-300 text-gray-950",
+              yellow: "bg-yellow-400 border-yellow-400 text-neutral-900",
+              red: "bg-red-400 border-red-400 text-neutral-900",
+              emerald: "bg-emerald-400 border-emerald-400 text-neutral-900",
+              sky: "bg-sky-400 border-sky-400 text-neutral-900",
+              amber: "bg-amber-400 border-amber-400 text-neutral-900",
+              orange: "bg-orange-400 border-orange-400 text-neutral-900",
+              purple: "bg-purple-400 border-purple-400 text-neutral-900",
+              violet: "bg-violet-400 border-violet-400 text-neutral-900",
+              indigo: "bg-indigo-400 border-indigo-400 text-neutral-900",
+              cyan: "bg-cyan-400 border-cyan-400 text-neutral-900",
+              rose: "bg-rose-400 border-rose-400 text-neutral-900",
+              slate: "bg-slate-300 border-neutral-200 text-neutral-900",
             };
             return (
               <button
@@ -403,22 +403,22 @@ const ListarInteresados: React.FC<Props> = ({
                 onClick={() =>
                   aplicarEstadoRapido(item.valor, item.sinRespuesta)
                 }
-                className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${activo ? claseActiva[item.color] : "border-gray-700 bg-gray-900/75 text-gray-300 hover:border-yellow-400/60 hover:text-white"}`}
+                className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${activo ? claseActiva[item.color] : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-900"}`}
               >
                 {item.etiqueta}
               </button>
             );
           })}
         </div>
-        <p className="mt-1 text-[10px] text-gray-500">
+        <p className="mt-1 text-[10px] text-neutral-600">
           Las etapas reflejan el estado comercial registrado en el CRM; no son
           los estados de envío de WhatsApp.
         </p>
 
         {mostrarFiltros && (
-          <div className="mt-3 p-3 rounded-xl border border-gray-800 bg-gray-900/70 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="mt-3 p-3 rounded-xl border border-neutral-200 bg-white grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="text-gray-400">Origen</span>
+              <span className="text-neutral-600">Origen</span>
               <select
                 value={borrador.origen || ""}
                 onChange={(event) =>
@@ -427,7 +427,7 @@ const ListarInteresados: React.FC<Props> = ({
                     origen: event.target.value,
                   }))
                 }
-                className="w-full h-9 rounded bg-gray-950 border border-gray-700 px-2"
+                className="w-full h-9 rounded bg-white border border-neutral-200 px-2"
               >
                 <option value="">Todos</option>
                 <option value="WHATSAPP">WhatsApp</option>
@@ -437,7 +437,7 @@ const ListarInteresados: React.FC<Props> = ({
             </label>
 
             <label className="space-y-1">
-              <span className="text-gray-400">Estado del registro</span>
+              <span className="text-neutral-600">Estado del registro</span>
               <select
                 value={borrador.estado || ""}
                 onChange={(event) =>
@@ -446,7 +446,7 @@ const ListarInteresados: React.FC<Props> = ({
                     estado: event.target.value,
                   }))
                 }
-                className="w-full h-9 rounded bg-gray-950 border border-gray-700 px-2"
+                className="w-full h-9 rounded bg-white border border-neutral-200 px-2"
               >
                 <option value="">Todos</option>
                 <option value="Activo">Activo</option>
@@ -455,7 +455,7 @@ const ListarInteresados: React.FC<Props> = ({
             </label>
 
             <label className="space-y-1">
-              <span className="text-gray-400">Registrado desde</span>
+              <span className="text-neutral-600">Registrado desde</span>
               <input
                 type="date"
                 value={borrador.fechaRegistroDesde || ""}
@@ -465,12 +465,12 @@ const ListarInteresados: React.FC<Props> = ({
                     fechaRegistroDesde: event.target.value,
                   }))
                 }
-                className="w-full h-9 rounded bg-gray-950 border border-gray-700 px-2"
+                className="w-full h-9 rounded bg-white border border-neutral-200 px-2"
               />
             </label>
 
             <label className="space-y-1">
-              <span className="text-gray-400">Registrado hasta</span>
+              <span className="text-neutral-600">Registrado hasta</span>
               <input
                 type="date"
                 value={borrador.fechaRegistroHasta || ""}
@@ -480,7 +480,7 @@ const ListarInteresados: React.FC<Props> = ({
                     fechaRegistroHasta: event.target.value,
                   }))
                 }
-                className="w-full h-9 rounded bg-gray-950 border border-gray-700 px-2"
+                className="w-full h-9 rounded bg-white border border-neutral-200 px-2"
               />
             </label>
 
@@ -494,9 +494,9 @@ const ListarInteresados: React.FC<Props> = ({
                     soloSeguimiento: event.target.checked,
                   }))
                 }
-                className="accent-yellow-400"
+                className="accent-neutral-900"
               />
-              <span className="text-gray-300">
+              <span className="text-neutral-700">
                 Solo los que requieren seguimiento
               </span>
             </label>
@@ -511,16 +511,16 @@ const ListarInteresados: React.FC<Props> = ({
                     soloSeguimientoVencido: event.target.checked,
                   }))
                 }
-                className="accent-red-400"
+                className="accent-neutral-900"
               />
-              <span className="text-gray-300">Solo seguimientos vencidos</span>
+              <span className="text-neutral-700">Solo seguimientos vencidos</span>
             </label>
 
             <div className="sm:col-span-2 flex gap-2 justify-end">
               <button
                 type="button"
                 onClick={limpiarFiltros}
-                className="px-3 py-2 rounded-lg border border-gray-700 text-gray-300"
+                className="px-3 py-2 rounded-lg border border-neutral-200 text-neutral-700"
               >
                 Limpiar
               </button>
@@ -539,11 +539,11 @@ const ListarInteresados: React.FC<Props> = ({
 
       <div className="tv-scroll-yellow p-3 space-y-2 max-h-[calc(100vh-250px)] overflow-y-auto">
         {cargando ? (
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-neutral-600">
             Cargando interesados...
           </div>
         ) : interesados.length === 0 ? (
-          <div className="py-12 text-center text-gray-500">
+          <div className="py-12 text-center text-neutral-600">
             No encontramos interesados con estos filtros.
           </div>
         ) : (
@@ -565,11 +565,11 @@ const ListarInteresados: React.FC<Props> = ({
                 className={`relative w-full overflow-hidden text-left rounded-xl border px-3 py-2.5 transition-all ${
                   consultaHoy
                     ? seleccionadoAhora
-                      ? "border-emerald-300 bg-emerald-950/55 shadow-[0_0_0_1px_rgba(110,231,183,0.14)]"
-                      : "border-emerald-500/45 bg-gradient-to-r from-emerald-950/45 via-gray-900/90 to-gray-900/80 hover:border-emerald-400/70"
+                      ? "border-emerald-300 bg-emerald-50 shadow-sm"
+                      : "border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-white hover:border-emerald-200"
                     : seleccionadoAhora
-                      ? "border-yellow-400 bg-yellow-400/5"
-                      : "border-gray-800 bg-gray-900/70 hover:border-gray-600"
+                      ? "border-neutral-300 bg-[#fff6d6]"
+                      : "border-neutral-200 bg-white hover:border-neutral-200"
                 }`}
               >
                 {consultaHoy && (
@@ -579,12 +579,12 @@ const ListarInteresados: React.FC<Props> = ({
                 <div className="flex items-start justify-between gap-2 pl-0.5">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="font-bold text-sm text-white truncate">
+                      <div className="font-bold text-sm text-neutral-900 truncate">
                         {interesado.nombre || "Cliente WhatsApp"}
                       </div>
 
                       {consultaHoy && (
-                        <span className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-emerald-300">
+                        <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-emerald-700">
                           HOY
                         </span>
                       )}
@@ -592,7 +592,7 @@ const ListarInteresados: React.FC<Props> = ({
 
                     <div
                       className={`text-[11px] mt-0.5 ${
-                        consultaHoy ? "text-emerald-200/70" : "text-gray-500"
+                        consultaHoy ? "text-emerald-800" : "text-neutral-600"
                       }`}
                     >
                       {interesado.telefono || "Número pendiente de resolver"}
@@ -617,7 +617,7 @@ const ListarInteresados: React.FC<Props> = ({
 
                 <div className="mt-2 flex items-end justify-between gap-3 pl-0.5">
                   <div className="min-w-0">
-                    <div className="font-semibold text-[12px] text-yellow-300 truncate">
+                    <div className="font-semibold text-[12px] text-[#7a5a00] truncate">
                       {interesado.marcaInteres || interesado.modeloInteres
                         ? `${interesado.marcaInteres || ""} ${
                             interesado.modeloInteres || ""
@@ -627,7 +627,7 @@ const ListarInteresados: React.FC<Props> = ({
                     </div>
 
                     {interesado.codigoReferencia && (
-                      <div className="text-[10px] text-gray-600 mt-0.5 truncate">
+                      <div className="text-[10px] text-neutral-600 mt-0.5 truncate">
                         Ref. {interesado.codigoReferencia}
                       </div>
                     )}
@@ -637,8 +637,8 @@ const ListarInteresados: React.FC<Props> = ({
                     <div
                       className={`inline-flex items-center gap-1 text-[10px] ${
                         consultaHoy
-                          ? "font-semibold text-emerald-300"
-                          : "text-gray-500"
+                          ? "font-semibold text-emerald-700"
+                          : "text-neutral-600"
                       }`}
                     >
                       <Clock3 size={11} />
@@ -650,7 +650,7 @@ const ListarInteresados: React.FC<Props> = ({
                 {interesado.estadoConsulta === "CERRADO" &&
                   interesado.motivoSeguimiento && (
                     <div
-                      className="mt-2 pl-0.5 text-[10px] text-rose-200/80 truncate"
+                      className="mt-2 pl-0.5 text-[10px] text-rose-700 truncate"
                       title={interesado.motivoSeguimiento}
                     >
                       Motivo:{" "}
@@ -662,8 +662,8 @@ const ListarInteresados: React.FC<Props> = ({
                     <span
                       className={`text-[10px] font-semibold ${
                         interesado.seguimientoVencido
-                          ? "text-red-300"
-                          : "text-yellow-300"
+                          ? "text-red-700"
+                          : "text-[#7a5a00]"
                       }`}
                     >
                       Seguimiento{" "}
@@ -679,8 +679,8 @@ const ListarInteresados: React.FC<Props> = ({
         )}
       </div>
 
-      <div className="p-3 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 text-gray-400">
+      <div className="p-3 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2 text-neutral-600">
           <span>Mostrar</span>
 
           <select
@@ -700,7 +700,7 @@ const ListarInteresados: React.FC<Props> = ({
                 numeroPagina: 1,
               }));
             }}
-            className="bg-gray-900 border border-gray-700 rounded px-2 py-1"
+            className="bg-white border border-neutral-200 rounded px-2 py-1"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -710,7 +710,7 @@ const ListarInteresados: React.FC<Props> = ({
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3">
-          <span className="text-gray-500">
+          <span className="text-neutral-600">
             Página {aplicados.numeroPagina} de {totalPaginas}
           </span>
 
@@ -719,7 +719,7 @@ const ListarInteresados: React.FC<Props> = ({
               type="button"
               onClick={() => cambiarPagina(aplicados.numeroPagina - 1)}
               disabled={aplicados.numeroPagina <= 1}
-              className="h-8 w-8 rounded bg-gray-900 border border-gray-700 grid place-items-center disabled:opacity-30"
+              className="h-8 w-8 rounded bg-white border border-neutral-200 grid place-items-center disabled:opacity-30"
             >
               <ChevronLeft size={15} />
             </button>
@@ -728,7 +728,7 @@ const ListarInteresados: React.FC<Props> = ({
               type="button"
               onClick={() => cambiarPagina(aplicados.numeroPagina + 1)}
               disabled={aplicados.numeroPagina >= totalPaginas}
-              className="h-8 w-8 rounded bg-gray-900 border border-gray-700 grid place-items-center disabled:opacity-30"
+              className="h-8 w-8 rounded bg-white border border-neutral-200 grid place-items-center disabled:opacity-30"
             >
               <ChevronRight size={15} />
             </button>

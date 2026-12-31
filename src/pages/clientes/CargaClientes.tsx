@@ -154,15 +154,15 @@ const CargaClientes: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      <header className="border-b border-gray-800 bg-gray-950/95 sticky top-0 z-30 backdrop-blur">
+    <div className="min-h-screen bg-[#f7f7f7] text-neutral-900">
+      <header className="border-b border-neutral-200 bg-white sticky top-0 z-30 backdrop-blur">
         <div className="max-w-[1700px] mx-auto px-4 py-4">
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
             <div className="flex items-start gap-3">
               <BotonVolverPanel className="mt-1" />
 
               <div>
-                <div className="text-[10px] uppercase tracking-[0.18em] font-bold text-yellow-400/80">
+                <div className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#7a5a00]">
                   Gestión de clientes
                 </div>
 
@@ -170,7 +170,7 @@ const CargaClientes: React.FC = () => {
                   Interesados y seguimiento comercial
                 </h1>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-neutral-600 mt-1">
                   Clientes cargados manualmente y contactos registrados
                   automáticamente desde Panambí/WhatsApp.
                 </p>
@@ -186,7 +186,7 @@ const CargaClientes: React.FC = () => {
                   onChange={(event) =>
                     setFechaSincronizacion(event.target.value)
                   }
-                  className="h-10 rounded-lg border border-gray-700 bg-gray-900 px-3 text-sm text-gray-200 focus:outline-none focus:border-emerald-400"
+                  className="h-10 rounded-lg border border-neutral-300 bg-white px-3 text-sm text-neutral-800 focus:outline-none focus:border-emerald-400"
                   title="Fecha de chats a sincronizar"
                 />
 
@@ -194,7 +194,7 @@ const CargaClientes: React.FC = () => {
                   type="button"
                   onClick={() => void sincronizarWhatsApp()}
                   disabled={sincronizandoWhatsApp || !fechaSincronizacion}
-                  className="px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-sm inline-flex items-center justify-center gap-2 hover:border-emerald-400 disabled:opacity-50"
+                  className="px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm inline-flex items-center justify-center gap-2 hover:border-emerald-400 disabled:opacity-50"
                   title="Trae los chats de la fecha seleccionada y actualiza los interesados sin duplicarlos"
                 >
                   <CloudDownload
@@ -214,7 +214,7 @@ const CargaClientes: React.FC = () => {
                   void cargarResumen();
                 }}
                 disabled={cargandoResumen}
-                className="px-3 py-2 rounded-lg border border-gray-700 bg-gray-900 text-sm inline-flex items-center justify-center gap-2 hover:border-yellow-400 disabled:opacity-50"
+                className="px-3 py-2 rounded-lg border border-neutral-200 bg-white text-sm inline-flex items-center justify-center gap-2 hover:border-neutral-400 disabled:opacity-50"
               >
                 <RefreshCw
                   size={16}
@@ -230,35 +230,35 @@ const CargaClientes: React.FC = () => {
               label="Activos"
               value={resumen.totalActivos}
               icon={<UsersRound size={17} />}
-              className="text-sky-300"
+              className="text-sky-700"
             />
 
             <MiniResumen
               label="Consultas hoy"
               value={resumen.interaccionesDelDia}
               icon={<UserRoundCheck size={17} />}
-              className="text-emerald-300"
+              className="text-emerald-700"
             />
 
             <MiniResumen
               label="Seguimientos"
               value={resumen.pendientesSeguimiento}
               icon={<ClockAlert size={17} />}
-              className="text-yellow-300"
+              className="text-[#7a5a00]"
             />
 
             <MiniResumen
               label="Vencidos"
               value={resumen.seguimientosVencidos}
               icon={<ClockAlert size={17} />}
-              className="text-orange-300"
+              className="text-orange-700"
             />
 
             <MiniResumen
               label="Sin respuesta"
               value={resumen.sinRespuesta}
               icon={<MessageSquareOff size={17} />}
-              className="text-red-300 col-span-2 lg:col-span-1"
+              className="text-red-700 col-span-2 lg:col-span-1"
             />
           </div>
         </div>
@@ -290,7 +290,7 @@ const MiniResumen: React.FC<{
   icon: React.ReactNode;
   className?: string;
 }> = ({ label, value, icon, className = "" }) => (
-  <div className="rounded-xl border border-gray-800 bg-gray-900 px-3 py-2.5">
+  <div className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5">
     <div className={`flex items-center gap-2 ${className}`}>
       {icon}
       <span className="text-xs font-semibold">{label}</span>

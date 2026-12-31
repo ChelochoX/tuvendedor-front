@@ -30,6 +30,7 @@ import { useUsuario } from "../context/UsuarioContext";
 import "tippy.js/dist/tippy.css";
 import "tippy.js/themes/light.css";
 import Tippy from "@tippyjs/react";
+import TarjetaPublica from "./marketplace/TarjetaPublica";
 
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { abrirWhatsapp } from "../utils/whatsapp";
@@ -285,7 +286,7 @@ const ProductoCard: React.FC<Props> = ({
     notaDescripcion: string;
     confirmButtonText?: string;
   }) => {
-    const colorPrincipal = variante === "purple" ? "#e879f9" : "#facc15";
+    const colorPrincipal = variante === "purple" ? "#86198f" : "#7a5a00";
 
     const colorFondo =
       variante === "purple" ? "rgba(217,70,239,.10)" : "rgba(250,204,21,.10)";
@@ -322,15 +323,15 @@ const ProductoCard: React.FC<Props> = ({
                   padding:12px;
                   border-radius:16px;
                   background:${
-                    plan.recomendado ? colorFondo : "rgba(255,255,255,.045)"
+                    plan.recomendado ? colorFondo : "#fafafa"
                   };
                   border:1px solid ${
-                    plan.recomendado ? colorBorde : "rgba(255,255,255,.08)"
+                    plan.recomendado ? colorBorde : "#e3e3e3"
                   };
                 ">
                   <div>
                     <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-                      <span style="color:#fff; font-size:13px; font-weight:950;">
+                      <span style="color:#1b1b1b; font-size:13px; font-weight:950;">
                         ${plan.nombre}
                       </span>
 
@@ -354,7 +355,7 @@ const ProductoCard: React.FC<Props> = ({
                       }
                     </div>
 
-                    <p style="margin:5px 0 0; color:rgba(255,255,255,.62); font-size:11px; line-height:1.35;">
+                    <p style="margin:5px 0 0; color:#5f5f5f; font-size:11px; line-height:1.35;">
                       ${plan.descripcion}
                     </p>
                   </div>
@@ -412,8 +413,8 @@ const ProductoCard: React.FC<Props> = ({
       confirmButtonText,
       cancelButtonText: "Ahora no",
       buttonsStyling: false,
-      background: "#0b111c",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
       width: 480,
       padding: 0,
       customClass: {
@@ -444,12 +445,12 @@ const ProductoCard: React.FC<Props> = ({
       text: "Esta acción eliminará también las imágenes y videos asociados.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#facc15",
+      confirmButtonColor: "#ffd02b",
       cancelButtonColor: "#6b7280",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
-      background: "#1e1f23",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
     });
 
     if (!confirm.isConfirmed) return;
@@ -462,8 +463,8 @@ const ProductoCard: React.FC<Props> = ({
         text: "Por favor, esperá un momento.",
         allowOutsideClick: false,
         showConfirmButton: false,
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
         didOpen: () => Swal.showLoading(),
       });
 
@@ -474,8 +475,8 @@ const ProductoCard: React.FC<Props> = ({
         title: "Publicación eliminada",
         timer: 1600,
         showConfirmButton: false,
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       onEliminado?.(producto.id);
@@ -489,8 +490,8 @@ const ProductoCard: React.FC<Props> = ({
           error?.response?.data?.Message ||
           error?.message ||
           "Ocurrió un error",
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setEliminando(false);
@@ -510,7 +511,7 @@ const ProductoCard: React.FC<Props> = ({
     const res = await Swal.fire({
       title: "⭐ Destacar publicación",
       html: `
-        <p style="color:#ddd">Elegí cuántos días querés destacar.</p>
+        <p style="color:#5f5f5f;">Elegí cuántos días querés destacar.</p>
 
         <select id="dias" class="swal2-input" style="color:black;">
           <option value="7">7 días</option>
@@ -520,8 +521,8 @@ const ProductoCard: React.FC<Props> = ({
       `,
       showCancelButton: true,
       confirmButtonText: "Destacar",
-      background: "#1e1f23",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
       preConfirm: () =>
         Number((document.getElementById("dias") as HTMLSelectElement).value),
     });
@@ -540,8 +541,8 @@ const ProductoCard: React.FC<Props> = ({
       cancelButtonColor: "#6b7280",
       confirmButtonText: "Quitar",
       cancelButtonText: "Cancelar",
-      background: "#1e1f23",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
     });
 
     if (!confirm.isConfirmed) return;
@@ -556,8 +557,8 @@ const ProductoCard: React.FC<Props> = ({
         title: "Destacado quitado",
         timer: 1400,
         showConfirmButton: false,
-        background: "#1e1e1e",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       window.dispatchEvent(new Event("actualizar-publicaciones"));
@@ -570,8 +571,8 @@ const ProductoCard: React.FC<Props> = ({
           err?.response?.data?.Message ||
           err?.message ||
           "Ocurrió un error",
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setOperandoDestacado(false);
@@ -636,8 +637,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
         title: "¿Quitar de publicación especial?",
         icon: "warning",
         showCancelButton: true,
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
         confirmButtonColor: "#ef4444",
         confirmButtonText: "Quitar",
         cancelButtonText: "Cancelar",
@@ -655,8 +656,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
           title: "Quitado de publicaciones especiales",
           timer: 1400,
           showConfirmButton: false,
-          background: "#1e1f23",
-          color: "#fff",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
 
         window.dispatchEvent(new Event("actualizar-publicaciones"));
@@ -669,8 +670,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
             err?.response?.data?.Message ||
             err?.message ||
             "Ocurrió un error",
-          background: "#1e1f23",
-          color: "#fff",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
       } finally {
         setOperandoEspecial(false);
@@ -692,8 +693,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
           icon: "info",
           title: "Sin temporadas",
           text: "El administrador no configuró temporadas.",
-          background: "#1e1f23",
-          color: "#fff",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
 
         return;
@@ -708,15 +709,15 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
       const res = await Swal.fire({
         title: "🎉 Publicación especial",
         html: `
-          <p style="color:#ccc;">Seleccioná la temporada:</p>
+          <p style="color:#5f5f5f;">Seleccioná la temporada:</p>
 
           <select id="temporada" class="swal2-input" style="color:black;">
             ${opciones}
           </select>
         `,
         showCancelButton: true,
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
         confirmButtonText: "Activar",
         preConfirm: () =>
           Number(
@@ -735,8 +736,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
         title: "🎉 Activado como publicación especial",
         timer: 1500,
         showConfirmButton: false,
-        background: "#1e1e1e",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       window.dispatchEvent(new Event("actualizar-publicaciones"));
@@ -749,8 +750,8 @@ Quiero activar este servicio. Me confirmás la disponibilidad, forma de pago y c
           err?.response?.data?.Message ||
           err?.message ||
           "Ocurrió un error",
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setOperandoEspecial(false);
@@ -820,8 +821,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
         title: "⭐ Publicación destacada",
         timer: 1400,
         showConfirmButton: false,
-        background: "#1e1e1e",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       window.dispatchEvent(new Event("actualizar-publicaciones"));
@@ -834,8 +835,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
           err?.response?.data?.Message ||
           err?.message ||
           "Ocurrió un error",
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setOperandoDestacado(false);
@@ -895,12 +896,12 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
       text: "Esta acción indicará que el producto ya fue vendido.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#22c55e",
+      confirmButtonColor: "#166a3c",
       cancelButtonColor: "#6b7280",
       confirmButtonText: "Sí, marcar como vendido",
       cancelButtonText: "Cancelar",
-      background: "#1e1f23",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
     });
 
     if (!confirm.isConfirmed) return;
@@ -913,8 +914,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
         title: "Producto marcado como vendido",
         timer: 1400,
         showConfirmButton: false,
-        background: "#1e1e1e",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       window.dispatchEvent(new Event("actualizar-publicaciones"));
@@ -927,8 +928,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
           err?.response?.data?.Message ||
           err?.message ||
           "Ocurrió un error",
-        background: "#1e1f23",
-        color: "#fff",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     }
   };
@@ -1016,6 +1017,19 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
         ? "Te asesoramos"
         : "Consultá ahora";
 
+  /* Vista pública del marketplace: tarjeta nueva, mismos datos y destino. */
+  if (!mostrarAcciones) {
+    return (
+      <TarjetaPublica
+        producto={producto}
+        onClick={handleVerDetalle}
+        cantidadFotos={cantidadFotos}
+        categoria={categoriaVisible}
+        gestion={`${tituloGestionPublica} · ${subtituloGestionPublica}`}
+      />
+    );
+  }
+
   return (
     <Link
       to={`/producto/${producto.id}`}
@@ -1033,19 +1047,19 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
       <div
         className={[
           "relative isolate overflow-hidden rounded-2xl bg-white",
-          "shadow-sm ring-1 ring-inset ring-slate-200",
+          "shadow-sm ring-1 ring-inset ring-neutral-200",
           "transition-[box-shadow,ring-color] duration-200 ease-out",
           "group-hover:ring-2 group-hover:ring-inset group-hover:ring-indigo-300",
-          "group-hover:shadow-[0_12px_30px_-15px_rgba(99,102,241,0.35)]",
+          "group-hover:shadow-sm",
           destacadoActivo
-            ? "ring-2 ring-inset ring-yellow-400 shadow-[0_12px_30px_-16px_rgba(250,204,21,0.65)]"
+            ? "ring-2 ring-inset ring-neutral-300 shadow-sm"
             : "",
           isCompact ? "text-[13px]" : "text-sm",
         ].join(" ")}
       >
         <div
           className={[
-            "relative z-0 w-full overflow-hidden border-0 bg-black",
+            "relative z-0 w-full overflow-hidden border-0 bg-white",
             isCompact ? "aspect-[16/10]" : "aspect-[4/3]",
           ].join(" ")}
           style={{
@@ -1071,7 +1085,9 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
           {producto.esTemporada && producto.badgeTexto && (
             <div
               className={[
-                "absolute right-2 top-2 z-10",
+                destacadoActivo
+                  ? "absolute left-2 top-8 z-10"
+                  : "absolute right-2 top-2 z-10",
                 "flex items-center gap-1 rounded-full shadow-md",
                 isCompact
                   ? "px-2 py-[2px] text-[9px]"
@@ -1079,7 +1095,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
               ].join(" ")}
               style={{
                 backgroundColor: producto.badgeColor || "#ef4444",
-                color: "#fff",
+                color: "#1b1b1b",
               }}
               title={`Temporada: ${producto.badgeTexto}`}
             >
@@ -1129,8 +1145,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
               className={[
                 "absolute bottom-2 left-2 z-10",
                 "flex items-center gap-1 rounded-full",
-                "border border-white/20 bg-black/65",
-                "font-semibold text-white shadow-sm backdrop-blur-sm",
+                "border border-neutral-200 bg-white",
+                "font-semibold text-neutral-900 shadow-sm backdrop-blur-sm",
                 isCompact ? "px-1.5 py-0.5 text-[8px]" : "px-2 py-1 text-[9px]",
               ].join(" ")}
             >
@@ -1150,20 +1166,20 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                 <span
                   className={[
                     "flex h-8 w-8 items-center justify-center rounded-full",
-                    "bg-black/22",
-                    "shadow-[0_2px_8px_rgba(0,0,0,0.28)]",
+                    "bg-white",
+                    "shadow-sm",
                     "backdrop-blur-[3px]",
                   ].join(" ")}
                 >
-                  <EyeIcon className="h-[18px] w-[18px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]" />
+                  <EyeIcon className="h-[18px] w-[18px] text-neutral-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]" />
                 </span>
 
                 <span
                   className={[
                     "min-w-[18px] rounded-full",
-                    "bg-black/22",
+                    "bg-white",
                     "px-1 py-[1px] text-center",
-                    "text-[8px] font-extrabold leading-none text-white",
+                    "text-[8px] font-extrabold leading-none text-neutral-900",
                     "shadow-sm backdrop-blur-[3px]",
                   ].join(" ")}
                 >
@@ -1188,7 +1204,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
         >
           <h3
             className={[
-              "line-clamp-2 font-semibold leading-snug text-slate-800",
+              "line-clamp-2 break-words font-semibold leading-snug text-neutral-900",
               isCompact ? "text-[11px]" : "text-[12px] sm:text-[13px]",
             ].join(" ")}
             dangerouslySetInnerHTML={{
@@ -1196,8 +1212,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
             }}
           />
 
-          <div className="mt-1 flex min-w-0 items-center gap-1.5 text-slate-500">
-            <TagIcon className="h-3 w-3 shrink-0 text-amber-500" />
+          <div className="mt-1 flex min-w-0 items-center gap-1.5 text-neutral-600">
+            <TagIcon className="h-3 w-3 shrink-0 text-[#7a5a00]" />
 
             <span
               className={[
@@ -1212,7 +1228,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <p
               className={[
-                "font-black leading-none tracking-[-0.02em] text-emerald-600",
+                "font-black leading-none tracking-[-0.02em] text-emerald-700",
                 isCompact ? "text-[12px]" : "text-[13px] sm:text-[15px]",
               ].join(" ")}
             >
@@ -1239,17 +1255,17 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
             <div
               className={[
                 "mt-2 flex items-center gap-2 rounded-xl",
-                "bg-gradient-to-r from-emerald-50 via-white to-emerald-100/80",
+                "bg-gradient-to-r from-emerald-50 via-white to-emerald-50",
                 "px-2.5 py-2",
                 "ring-1 ring-inset ring-emerald-200",
-                "shadow-[0_5px_14px_-10px_rgba(16,185,129,0.8)]",
+                "shadow-sm",
                 "transition-colors duration-200",
               ].join(" ")}
             >
               <div
                 className={[
                   "flex shrink-0 items-center justify-center",
-                  "rounded-md bg-slate-900 text-yellow-400 shadow-sm",
+                  "rounded-md bg-white text-[#7a5a00] shadow-sm",
                   isCompact ? "h-6 w-6" : "h-7 w-7",
                 ].join(" ")}
               >
@@ -1264,7 +1280,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                     Cuota desde
                   </span>
 
-                  <span className="shrink-0 text-[7px] font-bold text-slate-500 sm:text-[8px]">
+                  <span className="shrink-0 text-[7px] font-bold text-neutral-600 sm:text-[8px]">
                     × {primeraCuota.cuotas} cuotas
                   </span>
                 </div>
@@ -1289,14 +1305,14 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                 "bg-gradient-to-r from-sky-50 via-white to-blue-50",
                 "px-2.5 py-2",
                 "ring-1 ring-inset ring-sky-200",
-                "shadow-[0_5px_14px_-10px_rgba(14,165,233,0.75)]",
+                "shadow-sm",
                 "transition-colors duration-200",
               ].join(" ")}
             >
               <div
                 className={[
                   "flex shrink-0 items-center justify-center",
-                  "rounded-md bg-slate-900 text-sky-300 shadow-sm",
+                  "rounded-md bg-white text-sky-700 shadow-sm",
                   isCompact ? "h-6 w-6" : "h-7 w-7",
                 ].join(" ")}
               >
@@ -1317,7 +1333,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
 
                 <p
                   className={[
-                    "mt-0.5 font-semibold leading-tight text-slate-600",
+                    "mt-0.5 font-semibold leading-tight text-neutral-600",
                     isCompact ? "text-[8px]" : "text-[9px] sm:text-[10px]",
                   ].join(" ")}
                 >
@@ -1333,15 +1349,15 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                 "mt-2 flex min-h-[56px] items-center gap-2 rounded-xl",
                 "bg-gradient-to-r from-amber-50 via-white to-yellow-50",
                 "px-2.5 py-2",
-                "ring-1 ring-inset ring-amber-200",
-                "shadow-[0_5px_14px_-10px_rgba(245,158,11,0.75)]",
+                "ring-1 ring-inset ring-neutral-300",
+                "shadow-sm",
                 "transition-colors duration-200",
               ].join(" ")}
             >
               <div
                 className={[
                   "flex shrink-0 items-center justify-center",
-                  "rounded-md bg-slate-900 text-yellow-400 shadow-sm",
+                  "rounded-md bg-white text-[#7a5a00] shadow-sm",
                   isCompact ? "h-6 w-6" : "h-7 w-7",
                 ].join(" ")}
               >
@@ -1362,7 +1378,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
 
                 <p
                   className={[
-                    "mt-0.5 font-semibold leading-tight text-slate-600",
+                    "mt-0.5 font-semibold leading-tight text-neutral-600",
                     isCompact ? "text-[8px]" : "text-[9px] sm:text-[10px]",
                   ].join(" ")}
                 >
@@ -1393,13 +1409,13 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
             <div
               className={[
                 "mt-2 overflow-hidden rounded-xl border",
-                "border-slate-200/90",
+                "border-neutral-200",
                 isCompact ? "-mx-2.5 -mb-2.5" : "-mx-3 -mb-3",
               ].join(" ")}
             >
               <div
                 className={[
-                  "flex items-center gap-2 border-b border-amber-100/90",
+                  "flex items-center gap-2 border-b border-[#ecd58a]",
                   "bg-gradient-to-r from-amber-50 via-white to-orange-50",
                   "transition-colors duration-200 ease-out",
                   "group-hover:from-orange-50 group-hover:via-amber-50 group-hover:to-yellow-50",
@@ -1409,7 +1425,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                 <div
                   className={[
                     "flex shrink-0 items-center justify-center rounded-full",
-                    "bg-slate-900 text-yellow-400 shadow-sm",
+                    "bg-white text-[#7a5a00] shadow-sm",
                     isCompact ? "h-7 w-7" : "h-8 w-8",
                   ].join(" ")}
                 >
@@ -1435,7 +1451,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
 
                   <p
                     className={[
-                      "mt-1 truncate font-semibold leading-tight text-slate-600",
+                      "mt-1 truncate font-semibold leading-tight text-neutral-600",
                       isCompact ? "text-[8px]" : "text-[9px]",
                     ].join(" ")}
                   >
@@ -1470,7 +1486,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                     className={[
                       "flex shrink-0 items-center justify-center rounded-full",
                       "border-2 border-white bg-gradient-to-br",
-                      "from-indigo-500 to-blue-600 text-white shadow-sm",
+                      "from-indigo-500 to-blue-600 text-neutral-900 shadow-sm",
                       "ring-1 ring-indigo-200",
                       isCompact ? "h-7 w-7" : "h-8 w-8",
                     ].join(" ")}
@@ -1494,7 +1510,7 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
 
                   <p
                     className={[
-                      "mt-1 truncate font-bold leading-tight text-slate-800",
+                      "mt-1 truncate font-bold leading-tight text-neutral-900",
                       isCompact ? "text-[9px]" : "text-[10px] sm:text-[11px]",
                     ].join(" ")}
                     title={nombreVendedorVisible}
@@ -1508,9 +1524,9 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
             <div
               className={[
                 "mt-2 flex min-w-0 items-center gap-2 rounded-lg",
-                "bg-gradient-to-r from-slate-50 to-amber-50/40",
+                "bg-gradient-to-r from-slate-50 to-[#fff6d6]",
                 "px-2 py-1.5",
-                "ring-1 ring-inset ring-slate-100",
+                "ring-1 ring-inset ring-neutral-200",
                 "transition-colors duration-200",
               ].join(" ")}
             >
@@ -1519,13 +1535,13 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[6px] font-black uppercase leading-none tracking-[0.08em] text-amber-700/75 sm:text-[7px]">
+                <p className="text-[6px] font-black uppercase leading-none tracking-[0.08em] text-amber-800 sm:text-[7px]">
                   Ubicación
                 </p>
 
                 <p
                   className={[
-                    "mt-0.5 truncate font-medium leading-tight text-slate-600",
+                    "mt-0.5 truncate font-medium leading-tight text-neutral-600",
                     isCompact ? "text-[8px]" : "text-[9px] sm:text-[10px]",
                   ].join(" ")}
                   title={ubicacionVisible}
@@ -1552,8 +1568,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                   disabled={producto.estado === "Vendido"}
                   className={`transition ${
                     producto.estado === "Vendido"
-                      ? "cursor-not-allowed text-gray-300"
-                      : "text-gray-400 hover:text-blue-500"
+                      ? "cursor-not-allowed text-neutral-700"
+                      : "text-neutral-600 hover:text-blue-700"
                   }`}
                   onClick={handleEditar}
                 >
@@ -1567,8 +1583,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                   disabled={eliminando}
                   className={`transition ${
                     eliminando
-                      ? "cursor-not-allowed text-gray-300"
-                      : "text-gray-400 hover:text-red-500"
+                      ? "cursor-not-allowed text-neutral-700"
+                      : "text-neutral-600 hover:text-red-700"
                   }`}
                   onClick={handleEliminar}
                 >
@@ -1581,8 +1597,8 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
                   type="button"
                   className={`transition ${
                     producto.estado === "Vendido"
-                      ? "cursor-not-allowed text-green-400"
-                      : "text-gray-400 hover:text-green-500"
+                      ? "cursor-not-allowed text-emerald-700"
+                      : "text-neutral-600 hover:text-emerald-700"
                   }`}
                   onClick={(e) => {
                     e.preventDefault();

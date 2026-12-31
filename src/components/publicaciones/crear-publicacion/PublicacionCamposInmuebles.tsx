@@ -16,12 +16,12 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
   const inmueble = form.camposInmuebles;
 
   return (
-    <section className="rounded-2xl border border-yellow-400/20 bg-yellow-400/5 p-4">
+    <section className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-4">
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-yellow-300">
+        <h3 className="text-lg font-bold text-neutral-900">
           Detalles inmobiliarios
         </h3>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-neutral-600">
           Estos datos ayudan a presentar mejor la propiedad. Por ahora se usan
           para ordenar la carga; luego podemos guardarlos en una tabla propia.
         </p>
@@ -31,7 +31,7 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
         <select
           value={inmueble.tipoOperacion}
           onChange={(e) => onCampoInmueble("tipoOperacion", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
         >
           <option value="">Operación</option>
           <option value="Venta">Venta</option>
@@ -42,7 +42,7 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
         <select
           value={inmueble.tipoPropiedad}
           onChange={(e) => onCampoInmueble("tipoPropiedad", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
         >
           <option value="">Tipo de propiedad</option>
           <option value="Terreno">Terreno</option>
@@ -59,14 +59,14 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
         <input
           value={inmueble.barrio}
           onChange={(e) => onCampoInmueble("barrio", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
           placeholder="Barrio / zona"
         />
 
         <select
           value={inmueble.moneda}
           onChange={(e) => onCampoInmueble("moneda", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
         >
           <option value="PYG">Guaraníes</option>
           <option value="USD">Dólares</option>
@@ -75,7 +75,7 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
         <input
           value={inmueble.superficieTerreno}
           onChange={(e) => onCampoInmueble("superficieTerreno", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
           placeholder="Superficie terreno m²"
         />
 
@@ -84,28 +84,28 @@ const PublicacionCamposInmuebles: React.FC<Props> = ({
           onChange={(e) =>
             onCampoInmueble("superficieConstruida", e.target.value)
           }
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
           placeholder="Superficie construida m²"
         />
 
         <input
           value={inmueble.dormitorios}
           onChange={(e) => onCampoInmueble("dormitorios", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
           placeholder="Dormitorios"
         />
 
         <input
           value={inmueble.banos}
           onChange={(e) => onCampoInmueble("banos", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
           placeholder="Baños"
         />
 
         <input
           value={inmueble.cocheras}
           onChange={(e) => onCampoInmueble("cocheras", e.target.value)}
-          className="rounded-xl border border-white/10 bg-gray-950 px-4 py-3 text-white outline-none focus:border-yellow-400 md:col-span-2"
+          className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900 md:col-span-2"
           placeholder="Cocheras"
         />
       </div>

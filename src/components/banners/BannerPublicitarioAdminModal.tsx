@@ -110,7 +110,7 @@ function CampoNumero({
         onChange={(event) => aplicarValor(event.target.value)}
         onBlur={normalizarAlSalir}
         onFocus={(event) => event.target.select()}
-        className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+        className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
         disabled={disabled}
       />
     </div>
@@ -370,16 +370,16 @@ function SelectorImagen({
   return (
     <div className="flex flex-col gap-2">
       <div>
-        <label htmlFor={id} className="text-sm font-semibold text-gray-200">
+        <label htmlFor={id} className="text-sm font-semibold text-neutral-800">
           {titulo}
         </label>
 
-        <p className="mt-1 text-xs leading-5 text-gray-400">{ayuda}</p>
+        <p className="mt-1 text-xs leading-5 text-neutral-600">{ayuda}</p>
       </div>
 
       <label
         htmlFor={id}
-        className="grid min-h-[170px] cursor-pointer place-items-center overflow-hidden rounded-xl border border-dashed border-yellow-400/60 bg-black/30 transition hover:border-yellow-300 hover:bg-black/50"
+        className="grid min-h-[170px] cursor-pointer place-items-center overflow-hidden rounded-xl border border-dashed border-[#ecd58a] bg-white transition hover:border-neutral-400 hover:bg-white"
       >
         {preview ? (
           <img
@@ -388,10 +388,10 @@ function SelectorImagen({
             className="h-[170px] w-full object-cover"
           />
         ) : (
-          <div className="flex flex-col items-center gap-2 px-4 py-8 text-center text-gray-400">
+          <div className="flex flex-col items-center gap-2 px-4 py-8 text-center text-neutral-600">
             <ImagePlus size={30} />
 
-            <strong className="text-sm text-yellow-400">
+            <strong className="text-sm text-[#7a5a00]">
               Seleccionar imagen
             </strong>
 
@@ -412,7 +412,7 @@ function SelectorImagen({
       />
 
       {archivo && (
-        <p className="text-xs text-gray-400">Archivo listo: {archivo.name}</p>
+        <p className="text-xs text-neutral-600">Archivo listo: {archivo.name}</p>
       )}
     </div>
   );
@@ -652,24 +652,24 @@ export default function BannerPublicitarioAdminModal({
           overflow-y-auto
           rounded-2xl
           border
-          border-yellow-400/30
-          bg-[#202124]
-          text-white
+          border-[#ecd58a]
+          bg-white
+          text-neutral-900
           shadow-2xl
           [scrollbar-width:thin]
           [scrollbar-color:#facc15_rgba(255,255,255,0.08)]
           [&::-webkit-scrollbar]:w-2
           [&::-webkit-scrollbar-track]:rounded-full
-          [&::-webkit-scrollbar-track]:bg-white/10
+          [&::-webkit-scrollbar-track]:bg-neutral-100
           [&::-webkit-scrollbar-thumb]:rounded-full
           [&::-webkit-scrollbar-thumb]:bg-yellow-400
           [&::-webkit-scrollbar-thumb:hover]:bg-yellow-300
           [&::-webkit-scrollbar-button]:hidden
         "
       >
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-[#202124] px-5 py-4">
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-neutral-200 bg-white px-5 py-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-400">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7a5a00]">
               Publicidad comercial
             </p>
 
@@ -682,7 +682,7 @@ export default function BannerPublicitarioAdminModal({
             type="button"
             onClick={onClose}
             disabled={procesando || procesandoImagen}
-            className="rounded-full bg-white/10 p-2 text-gray-200 transition hover:bg-white/20"
+            className="rounded-full bg-neutral-100 p-2 text-neutral-800 transition hover:bg-neutral-100"
             aria-label="Cerrar"
           >
             <X size={20} />
@@ -691,7 +691,7 @@ export default function BannerPublicitarioAdminModal({
 
         <form onSubmit={manejarSubmit} className="flex flex-col gap-5 p-5">
           {errores.length > 0 && (
-            <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
               <strong>Revisá estos puntos:</strong>
 
               <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -703,17 +703,17 @@ export default function BannerPublicitarioAdminModal({
           )}
 
           {procesandoImagen && (
-            <div className="rounded-xl border border-yellow-400/30 bg-yellow-400/10 px-4 py-3 text-sm text-yellow-100">
+            <div className="rounded-xl border border-[#ecd58a] bg-[#fff6d6] px-4 py-3 text-sm text-[#7a5a00]">
               Ajustando imagen automáticamente al tamaño requerido...
             </div>
           )}
 
           <section>
-            <h3 className="text-base font-bold text-yellow-400">
+            <h3 className="text-base font-bold text-neutral-900">
               Datos principales
             </h3>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-neutral-600">
               Información interna y textos visibles del anuncio.
             </p>
           </section>
@@ -729,7 +729,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("nombreCliente", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="Ej.: Ferretería San Miguel"
                 disabled={procesando || procesandoImagen}
               />
@@ -743,7 +743,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("titulo", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="Ej.: Promoción especial"
                 disabled={procesando || procesandoImagen}
               />
@@ -759,7 +759,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("subtitulo", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="Texto breve visible"
                 disabled={procesando || procesandoImagen}
               />
@@ -773,7 +773,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("etiqueta", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="Publicidad"
                 disabled={procesando || procesandoImagen}
               />
@@ -789,7 +789,7 @@ export default function BannerPublicitarioAdminModal({
                 actualizarValor("descripcion", event.target.value)
               }
               rows={3}
-              className="mt-2 w-full resize-y rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+              className="mt-2 w-full resize-y rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
               placeholder="Información adicional de la campaña"
               disabled={procesando || procesandoImagen}
             />
@@ -807,14 +807,14 @@ export default function BannerPublicitarioAdminModal({
                     event.target.value as BannerUbicacion,
                   )
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#18191c] px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 disabled={procesando || procesandoImagen}
               >
                 {ubicaciones.map((ubicacion) => (
                   <option
                     key={ubicacion}
                     value={ubicacion}
-                    className="bg-[#18191c] text-white"
+                    className="bg-white text-neutral-900"
                   >
                     {ubicacion}
                   </option>
@@ -841,7 +841,7 @@ export default function BannerPublicitarioAdminModal({
             />
           </div>
 
-          <div className="rounded-xl border border-yellow-400/25 bg-yellow-400/5 px-4 py-3 text-sm text-gray-200">
+          <div className="rounded-xl border border-[#ecd58a] bg-[#fff6d6] px-4 py-3 text-sm text-neutral-800">
             <p>
               Escritorio requerido:{" "}
               <strong>
@@ -859,13 +859,13 @@ export default function BannerPublicitarioAdminModal({
             </p>
 
             {medidaActual && (
-              <p className="mt-2 text-xs text-gray-400">
+              <p className="mt-2 text-xs text-neutral-600">
                 Configuración backend: escritorio {medidaActual.desktop},
                 celular {medidaActual.mobile}.
               </p>
             )}
 
-            <p className="mt-2 text-xs text-yellow-200">
+            <p className="mt-2 text-xs text-[#7a5a00]">
               Podés subir imágenes de cualquier medida. El sistema las ajusta
               antes de guardar.
             </p>
@@ -900,7 +900,7 @@ export default function BannerPublicitarioAdminModal({
           </div>
 
           {esEdicion && banner?.imagenMobileUrl && (
-            <label className="flex items-center gap-2 text-sm text-gray-200">
+            <label className="flex items-center gap-2 text-sm text-neutral-800">
               <input
                 type="checkbox"
                 checked={valores.eliminarImagenMobile}
@@ -912,18 +912,18 @@ export default function BannerPublicitarioAdminModal({
                   procesandoImagen ||
                   Boolean(archivos.imagenMobile)
                 }
-                className="accent-yellow-400"
+                className="accent-neutral-900"
               />
               Eliminar la imagen móvil actual
             </label>
           )}
 
-          <section className="border-t border-white/10 pt-5">
-            <h3 className="text-base font-bold text-yellow-400">
+          <section className="border-t border-neutral-200 pt-5">
+            <h3 className="text-base font-bold text-neutral-900">
               Destino del anuncio
             </h3>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-neutral-600">
               Configurá la acción principal y WhatsApp cuando corresponda.
             </p>
           </section>
@@ -952,14 +952,14 @@ export default function BannerPublicitarioAdminModal({
                     }));
                   }
                 }}
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#18191c] px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 disabled={procesando || procesandoImagen}
               >
                 {tiposDestino.map((tipo) => (
                   <option
                     key={tipo}
                     value={tipo}
-                    className="bg-[#18191c] text-white"
+                    className="bg-white text-neutral-900"
                   >
                     {tipo}
                   </option>
@@ -977,7 +977,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("textoBoton", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder={
                   valores.tipoDestino === BANNER_TIPOS_DESTINO.WHATSAPP
                     ? "Escribir por WhatsApp"
@@ -997,7 +997,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("urlDestino", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder={
                   valores.tipoDestino === BANNER_TIPOS_DESTINO.INSTAGRAM
                     ? "https://www.instagram.com/usuario/"
@@ -1024,7 +1024,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("whatsappUrl", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="595981123456 o https://wa.me/595981123456"
                 disabled={procesando || procesandoImagen}
               />
@@ -1040,14 +1040,14 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("textoBotonWhatsapp", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 placeholder="Escribir por WhatsApp"
                 disabled={procesando || procesandoImagen}
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-gray-200">
+          <div className="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-800">
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -1060,7 +1060,7 @@ export default function BannerPublicitarioAdminModal({
                   procesandoImagen ||
                   valores.tipoDestino === BANNER_TIPOS_DESTINO.WHATSAPP
                 }
-                className="accent-yellow-400"
+                className="accent-neutral-900"
               />
               Mostrar botón secundario de WhatsApp
             </label>
@@ -1073,14 +1073,14 @@ export default function BannerPublicitarioAdminModal({
                   actualizarValor("abrirNuevaPestana", event.target.checked)
                 }
                 disabled={procesando || procesandoImagen}
-                className="accent-yellow-400"
+                className="accent-neutral-900"
               />
               Abrir destino en una pestaña nueva
             </label>
           </div>
 
-          <section className="border-t border-white/10 pt-5">
-            <h3 className="text-base font-bold text-yellow-400">
+          <section className="border-t border-neutral-200 pt-5">
+            <h3 className="text-base font-bold text-neutral-900">
               Vigencia y publicación
             </h3>
           </section>
@@ -1095,7 +1095,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("fechaInicio", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 disabled={procesando || procesandoImagen}
               />
             </div>
@@ -1109,7 +1109,7 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("fechaFin", event.target.value)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-black/25 px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 disabled={procesando || procesandoImagen}
               />
             </div>
@@ -1122,14 +1122,14 @@ export default function BannerPublicitarioAdminModal({
                 onChange={(event) =>
                   actualizarValor("estado", event.target.value as BannerEstado)
                 }
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#18191c] px-3 py-2 outline-none focus:border-yellow-400"
+                className="mt-2 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 outline-none focus:border-neutral-900"
                 disabled={procesando || procesandoImagen}
               >
                 {estados.map((estado) => (
                   <option
                     key={estado}
                     value={estado}
-                    className="bg-[#18191c] text-white"
+                    className="bg-white text-neutral-900"
                   >
                     {estado}
                   </option>
@@ -1138,7 +1138,7 @@ export default function BannerPublicitarioAdminModal({
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-gray-200">
+          <label className="flex items-center gap-2 text-sm text-neutral-800">
             <input
               type="checkbox"
               checked={valores.esExclusivo}
@@ -1146,17 +1146,17 @@ export default function BannerPublicitarioAdminModal({
                 actualizarValor("esExclusivo", event.target.checked)
               }
               disabled={procesando || procesandoImagen}
-              className="accent-yellow-400"
+              className="accent-neutral-900"
             />
             Banner exclusivo para su ubicación durante la vigencia
           </label>
 
-          <footer className="sticky bottom-0 -mx-5 -mb-5 mt-2 flex justify-end gap-3 border-t border-white/10 bg-[#202124] px-5 py-4">
+          <footer className="sticky bottom-0 -mx-5 -mb-5 mt-2 flex justify-end gap-3 border-t border-neutral-200 bg-white px-5 py-4">
             <button
               type="button"
               onClick={onClose}
               disabled={procesando || procesandoImagen}
-              className="rounded-lg border border-white/15 px-4 py-2 font-semibold text-gray-200 transition hover:bg-white/10"
+              className="rounded-lg border border-neutral-200 px-4 py-2 font-semibold text-neutral-800 transition hover:bg-neutral-100"
             >
               Cancelar
             </button>

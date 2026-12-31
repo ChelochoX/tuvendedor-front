@@ -22,16 +22,16 @@ const PublicacionPlanCredito: React.FC<Props> = ({
   onEliminarPlan,
 }) => {
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+    <section className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
       <label className="flex cursor-pointer items-center gap-3">
         <input
           type="checkbox"
           checked={form.mostrarBotonesCompra}
           onChange={(e) => onMostrarCompra(e.target.checked)}
-          className="h-5 w-5 accent-yellow-400"
+          className="h-5 w-5 accent-neutral-900"
         />
 
-        <span className="font-bold text-white">
+        <span className="font-bold text-neutral-900">
           Mostrar botón de compra y plan de crédito
         </span>
       </label>
@@ -41,7 +41,7 @@ const PublicacionPlanCredito: React.FC<Props> = ({
           {form.planCredito.map((plan, index) => (
             <div
               key={index}
-              className="grid gap-3 rounded-2xl border border-white/10 bg-[#070b13] p-3 sm:grid-cols-[1fr_1fr_auto]"
+              className="grid gap-3 rounded-2xl border border-neutral-200 bg-white p-3 sm:grid-cols-[1fr_1fr_auto]"
             >
               <input
                 inputMode="numeric"
@@ -54,7 +54,7 @@ const PublicacionPlanCredito: React.FC<Props> = ({
                 onChange={(e) =>
                   onActualizarPlan(index, "cuotas", e.target.value)
                 }
-                className="rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70"
+                className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-white outline-none transition placeholder:text-neutral-600 focus:border-neutral-900"
                 placeholder="Cuotas"
               />
 
@@ -69,14 +69,14 @@ const PublicacionPlanCredito: React.FC<Props> = ({
                 onChange={(e) =>
                   onActualizarPlan(index, "valorCuota", e.target.value)
                 }
-                className="rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70"
+                className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-white outline-none transition placeholder:text-neutral-600 focus:border-neutral-900"
                 placeholder="Valor de cuota"
               />
 
               <button
                 type="button"
                 onClick={() => onEliminarPlan(index)}
-                className="rounded-xl bg-red-500/15 px-4 py-3 text-red-300 transition hover:bg-red-500 hover:text-white"
+                className="rounded-xl bg-red-50 px-4 py-3 text-red-700 transition hover:bg-red-500 hover:text-white"
               >
                 <Trash2 size={18} />
               </button>
@@ -86,7 +86,7 @@ const PublicacionPlanCredito: React.FC<Props> = ({
           <button
             type="button"
             onClick={onAgregarPlan}
-            className="inline-flex items-center gap-2 rounded-full border border-yellow-400/60 px-4 py-2 text-sm font-bold text-yellow-300 transition hover:bg-yellow-400 hover:text-black"
+            className="inline-flex items-center gap-2 rounded-full border border-[#ecd58a] px-4 py-2 text-sm font-bold text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
           >
             <Plus size={17} />
             Agregar plan

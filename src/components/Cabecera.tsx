@@ -1,240 +1,253 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
+
 import { useUsuario } from "../context/UsuarioContext";
+import type { Categoria } from "../types/categoria";
+import { iconoDeCategoria } from "../utils/publicacionVista";
+import Icono from "./marketplace/Icono";
 
 interface CabeceraProps {
   busqueda: string;
   setBusqueda: (value: string) => void;
+  categorias: Categoria[];
+  /** Categorías que hoy tienen publicaciones: se muestran como accesos. */
+  categoriasConPublicaciones: Categoria[];
+  categoriaSeleccionada: Categoria | null;
+  mostrandoMias: boolean;
+  onSelectCategoria: (categoria: Categoria) => void;
+  onCrearPublicacion: () => void;
+  onAbrirMenu: () => void;
+  onAnunciar: () => void;
 }
 
 const LOGO_TUVENDEDOR = "/logoTuVendedorDark.png";
+export const AVATAR_POR_DEFECTO =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ffd02b'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%231b1b1b'/%3E%3Cpath d='M6 40c0-10 6-15 14-15s14 5 14 15z' fill='%231b1b1b'/%3E%3C/svg%3E";
 
-const obtenerNombreCorto = (nombre?: string | null) => {
-  const limpio = nombre?.trim();
+const Cabecera: React.FC<CabeceraProps> = ({
+  busqueda,
+  setBusqueda,
+  categorias,
+  categoriasConPublicaciones,
+  categoriaSeleccionada,
+  mostrandoMias,
+  onSelectCategoria,
+  onCrearPublicacion,
+  onAbrirMenu,
+  onAnunciar,
+}) => {
+  const { usuario, puedePublicar } = useUsuario();
 
-  if (!limpio) return "Usuario";
-
-  const partes = limpio.split(/\s+/).filter(Boolean);
-
-  return partes.slice(0, 2).join(" ");
-};
-
-const Cabecera: React.FC<CabeceraProps> = ({ busqueda, setBusqueda }) => {
-  const { usuario, cerrarSesion } = useUsuario();
-  const headerRef = useRef<HTMLElement | null>(null);
-
-  const nombreCortoUsuario = obtenerNombreCorto(usuario?.nombreUsuario);
-
-  useEffect(() => {
-    const actualizarAlturaCabecera = () => {
-      const altura = headerRef.current?.offsetHeight ?? 120;
-
-      document.documentElement.style.setProperty(
-        "--tv-header-height",
-        `${altura}px`,
-      );
-    };
-
-    actualizarAlturaCabecera();
-
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(actualizarAlturaCabecera)
-        : null;
-
-    if (headerRef.current && resizeObserver) {
-      resizeObserver.observe(headerRef.current);
-    }
-
-    window.addEventListener("resize", actualizarAlturaCabecera);
-
-    return () => {
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", actualizarAlturaCabecera);
-      document.documentElement.style.removeProperty("--tv-header-height");
-    };
-  }, []);
+  const abrirLogin = () => window.dispatchEvent(new Event("abrir-login"));
 
   const volverAlMarketplace = () => {
     window.dispatchEvent(new Event("cerrar-sidebar"));
     window.dispatchEvent(new CustomEvent("buscar-productos", { detail: "" }));
+    window.scrollTo({ top: 0 });
   };
 
-  return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-[60] w-full border-b-2 border-[#facc15] bg-[linear-gradient(180deg,#050506_0%,#0b0d12_100%)] text-white shadow-lg"
+  const enTodo =
+    !mostrandoMias && (!categoriaSeleccionada || categoriaSeleccionada.id === 0);
+
+  const logo = (
+    <img src={LOGO_TUVENDEDOR} alt="TuVendedor" width={83} height={50} />
+  );
+
+  const cuenta = usuario ? (
+    <button
+      type="button"
+      className="tv-btn tv-btn-borde"
+      onClick={onAbrirMenu}
+      aria-label="Abrir mi menú"
     >
-      {/* ===========================================
-          CABECERA ESCRITORIO
-      ============================================ */}
-      <div className="hidden h-16 items-center justify-between gap-4 px-5 md:flex">
-        {/* Logo / Marca escritorio */}
+      <img
+        className="tv-avatar"
+        src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
+        alt=""
+      />
+      <span className="tv-nombre-usuario">
+        {usuario.nombreUsuario?.trim() || "Usuario"}
+      </span>
+      <Icono nombre="menu" tamano={20} />
+    </button>
+  ) : (
+    <button type="button" className="tv-btn tv-btn-amarillo" onClick={abrirLogin}>
+      Iniciar sesión
+    </button>
+  );
+
+  return (
+    <>
+      <header className="tv-top">
+        <div className="tv-ancho">
+          <div className="tv-top-barra">
+            <div className="tv-top-movil">
+              <button
+                type="button"
+                className="tv-logo movil"
+                onClick={volverAlMarketplace}
+                aria-label="Ir al inicio de TuVendedor"
+              >
+                {logo}
+              </button>
+              {cuenta}
+            </div>
+
+            <button
+              type="button"
+              className="tv-logo"
+              onClick={volverAlMarketplace}
+              aria-label="Ir al inicio de TuVendedor"
+            >
+              {logo}
+            </button>
+
+            <form
+              className="tv-buscador"
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                (document.activeElement as HTMLElement | null)?.blur();
+              }}
+            >
+              <label>
+                <span>Qué buscás</span>
+                <input
+                  type="text"
+                  inputMode="search"
+                  enterKeyHint="search"
+                  placeholder="Moto, terreno, auto"
+                  value={busqueda}
+                  onChange={(e) => setBusqueda(e.target.value)}
+                />
+              </label>
+
+              {busqueda && (
+                <button
+                  type="button"
+                  className="tv-limpiar"
+                  onClick={() => setBusqueda("")}
+                  aria-label="Limpiar búsqueda"
+                >
+                  <Icono nombre="cerrar" tamano={16} />
+                </button>
+              )}
+
+              <label>
+                <span>Categoría</span>
+                <select
+                  value={categoriaSeleccionada?.id ?? 0}
+                  onChange={(e) => {
+                    const elegida = categorias.find(
+                      (cat) => cat.id === Number(e.target.value),
+                    );
+
+                    if (elegida) onSelectCategoria(elegida);
+                  }}
+                >
+                  {categorias.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.id === 0 ? "Todas" : cat.nombre}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <button type="submit" aria-label="Buscar">
+                <Icono nombre="lupa" tamano={21} />
+              </button>
+            </form>
+
+            <div className="tv-top-acciones">
+              {puedePublicar && (
+                <button
+                  type="button"
+                  className="tv-btn tv-btn-amarillo"
+                  onClick={onCrearPublicacion}
+                >
+                  Publicar
+                </button>
+              )}
+              {cuenta}
+            </div>
+          </div>
+
+          <nav className="tv-rubros" aria-label="Categorías">
+            <button
+              type="button"
+              aria-current={enTodo ? "page" : undefined}
+              onClick={volverAlMarketplace}
+            >
+              <Icono nombre="casa" tamano={26} />
+              Todo
+            </button>
+
+            {categoriasConPublicaciones.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                aria-current={
+                  categoriaSeleccionada?.id === cat.id ? "page" : undefined
+                }
+                onClick={() => onSelectCategoria(cat)}
+              >
+                <Icono nombre={iconoDeCategoria(cat.nombre)} tamano={26} />
+                {cat.nombre.replace("/", " y ")}
+              </button>
+            ))}
+
+            <button type="button" onClick={onAbrirMenu}>
+              <Icono nombre="categorias" tamano={26} />
+              Más categorías
+            </button>
+
+            <button
+              type="button"
+              className="tv-rubro-final"
+              onClick={onAnunciar}
+            >
+              <Icono nombre="megafono" tamano={26} />
+              Anunciá tu negocio
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <nav className="tv-tab" aria-label="Accesos">
         <button
           type="button"
+          aria-current={enTodo ? "page" : undefined}
           onClick={volverAlMarketplace}
-          className="group flex min-w-[130px] shrink-0 items-center justify-start bg-transparent transition hover:scale-[1.01]"
-          aria-label="Ir al inicio de TuVendedor"
         >
-          <div className="flex h-11 w-[125px] items-center justify-start overflow-visible">
-            <img
-              src={LOGO_TUVENDEDOR}
-              alt="TuVendedor"
-              className="h-auto w-[88px] object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.55)] transition duration-200"
-            />
-          </div>
+          <Icono nombre="casa" tamano={25} />
+          Inicio
         </button>
 
-        {/* Buscador centrado */}
-        <div className="relative flex flex-1 justify-center">
-          <input
-            type="text"
-            placeholder="Buscar productos..."
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            className="w-[430px] rounded-full border border-gray-300 bg-white px-4 py-2 pr-10 text-black shadow-sm transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
+        <button type="button" onClick={onAbrirMenu}>
+          <Icono nombre="categorias" tamano={25} />
+          Categorías
+        </button>
 
-          {busqueda && (
-            <button
-              onClick={() => setBusqueda("")}
-              className="absolute right-[calc(50%-215px+12px)] top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-black"
-              aria-label="Limpiar búsqueda"
-            >
-              ❌
-            </button>
-          )}
-        </div>
+        <button
+          type="button"
+          className="publicar"
+          onClick={puedePublicar ? onCrearPublicacion : usuario ? onAbrirMenu : abrirLogin}
+          hidden={Boolean(usuario) && !puedePublicar}
+        >
+          <Icono nombre="mas" tamano={25} />
+          Publicar
+        </button>
 
-        {/* Usuario */}
-        {usuario ? (
-          <div className="flex min-w-[210px] items-center justify-end gap-3">
-            <img
-              src={
-                usuario.fotoUrl?.trim()
-                  ? usuario.fotoUrl
-                  : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
-              }
-              alt={usuario.nombreUsuario || "Usuario"}
-              className="h-8 w-8 rounded-full border border-white/10 object-cover"
-            />
+        <button type="button" onClick={onAnunciar}>
+          <Icono nombre="megafono" tamano={25} />
+          Anunciar
+        </button>
 
-            <span className="max-w-[130px] truncate text-sm font-semibold">
-              {usuario.nombreUsuario}
-            </span>
-
-            <button
-              onClick={cerrarSesion}
-              className="rounded-full bg-red-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-400"
-            >
-              Cerrar
-            </button>
-          </div>
-        ) : (
-          <div className="flex min-w-[210px] justify-end">
-            <button
-              onClick={() => window.dispatchEvent(new Event("abrir-login"))}
-              className="rounded-full bg-yellow-400 px-5 py-2 text-sm font-bold text-black shadow-md transition hover:bg-yellow-300"
-            >
-              Iniciar sesión
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* ===========================================
-          CABECERA MOBILE
-      ============================================ */}
-      <div className="flex flex-col gap-2 px-4 py-3 md:hidden">
-        {/* Línea 1: menú + logo + acciones */}
-        <div className="relative flex min-h-[48px] items-center justify-between">
-          {/* Botón hamburguesa */}
-          <button
-            onClick={() => window.dispatchEvent(new Event("toggle-sidebar"))}
-            className="z-10 flex h-10 w-10 items-center justify-center rounded-full text-2xl transition hover:bg-white/10"
-            aria-label="Abrir menú"
-          >
-            ☰
-          </button>
-
-          {/* Logo centrado mobile */}
-          <button
-            type="button"
-            onClick={volverAlMarketplace}
-            className="absolute left-1/2 top-1/2 flex w-[160px] -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-transparent"
-            aria-label="Ir al inicio de TuVendedor"
-          >
-            <img
-              src={LOGO_TUVENDEDOR}
-              alt="TuVendedor"
-              className="h-auto w-[122px] -translate-x-[8px] object-contain drop-shadow-[0_5px_14px_rgba(0,0,0,0.6)]"
-            />
-          </button>
-
-          {/* Acciones usuario */}
-          {usuario ? (
-            <div className="z-10 flex items-center gap-1.5">
-              <img
-                src={
-                  usuario.fotoUrl?.trim()
-                    ? usuario.fotoUrl
-                    : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
-                }
-                alt={usuario.nombreUsuario || "Usuario"}
-                className="h-7 w-7 rounded-full border border-white/10 object-cover"
-              />
-
-              <button
-                onClick={cerrarSesion}
-                className="rounded-full bg-red-500 px-3 py-1.5 text-[11px] font-bold leading-none text-white transition hover:bg-red-400"
-              >
-                Cerrar
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => window.dispatchEvent(new Event("abrir-login"))}
-              aria-label="Iniciar sesión"
-              className="z-10 min-w-[76px] rounded-full bg-yellow-400 px-3 py-1.5 text-xs font-bold text-black shadow-md transition hover:bg-yellow-300"
-            >
-              Ingresar
-            </button>
-          )}
-        </div>
-
-        {/* Nombre mobile profesional */}
-        {usuario && (
-          <div className="flex justify-center">
-            <div className="max-w-[210px] rounded-full border border-yellow-400/20 bg-black/35 px-3 py-[3px] text-center text-[10px] font-semibold leading-none text-yellow-100/90 shadow-inner">
-              <span className="text-white/45">Hola, </span>
-              <span className="inline-block max-w-[150px] truncate align-bottom text-yellow-100">
-                {nombreCortoUsuario}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Buscador mobile */}
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Buscar productos..."
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full rounded-full border border-gray-300 bg-white px-3 py-2 pr-9 text-sm text-black shadow-sm transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
-
-          {busqueda && (
-            <button
-              onClick={() => setBusqueda("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-black"
-              aria-label="Limpiar búsqueda"
-            >
-              ❌
-            </button>
-          )}
-        </div>
-      </div>
-    </header>
+        <button type="button" onClick={usuario ? onAbrirMenu : abrirLogin}>
+          <Icono nombre="usuario" tamano={25} />
+          {usuario ? "Mi menú" : "Ingresar"}
+        </button>
+      </nav>
+    </>
   );
 };
 

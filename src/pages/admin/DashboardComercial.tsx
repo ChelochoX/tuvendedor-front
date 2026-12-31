@@ -1062,7 +1062,7 @@ function generarReporteComercialPdf(data: ComercialDashboard): void {
       title: "No se pudo abrir el reporte",
       text: "El navegador bloqueó la ventana emergente. Permití pop-ups para generar el PDF.",
       icon: "warning",
-      confirmButtonColor: "#facc15",
+      confirmButtonColor: "#ffd02b",
     });
 
     return;
@@ -1090,38 +1090,38 @@ function TarjetaResumen({
 }: TarjetaResumenProps) {
   return (
     <article
-      className={`rounded-2xl border p-4 shadow-xl ${
+      className={`rounded-2xl border p-4 shadow-sm ${
         destacado
-          ? "border-yellow-400/30 bg-yellow-400/10"
-          : "border-white/10 bg-white/5"
+          ? "border-[#ecd58a] bg-[#fff6d6]"
+          : "border-neutral-200 bg-[#fafafa]"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-600">
             {titulo}
           </p>
 
-          <strong className="mt-3 block text-3xl font-black tracking-tight text-white md:text-4xl">
+          <strong className="mt-3 block text-3xl font-black tracking-tight text-neutral-900 md:text-4xl">
             {valor}
           </strong>
         </div>
 
-        <span className="rounded-xl border border-yellow-400/20 bg-yellow-400/10 p-2 text-yellow-400">
+        <span className="rounded-xl border border-[#ecd58a] bg-[#fff6d6] p-2 text-[#7a5a00]">
           {icono}
         </span>
       </div>
 
-      <p className="mt-3 text-xs leading-5 text-gray-400">{ayuda}</p>
+      <p className="mt-3 text-xs leading-5 text-neutral-600">{ayuda}</p>
     </article>
   );
 }
 
 function FilaInfo({ label, value }: FilaInfoProps) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-b-0">
-      <span className="text-sm text-gray-400">{label}</span>
-      <strong className="text-right text-sm font-black text-white">
+    <div className="flex items-center justify-between gap-4 border-b border-neutral-200 py-3 last:border-b-0">
+      <span className="text-sm text-neutral-600">{label}</span>
+      <strong className="text-right text-sm font-black text-neutral-900">
         {value}
       </strong>
     </div>
@@ -1136,7 +1136,7 @@ function BotonPeriodo({ activo, texto, onClick }: BotonPeriodoProps) {
       className={`min-h-[42px] w-full rounded-xl px-3 py-2 text-xs font-black transition lg:w-auto ${
         activo
           ? "bg-yellow-400 text-black"
-          : "border border-white/10 bg-white/5 text-gray-300 hover:border-yellow-400/40 hover:text-yellow-300"
+          : "border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:border-neutral-400 hover:text-neutral-900"
       }`}
     >
       {texto}
@@ -1146,14 +1146,14 @@ function BotonPeriodo({ activo, texto, onClick }: BotonPeriodoProps) {
 
 function FechaPartesInput({ titulo, value, onChange }: FechaPartesInputProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
-      <span className="mb-2 block text-[10px] font-black uppercase tracking-wider text-gray-400">
+    <div className="rounded-2xl border border-neutral-200 bg-white p-3">
+      <span className="mb-2 block text-[10px] font-black uppercase tracking-wider text-neutral-600">
         {titulo}
       </span>
 
       <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
         <label className="block">
-          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-gray-500">
+          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-neutral-600">
             Día
           </span>
 
@@ -1168,12 +1168,12 @@ function FechaPartesInput({ titulo, value, onChange }: FechaPartesInputProps) {
                 dia: limpiarNumero(event.target.value, 2),
               })
             }
-            className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-gray-600 focus:border-yellow-400"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-neutral-600 focus:border-neutral-900"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-gray-500">
+          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-neutral-600">
             Mes
           </span>
 
@@ -1188,12 +1188,12 @@ function FechaPartesInput({ titulo, value, onChange }: FechaPartesInputProps) {
                 mes: limpiarNumero(event.target.value, 2),
               })
             }
-            className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-gray-600 focus:border-yellow-400"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-neutral-600 focus:border-neutral-900"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-gray-500">
+          <span className="mb-1 block text-[9px] font-black uppercase tracking-wider text-neutral-600">
             Año
           </span>
 
@@ -1208,7 +1208,7 @@ function FechaPartesInput({ titulo, value, onChange }: FechaPartesInputProps) {
                 year: limpiarNumero(event.target.value, 4),
               })
             }
-            className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-gray-600 focus:border-yellow-400"
+            className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-center text-sm font-black text-white outline-none transition placeholder:text-neutral-600 focus:border-neutral-900"
           />
         </label>
       </div>
@@ -1261,18 +1261,18 @@ function GraficoActividad({
       : "";
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-xl lg:p-5">
+    <section className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 shadow-sm lg:p-5">
       <header className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-400">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#7a5a00]">
             Actividad diaria
           </p>
 
-          <h2 className="mt-2 text-xl font-black text-white">
+          <h2 className="mt-2 text-xl font-black text-neutral-900">
             {metricaActual?.label ?? "Métrica"}
           </h2>
 
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-neutral-600">
             {metricaActual?.descripcion ?? "Movimiento registrado por día."}
           </p>
         </div>
@@ -1286,7 +1286,7 @@ function GraficoActividad({
               className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
                 metrica === item.key
                   ? "bg-yellow-400 text-black"
-                  : "border border-white/10 bg-black/20 text-gray-300 hover:border-yellow-400/40 hover:text-yellow-300"
+                  : "border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-900"
               }`}
             >
               {item.label}
@@ -1295,26 +1295,26 @@ function GraficoActividad({
         </div>
       </header>
 
-      <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-3">
+      <div className="mt-5 rounded-2xl border border-neutral-200 bg-white p-3">
         <div className="mb-3 flex items-center justify-between gap-3 px-1">
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-neutral-600">
             Total del período: {formatearNumero(total)}
           </span>
 
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-neutral-600">
             Pico diario: {formatearNumero(maximo)}
           </span>
         </div>
 
         {maximo <= 0 ? (
-          <div className="grid min-h-[240px] place-items-center text-center text-sm text-gray-400">
+          <div className="grid min-h-[240px] place-items-center text-center text-sm text-neutral-600">
             Todavía no hay datos para esta métrica en el período seleccionado.
           </div>
         ) : (
           <div className="overflow-x-auto premium-scroll">
             <svg
               viewBox={`0 0 ${width} ${height}`}
-              className="min-w-[760px] text-yellow-400"
+              className="min-w-[760px] text-[#7a5a00]"
               role="img"
               aria-label="Gráfico de actividad diaria"
             >
@@ -1430,7 +1430,7 @@ export default function DashboardComercial() {
         title: "No pudimos cargar el dashboard",
         text: error?.message ?? "Ocurrió un inconveniente inesperado.",
         icon: "error",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } finally {
       setCargando(false);
@@ -1523,7 +1523,7 @@ export default function DashboardComercial() {
         title: "Fecha inválida",
         text: "Cargá día, mes y año correctamente. Ejemplo: 20 / 05 / 2026.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       return;
@@ -1537,7 +1537,7 @@ export default function DashboardComercial() {
         title: "Rango inválido",
         text: "La fecha desde no puede ser mayor que la fecha hasta.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       return;
@@ -1571,27 +1571,27 @@ export default function DashboardComercial() {
         title: "Resumen copiado",
         text: "Ya podés pegarlo en WhatsApp, correo o un informe.",
         icon: "success",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } catch {
       await Swal.fire({
         title: "No se pudo copiar",
         text: "Tu navegador no permitió copiar el resumen automáticamente.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     }
   };
 
   if (!tieneAccesoAdmin) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#1e1f23] px-4 text-white">
-        <section className="max-w-lg rounded-2xl border border-red-400/20 bg-white/5 p-8 text-center">
-          <ShieldAlert className="mx-auto text-red-300" size={42} />
+      <main className="grid min-h-screen place-items-center bg-[#f7f7f7] px-4 text-neutral-900">
+        <section className="max-w-lg rounded-2xl border border-red-200 bg-[#fafafa] p-8 text-center">
+          <ShieldAlert className="mx-auto text-red-700" size={42} />
 
           <h1 className="mt-4 text-2xl font-black">Acceso restringido</h1>
 
-          <p className="mt-2 text-gray-400">
+          <p className="mt-2 text-neutral-600">
             Esta pantalla está disponible únicamente para administradores.
           </p>
 
@@ -1610,20 +1610,20 @@ export default function DashboardComercial() {
   const resumen = dashboard?.resumen;
 
   return (
-    <main className="min-h-screen bg-[#1e1f23] px-3 py-4 text-white sm:px-4 sm:py-6 md:px-8 print:bg-white print:text-black">
+    <main className="min-h-screen bg-[#f7f7f7] px-3 py-4 text-neutral-900 sm:px-4 sm:py-6 md:px-8 print:bg-white print:text-black">
       <section className="mx-auto max-w-[1600px]">
         <header className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
           <div>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-yellow-400 hover:text-yellow-300 print:hidden sm:text-sm"
+              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 print:hidden sm:text-sm"
             >
               <ArrowLeft size={16} />
               Volver al marketplace
             </button>
 
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-yellow-400 sm:text-xs sm:tracking-[0.18em]">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00] sm:text-xs sm:tracking-[0.18em]">
               Tu Vendedor · Métricas comerciales
             </p>
 
@@ -1631,7 +1631,7 @@ export default function DashboardComercial() {
               Dashboard comercial
             </h1>
 
-            <p className="mt-2 max-w-3xl text-xs leading-5 text-gray-400 sm:text-sm sm:leading-6 print:text-gray-700">
+            <p className="mt-2 max-w-3xl text-xs leading-5 text-neutral-600 sm:text-sm sm:leading-6 print:text-neutral-900">
               Mirá el movimiento real de publicaciones, banners, WhatsApp,
               solicitudes y rubros para preparar informes comerciales para
               gerentes, dueños de empresas y anunciantes.
@@ -1643,7 +1643,7 @@ export default function DashboardComercial() {
               type="button"
               onClick={() => void copiarResumen()}
               disabled={!dashboard}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-yellow-400/40 px-4 py-2.5 text-sm font-black text-yellow-400 transition hover:bg-yellow-400 hover:text-black disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ecd58a] px-4 py-2.5 text-sm font-black text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black disabled:opacity-50"
             >
               <Download size={18} />
               Copiar resumen
@@ -1665,15 +1665,15 @@ export default function DashboardComercial() {
           </div>
         </header>
 
-        <section className="relative z-10 mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 shadow-xl print:border-gray-200 print:bg-white">
+        <section className="relative z-10 mt-5 overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 shadow-xl print:border-neutral-200 print:bg-white">
           <div className="flex w-full flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-yellow-400">
+              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-[#7a5a00]">
                 <CalendarDays size={16} />
                 Período analizado
               </p>
 
-              <p className="mt-1 text-xs text-gray-400 print:text-gray-700">
+              <p className="mt-1 text-xs text-neutral-600 print:text-neutral-900">
                 {formatearFecha(fechaDesde)} al {formatearFecha(fechaHasta)} ·{" "}
                 {formatearNumero(periodoActualDias)} días
               </p>
@@ -1723,7 +1723,7 @@ export default function DashboardComercial() {
               />
 
               {mostrarRangoPersonalizado && (
-                <div className="col-span-2 grid w-full grid-cols-1 gap-3 rounded-2xl border border-yellow-400/20 bg-black/20 p-3 sm:col-span-3 lg:min-w-[560px]">
+                <div className="col-span-2 grid w-full grid-cols-1 gap-3 rounded-2xl border border-[#ecd58a] bg-white p-3 sm:col-span-3 lg:min-w-[560px]">
                   <FechaPartesInput
                     titulo="Desde"
                     value={fechaDesdePartes}
@@ -1764,14 +1764,14 @@ export default function DashboardComercial() {
         </section>
 
         {cargando ? (
-          <section className="mt-6 grid min-h-[420px] place-items-center rounded-2xl border border-white/10 bg-white/5 text-yellow-400">
+          <section className="mt-6 grid min-h-[420px] place-items-center rounded-2xl border border-neutral-200 bg-[#fafafa] text-[#7a5a00]">
             <div className="text-center">
               <RefreshCcw className="mx-auto animate-spin" size={34} />
               <p className="mt-3 text-sm font-bold">Cargando métricas...</p>
             </div>
           </section>
         ) : !dashboard || !resumen ? (
-          <section className="mt-6 grid min-h-[420px] place-items-center rounded-2xl border border-white/10 bg-white/5 px-4 text-center text-gray-400">
+          <section className="mt-6 grid min-h-[420px] place-items-center rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 text-center text-neutral-600">
             No encontramos datos para mostrar en este período.
           </section>
         ) : (
@@ -1853,12 +1853,12 @@ export default function DashboardComercial() {
                 onCambiarMetrica={setMetricaGrafico}
               />
 
-              <aside className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-xl lg:p-5 print:border-gray-200 print:bg-white">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-400">
+              <aside className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 shadow-sm lg:p-5 print:border-neutral-200 print:bg-white">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#7a5a00]">
                   Lectura comercial
                 </p>
 
-                <h2 className="mt-2 text-xl font-black text-white print:text-black">
+                <h2 className="mt-2 text-xl font-black text-neutral-900 print:text-black">
                   Resumen para vender publicidad
                 </h2>
 
@@ -1891,7 +1891,7 @@ export default function DashboardComercial() {
                   />
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-yellow-400/20 bg-yellow-400/10 p-4 text-sm leading-6 text-yellow-50 print:border-gray-200 print:bg-gray-50 print:text-gray-800">
+                <div className="mt-5 rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-4 text-sm leading-6 text-[#7a5a00] print:border-neutral-200 print:bg-gray-50 print:text-neutral-900">
                   TuVendedor ya puede mostrar resultados propios: vistas,
                   clicks, contactos y rendimiento de campañas. Esto es lo que un
                   gerente o dueño necesita para evaluar si vale la pena
@@ -1901,20 +1901,20 @@ export default function DashboardComercial() {
             </section>
 
             <section className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-xl print:border-gray-200 print:bg-white">
-                <header className="border-b border-white/10 px-4 py-3 print:border-gray-200">
-                  <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-yellow-400">
+              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa] shadow-sm print:border-neutral-200 print:bg-white">
+                <header className="border-b border-neutral-200 px-4 py-3 print:border-neutral-200">
+                  <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00]">
                     <TrendingUp size={14} />
                     Top publicaciones
                   </p>
 
-                  <h2 className="mt-1 text-lg font-black text-white print:text-black">
+                  <h2 className="mt-1 text-lg font-black text-neutral-900 print:text-black">
                     Publicaciones con más movimiento
                   </h2>
                 </header>
 
                 <div className="overflow-x-auto premium-scroll">
-                  <table className="w-full min-w-[560px] table-fixed">
+                  <table className="tv-tarjetas w-full min-w-[560px] table-fixed">
                     <colgroup>
                       <col />
                       <col className="w-[105px]" />
@@ -1923,7 +1923,7 @@ export default function DashboardComercial() {
                       <col className="w-[70px]" />
                     </colgroup>
 
-                    <thead className="bg-black/20 text-left text-[10px] uppercase tracking-wider text-gray-400 print:bg-gray-100 print:text-gray-600">
+                    <thead className="bg-white text-left text-[10px] uppercase tracking-wider text-neutral-600 print:bg-gray-100 print:text-neutral-600">
                       <tr>
                         <th className="px-3 py-2">Publicación</th>
                         <th className="px-2 py-2">Rubro</th>
@@ -1933,12 +1933,12 @@ export default function DashboardComercial() {
                       </tr>
                     </thead>
 
-                    <tbody className="divide-y divide-white/10 print:divide-gray-200">
+                    <tbody className="divide-y divide-neutral-200 print:divide-neutral-200">
                       {dashboard.topPublicaciones.length === 0 ? (
                         <tr>
                           <td
                             colSpan={5}
-                            className="px-4 py-8 text-center text-sm text-gray-400"
+                            className="px-4 py-8 text-center text-sm text-neutral-600"
                           >
                             No hay publicaciones con datos en este período.
                           </td>
@@ -1946,31 +1946,31 @@ export default function DashboardComercial() {
                       ) : (
                         dashboard.topPublicaciones.map((item) => (
                           <tr key={item.idPublicacion} className="text-xs">
-                            <td className="px-3 py-2">
-                              <strong className="line-clamp-2 text-white print:text-black">
+                            <td data-col="Publicación" className="px-3 py-2">
+                              <strong className="line-clamp-2 text-neutral-900 print:text-black">
                                 {item.titulo}
                               </strong>
 
-                              <span className="mt-0.5 block truncate text-[10px] text-gray-500">
+                              <span className="mt-0.5 block truncate text-[10px] text-neutral-600">
                                 {item.vendedor}
                               </span>
                             </td>
 
-                            <td className="px-2 py-2 text-[11px] text-gray-300 print:text-gray-700">
+                            <td data-col="Rubro" className="px-2 py-2 text-[11px] text-neutral-700 print:text-neutral-900">
                               <span className="line-clamp-2">
                                 {item.categoria}
                               </span>
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-white print:text-black">
+                            <td data-col="Vistas" className="px-2 py-2 text-right font-black text-neutral-900 print:text-black">
                               {formatearNumero(item.vistas)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-green-300 print:text-black">
+                            <td data-col="WA" className="px-2 py-2 text-right font-black text-emerald-700 print:text-black">
                               {formatearNumero(item.clicksWhatsapp)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-white print:text-black">
+                            <td data-col="Fav." className="px-2 py-2 text-right font-black text-neutral-900 print:text-black">
                               {formatearNumero(item.favoritos)}
                             </td>
                           </tr>
@@ -1981,20 +1981,20 @@ export default function DashboardComercial() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-xl print:border-gray-200 print:bg-white">
-                <header className="border-b border-white/10 px-4 py-3 print:border-gray-200">
-                  <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-yellow-400">
+              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa] shadow-sm print:border-neutral-200 print:bg-white">
+                <header className="border-b border-neutral-200 px-4 py-3 print:border-neutral-200">
+                  <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00]">
                     <BarChart3 size={14} />
                     Top banners
                   </p>
 
-                  <h2 className="mt-1 text-lg font-black text-white print:text-black">
+                  <h2 className="mt-1 text-lg font-black text-neutral-900 print:text-black">
                     Campañas con mejor rendimiento
                   </h2>
                 </header>
 
                 <div className="overflow-x-auto premium-scroll">
-                  <table className="w-full min-w-[560px] table-fixed">
+                  <table className="tv-tarjetas w-full min-w-[560px] table-fixed">
                     <colgroup>
                       <col />
                       <col className="w-[92px]" />
@@ -2003,7 +2003,7 @@ export default function DashboardComercial() {
                       <col className="w-[60px]" />
                     </colgroup>
 
-                    <thead className="bg-black/20 text-left text-[10px] uppercase tracking-wider text-gray-400 print:bg-gray-100 print:text-gray-600">
+                    <thead className="bg-white text-left text-[10px] uppercase tracking-wider text-neutral-600 print:bg-gray-100 print:text-neutral-600">
                       <tr>
                         <th className="px-3 py-2">Campaña</th>
                         <th className="px-2 py-2">Ubicación</th>
@@ -2013,12 +2013,12 @@ export default function DashboardComercial() {
                       </tr>
                     </thead>
 
-                    <tbody className="divide-y divide-white/10 print:divide-gray-200">
+                    <tbody className="divide-y divide-neutral-200 print:divide-neutral-200">
                       {dashboard.topBanners.length === 0 ? (
                         <tr>
                           <td
                             colSpan={5}
-                            className="px-4 py-8 text-center text-sm text-gray-400"
+                            className="px-4 py-8 text-center text-sm text-neutral-600"
                           >
                             No hay banners con datos en este período.
                           </td>
@@ -2026,30 +2026,30 @@ export default function DashboardComercial() {
                       ) : (
                         dashboard.topBanners.map((item) => (
                           <tr key={item.idBanner} className="text-xs">
-                            <td className="px-3 py-2">
-                              <strong className="line-clamp-2 text-white print:text-black">
+                            <td data-col="Campaña" className="px-3 py-2">
+                              <strong className="line-clamp-2 text-neutral-900 print:text-black">
                                 {item.titulo}
                               </strong>
 
-                              <span className="mt-0.5 block truncate text-[10px] text-gray-500">
+                              <span className="mt-0.5 block truncate text-[10px] text-neutral-600">
                                 {item.nombreCliente} · WA:{" "}
                                 {formatearNumero(item.whatsApp)}
                               </span>
                             </td>
 
-                            <td className="px-2 py-2 text-[11px] text-gray-300 print:text-gray-700">
+                            <td data-col="Ubicación" className="px-2 py-2 text-[11px] text-neutral-700 print:text-neutral-900">
                               {item.ubicacion}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-white print:text-black">
+                            <td data-col="Impres." className="px-2 py-2 text-right font-black text-neutral-900 print:text-black">
                               {formatearNumero(item.impresiones)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-white print:text-black">
+                            <td data-col="Clicks" className="px-2 py-2 text-right font-black text-neutral-900 print:text-black">
                               {formatearNumero(item.clicks)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-yellow-300 print:text-black">
+                            <td data-col="CTR" className="px-2 py-2 text-right font-black text-[#7a5a00] print:text-black">
                               {formatearPorcentaje(item.ctr)}
                             </td>
                           </tr>
@@ -2061,20 +2061,20 @@ export default function DashboardComercial() {
               </div>
             </section>
 
-            <section className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-xl print:border-gray-200 print:bg-white">
-              <header className="border-b border-white/10 px-4 py-3 print:border-gray-200">
-                <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-yellow-400">
+            <section className="mt-5 overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa] shadow-sm print:border-neutral-200 print:bg-white">
+              <header className="border-b border-neutral-200 px-4 py-3 print:border-neutral-200">
+                <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00]">
                   <LineChart size={14} />
                   Rubros
                 </p>
 
-                <h2 className="mt-1 text-lg font-black text-white print:text-black">
+                <h2 className="mt-1 text-lg font-black text-neutral-900 print:text-black">
                   Rubros con mayor interés
                 </h2>
               </header>
 
               <div className="overflow-x-auto premium-scroll">
-                <table className="w-full min-w-[620px] table-fixed">
+                <table className="tv-tarjetas w-full min-w-[620px] table-fixed">
                   <colgroup>
                     <col />
                     <col className="w-[150px]" />
@@ -2083,7 +2083,7 @@ export default function DashboardComercial() {
                     <col className="w-[110px]" />
                   </colgroup>
 
-                  <thead className="bg-black/20 text-left text-[10px] uppercase tracking-wider text-gray-400 print:bg-gray-100 print:text-gray-600">
+                  <thead className="bg-white text-left text-[10px] uppercase tracking-wider text-neutral-600 print:bg-gray-100 print:text-neutral-600">
                     <tr>
                       <th className="px-3 py-2">Rubro</th>
                       <th className="px-2 py-2 text-right">Publicaciones</th>
@@ -2093,12 +2093,12 @@ export default function DashboardComercial() {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-white/10 print:divide-gray-200">
+                  <tbody className="divide-y divide-neutral-200 print:divide-neutral-200">
                     {dashboard.rubros.length === 0 ? (
                       <tr>
                         <td
                           colSpan={5}
-                          className="px-4 py-8 text-center text-sm text-gray-400"
+                          className="px-4 py-8 text-center text-sm text-neutral-600"
                         >
                           No hay rubros con datos en este período.
                         </td>
@@ -2117,23 +2117,23 @@ export default function DashboardComercial() {
 
                         return (
                           <tr key={item.rubro} className="text-xs">
-                            <td className="px-3 py-2 font-black text-white print:text-black">
+                            <td data-col="Rubro" className="px-3 py-2 font-black text-neutral-900 print:text-black">
                               {item.rubro}
                             </td>
 
-                            <td className="px-2 py-2 text-right text-gray-300 print:text-gray-700">
+                            <td data-col="Publicaciones" className="px-2 py-2 text-right text-neutral-700 print:text-neutral-900">
                               {formatearNumero(item.publicacionesActivas)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-white print:text-black">
+                            <td data-col="Vistas" className="px-2 py-2 text-right font-black text-neutral-900 print:text-black">
                               {formatearNumero(item.vistas)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-green-300 print:text-black">
+                            <td data-col="Clicks WA" className="px-2 py-2 text-right font-black text-emerald-700 print:text-black">
                               {formatearNumero(item.clicksWhatsapp)}
                             </td>
 
-                            <td className="px-2 py-2 text-right font-black text-yellow-300 print:text-black">
+                            <td data-col="Tasa WA" className="px-2 py-2 text-right font-black text-[#7a5a00] print:text-black">
                               {formatearPorcentaje(tasa)}
                             </td>
                           </tr>

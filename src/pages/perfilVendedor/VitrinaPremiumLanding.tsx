@@ -99,59 +99,59 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#050914] px-3 py-4 text-white sm:px-6 sm:py-8">
+    <div className="min-h-screen bg-[#f7f7f7] px-3 py-4 text-neutral-900 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-6xl">
         <button
           type="button"
           onClick={() => navigate("/")}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-black text-white transition hover:border-yellow-400/40 hover:bg-yellow-400 hover:text-black sm:text-sm"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#fafafa] px-4 py-2 text-xs font-black text-neutral-900 transition hover:border-neutral-400 hover:bg-yellow-400 hover:text-black sm:text-sm"
         >
           <ArrowLeft size={16} />
           Volver al marketplace
         </button>
 
-        <section className="overflow-hidden rounded-[26px] border border-yellow-400/20 bg-[#0b111c] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+        <section className="overflow-hidden rounded-[26px] border border-[#ecd58a] bg-white shadow-sm">
           <div className="relative overflow-hidden">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-yellow-400/10 blur-3xl" />
-            <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-green-500/10 blur-3xl" />
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#fff6d6] blur-3xl" />
+            <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-emerald-50 blur-3xl" />
 
             <div className="relative z-10 grid gap-6 px-4 py-6 sm:px-8 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1.5 text-[11px] font-black uppercase tracking-wide text-yellow-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-3 py-1.5 text-[11px] font-black uppercase tracking-wide text-[#7a5a00]">
                   <Zap size={14} />
                   Servicio Premium
                 </div>
 
-                <h1 className="mt-4 max-w-2xl text-[28px] font-black leading-[1.05] tracking-[-0.05em] text-white sm:text-5xl">
+                <h1 className="mt-4 max-w-2xl text-[28px] font-black leading-[1.05] tracking-[-0.05em] text-neutral-900 sm:text-5xl">
                   {requiereRegularizacion
                     ? "Tu vitrina profesional está "
                     : "Convertí tu negocio en una "}
 
-                  <span className="text-yellow-300">
+                  <span className="text-[#7a5a00]">
                     {requiereRegularizacion
                       ? "temporalmente inactiva"
                       : "vitrina profesional"}
                   </span>
                 </h1>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
+                <p className="mt-4 max-w-xl text-sm leading-6 text-neutral-700 sm:text-base sm:leading-7">
                   {requiereRegularizacion
                     ? "Tu catálogo y configuración siguen guardados. Regularizá el servicio para volver a publicar tu página sin perder nada."
                     : "Mostrá todos tus productos en un solo lugar, compartí tu propio enlace y recibí consultas directamente por WhatsApp."}
                 </p>
 
-                <div className="mt-5 rounded-3xl border border-yellow-400/15 bg-yellow-400/[0.06] p-4">
+                <div className="mt-5 rounded-3xl border border-[#ecd58a] bg-[#fff6d6] p-4">
                   <div className="flex items-start gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-yellow-400 text-black">
                       <Sparkles size={21} />
                     </div>
 
                     <div>
-                      <h2 className="text-sm font-black text-white sm:text-base">
+                      <h2 className="text-sm font-black text-neutral-900 sm:text-base">
                         Activación posterior al pago
                       </h2>
 
-                      <p className="mt-1 text-xs leading-5 text-gray-300 sm:text-sm">
+                      <p className="mt-1 text-xs leading-5 text-neutral-700 sm:text-sm">
                         Solicitá el servicio por WhatsApp. Te enviaremos los
                         planes disponibles, formas de pago y pasos para activar
                         tu vitrina.
@@ -167,19 +167,19 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
                     return (
                       <div
                         key={beneficio.titulo}
-                        className="rounded-2xl border border-white/10 bg-white/[0.045] p-3.5"
+                        className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-3.5"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-yellow-400/25 bg-yellow-400/10 text-yellow-300">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]">
                             <Icon size={18} />
                           </div>
 
                           <div>
-                            <h3 className="text-sm font-black text-white">
+                            <h3 className="text-sm font-black text-neutral-900">
                               {beneficio.titulo}
                             </h3>
 
-                            <p className="mt-1 text-xs leading-5 text-gray-400">
+                            <p className="mt-1 text-xs leading-5 text-neutral-600">
                               {beneficio.texto}
                             </p>
                           </div>
@@ -192,7 +192,7 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
                 <button
                   type="button"
                   onClick={solicitarActivacion}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-green-500 to-green-600 px-5 py-3.5 text-sm font-black text-white shadow-[0_14px_30px_rgba(34,197,94,0.22)] transition hover:-translate-y-0.5 hover:from-green-400 hover:to-green-600 sm:w-auto sm:px-7 sm:text-base"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#166a3c] px-5 py-3.5 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0f5530] sm:w-auto sm:px-7 sm:text-base"
                 >
                   <MessageCircle size={20} />
                   {requiereRegularizacion
@@ -200,24 +200,24 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
                     : "Consultar por WhatsApp"}
                 </button>
 
-                <p className="mt-3 text-center text-xs text-gray-500 sm:text-left">
+                <p className="mt-3 text-center text-xs text-neutral-600 sm:text-left">
                   Sin compromiso. Te pasamos precio, duración y forma de
                   activación.
                 </p>
               </div>
 
-              <div className="rounded-[26px] border border-white/10 bg-black/25 p-3 shadow-2xl sm:p-5">
-                <div className="overflow-hidden rounded-[22px] border border-yellow-400/15 bg-[#111827]">
-                  <div className="relative h-36 bg-gradient-to-r from-[#202b3d] via-[#384459] to-[#111827] sm:h-44">
+              <div className="rounded-[26px] border border-neutral-200 bg-white p-3 shadow-sm sm:p-5">
+                <div className="overflow-hidden rounded-[22px] border border-[#ecd58a] bg-white">
+                  <div className="relative h-36 bg-gradient-to-r from-white via-white to-white sm:h-44">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(250,204,21,0.18),transparent_36%)]" />
 
-                    <div className="absolute left-4 top-4 rounded-full border border-yellow-400/25 bg-black/35 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-yellow-300">
+                    <div className="absolute left-4 top-4 rounded-full border border-[#ecd58a] bg-[#fff3c4] px-3 py-1 text-[10px] font-black uppercase tracking-wide text-[#7a5a00]">
                       Vista previa
                     </div>
                   </div>
 
                   <div className="p-4">
-                    <div className="-mt-12 flex h-20 w-20 items-center justify-center rounded-3xl border-2 border-yellow-300 bg-black text-lg font-black text-yellow-300 shadow-xl">
+                    <div className="-mt-12 flex h-20 w-20 items-center justify-center rounded-3xl border-2 border-neutral-300 bg-white text-lg font-black text-neutral-900 shadow-sm">
                       {nombreNegocio
                         ? nombreNegocio
                             .trim()
@@ -229,11 +229,11 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
                         : "TV"}
                     </div>
 
-                    <h2 className="mt-4 text-xl font-black text-white">
+                    <h2 className="mt-4 text-xl font-black text-neutral-900">
                       {nombreNegocio || "Tu negocio"}
                     </h2>
 
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-sm text-neutral-600">
                       Catálogo profesional dentro de Tu Vendedor
                     </p>
 
@@ -241,40 +241,40 @@ const VitrinaPremiumLanding: React.FC<VitrinaPremiumLandingProps> = ({
                       {[1, 2, 3].map((item) => (
                         <div
                           key={item}
-                          className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]"
+                          className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa]"
                         >
-                          <div className="h-16 bg-gradient-to-br from-gray-700 to-gray-900" />
+                          <div className="h-16 bg-gradient-to-br from-white to-white" />
                           <div className="space-y-1.5 p-2">
-                            <div className="h-2 rounded-full bg-white/20" />
-                            <div className="h-2 w-2/3 rounded-full bg-yellow-300/50" />
+                            <div className="h-2 rounded-full bg-neutral-100" />
+                            <div className="h-2 w-2/3 rounded-full bg-[#fff6d6]" />
                           </div>
                         </div>
                       ))}
                     </div>
 
                     <div className="mt-4 grid grid-cols-2 gap-2">
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-                        <div className="flex items-center gap-2 text-xs font-bold text-gray-300">
-                          <CheckCircle2 size={15} className="text-yellow-300" />
+                      <div className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-3">
+                        <div className="flex items-center gap-2 text-xs font-bold text-neutral-700">
+                          <CheckCircle2 size={15} className="text-[#7a5a00]" />
                           Productos
                         </div>
-                        <p className="mt-1 text-lg font-black text-white">
+                        <p className="mt-1 text-lg font-black text-neutral-900">
                           24+
                         </p>
                       </div>
 
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-                        <div className="flex items-center gap-2 text-xs font-bold text-gray-300">
-                          <MessageCircle size={15} className="text-green-400" />
+                      <div className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-3">
+                        <div className="flex items-center gap-2 text-xs font-bold text-neutral-700">
+                          <MessageCircle size={15} className="text-emerald-700" />
                           Consultas
                         </div>
-                        <p className="mt-1 text-lg font-black text-white">
+                        <p className="mt-1 break-words text-[clamp(14px,4.4vw,18px)] font-black text-neutral-900">
                           WhatsApp
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 rounded-full bg-gradient-to-r from-green-500 to-green-600 px-4 py-3 text-center text-sm font-black text-white shadow-[0_12px_24px_rgba(34,197,94,0.18)]">
+                    <div className="mt-4 rounded-full bg-[#166a3c] px-4 py-3 text-center text-sm font-black text-white shadow-sm">
                       Contactar por WhatsApp
                     </div>
                   </div>

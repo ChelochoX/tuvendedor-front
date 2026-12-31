@@ -93,9 +93,9 @@ const GestionPublicacionesVitrina: React.FC<Props> = ({
         icon: "error",
         title: "No se pudo cargar",
         text: "No se pudieron obtener tus publicaciones.",
-        background: "#111827",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
       });
     } finally {
       setCargando(false);
@@ -144,9 +144,9 @@ const GestionPublicacionesVitrina: React.FC<Props> = ({
         icon: "warning",
         title: "Falta el enlace de la vitrina",
         text: "Primero configurá el slug público de tu vitrina para abrir esta publicación.",
-        background: "#111827",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
       });
 
       return;
@@ -174,29 +174,29 @@ const GestionPublicacionesVitrina: React.FC<Props> = ({
       <section
         id="publicaciones"
         ref={publicacionesRef}
-        className="mt-8 scroll-mt-32 rounded-[28px] border border-white/10 bg-[#0f1724] p-5 shadow-xl"
+        className="mt-8 scroll-mt-32 rounded-[28px] border border-neutral-200 bg-white p-5 shadow-sm"
       >
         <div className="mb-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-yellow-300">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a5a00]">
             Gestión premium
           </p>
 
-          <h3 className="mt-2 text-2xl font-semibold text-white">
+          <h3 className="mt-2 text-2xl font-semibold text-neutral-900">
             Tus publicaciones
           </h3>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-neutral-600">
             Desde acá podés editar, eliminar, destacar y administrar tu
             catálogo.
           </p>
         </div>
 
         {cargando ? (
-          <div className="flex items-center justify-center py-10 text-yellow-300">
+          <div className="flex items-center justify-center py-10 text-[#7a5a00]">
             Cargando publicaciones...
           </div>
         ) : publicaciones.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.03] px-6 py-10 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-dashed border-neutral-200 bg-[#fafafa] px-6 py-10 text-center text-sm text-neutral-600">
             Todavía no tenés publicaciones cargadas en tu vitrina.
           </div>
         ) : (

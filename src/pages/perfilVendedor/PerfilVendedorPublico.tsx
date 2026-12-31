@@ -351,9 +351,9 @@ const PerfilVendedorPublico: React.FC = () => {
 
   if (cargando) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-950 text-white">
-        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-gray-300 shadow-xl">
-          <Loader2 className="animate-spin text-yellow-300" />
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f7f7] text-neutral-900">
+        <div className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-[#fafafa] px-6 py-4 text-neutral-700 shadow-sm">
+          <Loader2 className="animate-spin text-[#7a5a00]" />
           <span className="font-medium">Cargando perfil del vendedor...</span>
         </div>
       </main>
@@ -362,13 +362,13 @@ const PerfilVendedorPublico: React.FC = () => {
 
   if (error || !perfil) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-gray-950 px-5 text-center text-white">
-        <div className="max-w-md rounded-3xl border border-white/10 bg-gray-900 p-8 shadow-2xl">
-          <h1 className="text-2xl font-semibold text-white">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f7] px-5 text-center text-neutral-900">
+        <div className="max-w-md rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm">
+          <h1 className="text-2xl font-semibold text-neutral-900">
             Perfil no disponible
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-gray-400">
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600">
             {error || "No encontramos el perfil solicitado."}
           </p>
 
@@ -384,7 +384,7 @@ const PerfilVendedorPublico: React.FC = () => {
   }
 
   return (
-    <main className="min-h-screen bg-gray-950 pb-28 text-white antialiased">
+    <main className="min-h-screen bg-[#f7f7f7] pb-28 text-neutral-900 antialiased">
       <PerfilVendedorHeader perfil={perfil} />
 
       <PerfilVendedorPublicaciones

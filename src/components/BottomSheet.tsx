@@ -16,16 +16,16 @@ const BottomSheet: React.FC<Props> = ({ label = "Soporte", children }) => {
       {/* Pastilla colapsada o expandida */}
       <div
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-center py-2 bg-[#222] text-yellow-400 rounded-t-xl cursor-pointer shadow-inner"
+        className="w-full flex items-center justify-center py-2 bg-white text-[#7a5a00] rounded-t-xl cursor-pointer shadow-inner"
       >
         {!open ? (
           <>
-            <ExpandMoreIcon className="text-yellow-400" />
+            <ExpandMoreIcon className="text-[#7a5a00]" />
             <span className="ml-1 text-sm">{label}</span>
           </>
         ) : (
           <>
-            <ExpandLessIcon className="text-yellow-400" />
+            <ExpandLessIcon className="text-[#7a5a00]" />
             <span className="ml-1 text-sm">Cerrar</span>
           </>
         )}
@@ -33,7 +33,7 @@ const BottomSheet: React.FC<Props> = ({ label = "Soporte", children }) => {
 
       {/* Contenido deslizable */}
       <div
-        className={`transition-all duration-300 overflow-hidden bg-black px-3 pb-3 ${
+        className={`transition-all duration-300 overflow-hidden bg-white px-3 pb-3 ${
           open ? "max-h-60 pt-3" : "max-h-0"
         }`}
       >

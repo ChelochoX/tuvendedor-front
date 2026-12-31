@@ -1,8 +1,18 @@
-import React, { Fragment, useState, useEffect, useCallback, useRef } from "react";
+import React, {
+  Fragment,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  useRef,
+} from "react";
 import Cabecera from "../components/Cabecera";
 import CategoriasPanel from "../components/CategoriasPanel";
 import ProductoCard from "../components/ProductoCard";
 import CarruselEspeciales from "../components/CarruselEspeciales";
+import FilaProductos from "../components/marketplace/FilaProductos";
+import PortadaPublica from "../components/marketplace/PortadaPublica";
+import VenderMas from "../components/marketplace/VenderMas";
 import CrearPublicacionModal from "../components/publicaciones/CrearPublicacionModal";
 import LoginModal from "../components/auth/LoginModal";
 import RegisterModal from "../components/auth/RegisterModal";
@@ -22,7 +32,14 @@ import {
 
 import { useUsuario } from "../context/UsuarioContext";
 import { useBannersHome } from "../hooks/useBannersHome";
-import { prepararCategoriasMarketplace } from "../utils/categorias";
+import {
+  normalizarCategoria,
+  prepararCategoriasMarketplace,
+} from "../utils/categorias";
+import { obtenerPrimeraCuota } from "../utils/publicacionVista";
+import { construirLinkWhatsapp } from "../utils/whatsapp";
+import { ADMIN_WHATSAPP } from "../config/comercialConfig";
+import "../styles/marketplace.css";
 
 type DatosPreviosRegistro = {
   email?: string;
@@ -116,6 +133,9 @@ const Marketplace: React.FC = () => {
   const [productos, setProductos] = useState<Producto[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
 
+  /* Última lista completa: define qué categorías se muestran como accesos. */
+  const [todas, setTodas] = useState<Producto[]>([]);
+
   const [cargando, setCargando] = useState(false);
   const [mostrarSoloMias, setMostrarSoloMias] = useState(false);
 
@@ -142,7 +162,10 @@ const Marketplace: React.FC = () => {
   */
   const mostrarBannersPublicitarios = !mostrarSoloMias;
 
-  const showFab = !modalOpen && puedePublicar && !sidebarAbierto;
+  const enPortada =
+    !mostrarSoloMias &&
+    !busqueda &&
+    (!categoriaSeleccionada || categoriaSeleccionada.nombre === "Todos");
 
   const solicitudPublicaciones = useRef(0);
   const cargarPublicaciones = useCallback(async (silenciosa = false) => {
@@ -169,7 +192,17 @@ const Marketplace: React.FC = () => {
         data = await obtenerPublicaciones(categoria, busqueda || undefined);
       }
 
-      if (solicitud === solicitudPublicaciones.current) setProductos(data || []);
+      if (solicitud === solicitudPublicaciones.current) {
+        setProductos(data || []);
+
+        if (
+          !mostrarSoloMias &&
+          !busqueda &&
+          (!categoriaSeleccionada || categoriaSeleccionada.nombre === "Todos")
+        ) {
+          setTodas(data || []);
+        }
+      }
     } catch (error) {
       console.error("Error al obtener publicaciones:", error);
       if (!silenciosa && solicitud === solicitudPublicaciones.current) setProductos([]);
@@ -282,11 +315,7 @@ const Marketplace: React.FC = () => {
   }, [cargarPublicaciones]);
 
   useEffect(() => {
-    const toggle = () => {
-      if (window.innerWidth < 768) {
-        setSidebarAbierto((prev) => !prev);
-      }
-    };
+    const toggle = () => setSidebarAbierto((prev) => !prev);
 
     const close = () => {
       setSidebarAbierto(false);
@@ -325,97 +354,228 @@ const Marketplace: React.FC = () => {
     await cargarPublicaciones();
   };
 
+  const seleccionarCategoria = (cat: Categoria) => {
+    setCategoriaSeleccionada(cat);
+    setSidebarAbierto(false);
+    setMostrarSoloMias(false);
+    window.scrollTo({ top: 0 });
+  };
+
+  const cerrarMenu = useCallback(() => setSidebarAbierto(false), []);
+
+  const consultarEspacios = () => {
+    window.open(
+      construirLinkWhatsapp(
+        ADMIN_WHATSAPP,
+        "Hola, quiero consultar por espacios publicitarios en TuVendedor",
+      ) || "#",
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
+
+  /* Filas de la portada: solo ordenan y agrupan lo que ya devolvió la API. */
+  const categoriasConPublicaciones = useMemo(() => {
+    const cantidades = new Map<string, number>();
+
+    todas.forEach((p) => {
+      const clave = normalizarCategoria(p.categoria);
+
+      cantidades.set(clave, (cantidades.get(clave) || 0) + 1);
+    });
+
+    const cantidad = (cat: Categoria) =>
+      cantidades.get(normalizarCategoria(cat.nombre)) || 0;
+
+    return categorias
+      .filter((cat) => cat.id !== 0 && cantidad(cat) > 0)
+      .sort((a, b) => cantidad(b) - cantidad(a))
+      .slice(0, 6);
+  }, [categorias, todas]);
+
+  const filas = useMemo(() => {
+    const disponibles = productos.filter((p) => p.estado !== "Vendido");
+
+    const masVistas = [...disponibles]
+      .sort((a, b) => (b.cantidadVistas ?? 0) - (a.cantidadVistas ?? 0))
+      .slice(0, 12);
+
+    const cuotasBajas = disponibles
+      .map((producto) => ({ producto, cuota: obtenerPrimeraCuota(producto) }))
+      .filter(
+        ({ producto, cuota }) =>
+          cuota &&
+          cuota.valorCuota <= 400000 &&
+          (producto.moneda || "PYG").toUpperCase() === "PYG",
+      )
+      .sort((a, b) => a.cuota!.valorCuota - b.cuota!.valorCuota)
+      .map(({ producto }) => producto)
+      .slice(0, 12);
+
+    /* Las de temporada ya aparecen primeras, en el carrusel. */
+    const destacadas = disponibles.filter(
+      (p) => p.esDestacada && !p.esTemporada,
+    );
+
+    return { disponibles, destacadas, masVistas, cuotasBajas };
+  }, [productos]);
+
+  const bannerIntermedio = homeInline.length > 0 && (
+    <div className="home__banner-inline">
+      <BannerPublicidadCarousel
+        banners={homeInline}
+        ubicacion="HOME_INLINE"
+        intervaloMs={4000}
+      />
+    </div>
+  );
+
+  const titulo = mostrarSoloMias
+    ? "Mis publicaciones"
+    : busqueda
+      ? `Resultados para “${busqueda}”`
+      : enPortada
+        ? "Todos los productos"
+        : categoriaSeleccionada?.nombre;
+
   return (
-    <div className="min-h-screen bg-[#1e1f23] text-white">
-      <Cabecera busqueda={busqueda} setBusqueda={setBusqueda} />
+    <>
+      <div className="tvm">
+        <Cabecera
+          busqueda={busqueda}
+          setBusqueda={setBusqueda}
+          categorias={categorias}
+          categoriasConPublicaciones={categoriasConPublicaciones}
+          categoriaSeleccionada={categoriaSeleccionada}
+          mostrandoMias={mostrarSoloMias}
+          onSelectCategoria={seleccionarCategoria}
+          onCrearPublicacion={handleCrearPublicacion}
+          onAbrirMenu={() => setSidebarAbierto(true)}
+          onAnunciar={consultarEspacios}
+        />
 
-      <div className="flex">
-        <aside
-          className={`fixed left-0 top-[var(--tv-header-height)] z-50 h-[calc(100dvh-var(--tv-header-height))] w-72 max-w-[calc(100vw-24px)] overflow-y-auto border-r-2 border-yellow-400 bg-[#1e1f23] p-4 pt-3 text-white md:top-[64px] md:h-[calc(100vh-64px)] md:max-w-none md:pt-4
-           ${sidebarAbierto ? "block" : "hidden md:block"}`}
-        >
-          <div className="flex h-full flex-col">
-            <CategoriasPanel
-              categorias={categorias}
-              categoriaSeleccionada={categoriaSeleccionada}
-              onSelect={(cat) => {
-                setCategoriaSeleccionada(cat);
-                setSidebarAbierto(false);
-                setMostrarSoloMias(false);
-              }}
-              onCrearPublicacion={handleCrearPublicacion}
-              onCerrarSidebar={() => setSidebarAbierto(false)}
-            />
-          </div>
-        </aside>
+        <CategoriasPanel
+          abierto={sidebarAbierto}
+          categorias={categorias}
+          categoriaSeleccionada={categoriaSeleccionada}
+          onSelect={seleccionarCategoria}
+          onCrearPublicacion={handleCrearPublicacion}
+          onCerrarSidebar={cerrarMenu}
+        />
 
-        <main
-          className={`mt-2 flex-1 overflow-x-hidden p-4 md:ml-72 md:mt-4 ${
-            showFab ? "pb-28 md:pb-0" : ""
-          }`}
-        >
-          <div
-            className="mx-auto w-full max-w-[1280px] px-2"
-            style={{
-              paddingBottom: showFab
-                ? "calc(7rem + env(safe-area-inset-bottom, 0px))"
-                : undefined,
-            }}
-          >
-            {/*
-              NUEVO:
-              Banner superior grande del marketplace.
-            */}
-            {mostrarBannersPublicitarios && homeTop.length > 0 && (
-              <BannerPublicidadCarousel
-                banners={homeTop}
-                ubicacion="HOME_TOP"
-                intervaloMs={5000}
-              />
-            )}
+        <main>
+          {cargando ? (
+            <div className="tv-cargando" role="status">
+              <i />
+              Cargando publicaciones...
+            </div>
+          ) : (
+            <>
+              {mostrarCarruselEspeciales ? (
+                <CarruselEspeciales productos={productosEspeciales} />
+              ) : (
+                enPortada && (
+                  <PortadaPublica
+                    producto={filas.masVistas[0]}
+                    onExplorar={() =>
+                      document
+                        .getElementById("todas-las-publicaciones")
+                        ?.scrollIntoView({ behavior: "smooth" })
+                    }
+                  />
+                )
+              )}
 
-            {mostrarBannersPublicitarios && (
-              <PromocionBannersCTA variant="mobile" />
-            )}
+              {mostrarBannersPublicitarios && homeTop.length > 0 && (
+                <section className="tv-ancho tv-sec">
+                  <BannerPublicidadCarousel
+                    banners={homeTop}
+                    ubicacion="HOME_TOP"
+                    intervaloMs={5000}
+                  />
+                </section>
+              )}
 
-            <h2 className="mb-4 text-2xl font-semibold text-white">
-              {mostrarSoloMias
-                ? "Mis publicaciones"
-                : categoriaSeleccionada?.nombre || "Todos los productos"}
-            </h2>
+              {enPortada && (
+                <>
+                  <FilaProductos
+                    titulo="Publicaciones destacadas"
+                    productos={filas.destacadas}
+                  />
 
-            {mostrarSoloMias && (
-              <button
-                onClick={() => {
-                  setMostrarSoloMias(false);
-                  setCategoriaSeleccionada(null);
-                  setBusqueda("");
-                }}
-                className="mb-3 text-yellow-400 underline hover:text-yellow-500"
+                  <FilaProductos
+                    titulo="Lo más visto"
+                    productos={filas.masVistas}
+                  />
+
+                  {homeTop.length === 0 && (
+                    <section className="tv-ancho tv-sec">
+                      <PromocionBannersCTA />
+                    </section>
+                  )}
+
+                  {categoriasConPublicaciones.map((cat) => (
+                    <FilaProductos
+                      key={cat.id}
+                      titulo={cat.nombre.replace("/", " y ")}
+                      productos={filas.disponibles
+                        .filter(
+                          (p) =>
+                            normalizarCategoria(p.categoria) ===
+                            normalizarCategoria(cat.nombre),
+                        )
+                        .slice(0, 12)}
+                      onVerTodos={() => seleccionarCategoria(cat)}
+                    />
+                  ))}
+
+                  {bannerIntermedio && (
+                    <section className="tv-ancho tv-sec">
+                      {bannerIntermedio}
+                    </section>
+                  )}
+
+                  {filas.cuotasBajas.length >= 3 && (
+                    <FilaProductos
+                      titulo="Cuotas hasta Gs. 400.000"
+                      productos={filas.cuotasBajas}
+                    />
+                  )}
+
+                  <VenderMas onAnunciar={consultarEspacios} />
+                </>
+              )}
+
+              <section
+                className="tv-ancho tv-sec"
+                id="todas-las-publicaciones"
               >
-                ← Volver al marketplace
-              </button>
-            )}
+                <div className="tv-cabecera-seccion">
+                  <h2>{titulo}</h2>
 
-            {cargando ? (
-              <div className="flex items-center justify-center py-10 text-yellow-400">
-                <div className="mr-3 h-8 w-8 animate-spin rounded-full border-t-2 border-yellow-400 border-opacity-70" />
-                Cargando publicaciones...
-              </div>
-            ) : (
-              <>
-                {mostrarCarruselEspeciales && (
-                  <CarruselEspeciales productos={productosEspeciales} />
-                )}
+                  {!enPortada && (
+                    <button
+                      type="button"
+                      className="tv-btn tv-btn-borde"
+                      onClick={() => {
+                        setMostrarSoloMias(false);
+                        setCategoriaSeleccionada(null);
+                        setBusqueda("");
+                      }}
+                    >
+                      Ver todo
+                    </button>
+                  )}
+                </div>
 
                 {itemsEnGrid.length === 0 ? (
                   !mostrarCarruselEspeciales && (
-                    <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center text-gray-300">
+                    <div className="tv-vacio">
                       No hay publicaciones disponibles.
                     </div>
                   )
                 ) : (
-                  <div className="grid grid-flow-row-dense grid-cols-2 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+                  <div className="tv-grilla">
                     {itemsEnGrid.map((p, index) => (
                       <Fragment key={p.id}>
                         <ProductoCard
@@ -430,51 +590,27 @@ const Marketplace: React.FC = () => {
                           variant={mostrarSoloMias ? "compact" : "default"}
                         />
 
-                        {/*
-                          NUEVO:
-                          Banner intermedio después de la sexta
-                          publicación normal.
-                        */}
+                        {/* En la portada, este banner va entre las filas. */}
                         {mostrarBannersPublicitarios &&
-                          index === 5 &&
-                          homeInline.length > 0 && (
-                            <div className="home__banner-inline">
-                              <BannerPublicidadCarousel
-                                banners={homeInline}
-                                ubicacion="HOME_INLINE"
-                                intervaloMs={4000}
-                              />
-                            </div>
-                          )}
+                          !enPortada &&
+                          index === Math.min(5, itemsEnGrid.length - 1) &&
+                          bannerIntermedio}
                       </Fragment>
                     ))}
-
-                    {/*
-                      Si existen menos de seis publicaciones,
-                      igualmente mostramos el banner intermedio
-                      al final del grid.
-                    */}
-                    {mostrarBannersPublicitarios &&
-                      itemsEnGrid.length <= 5 &&
-                      homeInline.length > 0 && (
-                        <div className="home__banner-inline">
-                          <BannerPublicidadCarousel
-                            banners={homeInline}
-                            ubicacion="HOME_INLINE"
-                            intervaloMs={4000}
-                          />
-                        </div>
-                      )}
-
-                    {showFab && (
-                      <div className="h-28 md:hidden" aria-hidden="true" />
-                    )}
                   </div>
                 )}
-              </>
-            )}
-          </div>
+              </section>
+            </>
+          )}
         </main>
+
+        <footer className="tv-ancho">
+          <p>
+            <b>TuVendedor</b>, tu mejor opción en ventas
+            <br />
+            soporte@tuvendedor.com.py · Desarrollado por Gracia Tech
+          </p>
+        </footer>
       </div>
 
       <CrearPublicacionModal
@@ -489,16 +625,6 @@ const Marketplace: React.FC = () => {
         publicacionAEditar={publicacionAEditar}
         categorias={categorias.filter((c) => c.nombre !== "Todos")}
       />
-
-      {showFab && (
-        <button
-          id="crear-publicacion-btn"
-          onClick={handleCrearPublicacion}
-          className="fixed bottom-6 right-6 z-50 block animate-pulse rounded-full bg-yellow-400 px-4 py-2 font-semibold text-black shadow-lg transition hover:bg-yellow-300 md:hidden"
-        >
-          + Crear publicación
-        </button>
-      )}
 
       <LoginModal
         open={openLogin}
@@ -524,7 +650,7 @@ const Marketplace: React.FC = () => {
         open={openRecuperar}
         onClose={() => setOpenRecuperar(false)}
       />
-    </div>
+    </>
   );
 };
 

@@ -141,7 +141,7 @@ const MiPerfilVendedor: React.FC = () => {
           error?.message ||
           "Ocurrió un error al obtener los datos del perfil.",
         icon: "error",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } finally {
       setCargando(false);
@@ -214,7 +214,7 @@ const MiPerfilVendedor: React.FC = () => {
         title: "Faltan datos",
         text: error,
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       return;
@@ -259,7 +259,7 @@ const MiPerfilVendedor: React.FC = () => {
         title: "Vitrina actualizada",
         text: "Los cambios se guardaron correctamente.",
         icon: "success",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       setFotoPerfilArchivo(null);
@@ -277,7 +277,7 @@ const MiPerfilVendedor: React.FC = () => {
           error?.message ||
           "Ocurrió un error al actualizar la vitrina.",
         icon: "error",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } finally {
       setGuardando(false);
@@ -286,12 +286,12 @@ const MiPerfilVendedor: React.FC = () => {
 
   if (cargando) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050914] px-4 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center shadow-xl sm:px-6 sm:py-5">
-          <p className="text-sm font-bold text-yellow-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f7f7] px-4 text-neutral-900">
+        <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] px-5 py-4 text-center shadow-sm sm:px-6 sm:py-5">
+          <p className="text-sm font-bold text-[#7a5a00]">
             Cargando tu vitrina...
           </p>
-          <p className="mt-1 text-xs text-gray-400">
+          <p className="mt-1 text-xs text-neutral-600">
             Estamos preparando tu panel premium.
           </p>
         </div>
@@ -310,18 +310,18 @@ const MiPerfilVendedor: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050914] px-3 py-4 pb-32 text-white sm:px-6 sm:py-6 lg:px-8">
+    <div className="min-h-screen bg-[#f7f7f7] px-3 py-4 pb-32 text-neutral-900 sm:px-6 sm:py-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <button
           type="button"
           onClick={() => navigate("/")}
-          className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-yellow-400 hover:text-black sm:mb-5 sm:px-5 sm:text-sm"
+          className="mb-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-xs font-bold text-neutral-900 transition hover:bg-yellow-400 hover:text-black sm:mb-5 sm:px-5 sm:text-sm"
         >
           <ArrowLeft size={15} />
           Volver al marketplace
         </button>
 
-        <section className="overflow-hidden rounded-[26px] border border-white/10 bg-[#101722] shadow-2xl sm:rounded-3xl">
+        <section className="overflow-hidden rounded-[26px] border border-neutral-200 bg-white shadow-sm sm:rounded-3xl">
           <div className="relative min-h-[220px] overflow-hidden sm:min-h-[255px]">
             {bannerPreview ? (
               esVideoBannerPreview ? (
@@ -345,43 +345,25 @@ const MiPerfilVendedor: React.FC = () => {
               <PortadaPredeterminada />
             )}
 
-            <div
-              className={[
-                "absolute inset-0 bg-gradient-to-b",
-                tieneBannerPreview
-                  ? "from-black/20 via-black/38 to-[#101722]/70"
-                  : "from-black/08 via-black/16 to-black/50",
-              ].join(" ")}
-            />
-
-            <div
-              className={[
-                "absolute inset-0 bg-gradient-to-r",
-                tieneBannerPreview
-                  ? "from-black/42 via-black/16 to-black/30"
-                  : "from-black/22 via-transparent to-black/18",
-              ].join(" ")}
-            />
-
             <div className="relative z-10 flex min-h-[220px] flex-col justify-between p-4 sm:min-h-[255px] sm:p-7">
-              <div>
-                <p className="text-xs font-black uppercase tracking-wide text-yellow-300 sm:text-sm">
+              <div className="w-fit rounded-2xl bg-white/95 p-4 sm:p-5">
+                <p className="text-xs font-black uppercase tracking-wide text-[#7a5a00] sm:text-sm">
                   Perfil público del vendedor
                 </p>
 
-                <h1 className="mt-2 text-3xl font-black leading-tight sm:text-5xl">
+                <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl">
                   Mi vitrina pública
                 </h1>
 
-                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-gray-100 sm:text-sm">
+                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-neutral-900 sm:text-sm">
                   Editá cómo se ve tu perfil comercial para los visitantes:
                   portada, foto, biografía, redes, WhatsApp, correo y
                   visibilidad.
                 </p>
               </div>
 
-              <div className="mt-5 flex items-end gap-3 sm:mt-6 sm:gap-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/50 bg-gray-900 shadow-xl sm:h-28 sm:w-28 sm:rounded-3xl">
+              <div className="mt-5 flex w-fit max-w-full items-center gap-3 rounded-2xl bg-white/95 p-3 sm:mt-6 sm:gap-4">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm sm:h-28 sm:w-28 sm:rounded-3xl">
                   {fotoPreview ? (
                     <img
                       src={fotoPreview}
@@ -389,7 +371,7 @@ const MiPerfilVendedor: React.FC = () => {
                       className="h-full w-full object-cover object-center"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gray-800 text-[11px] text-gray-400">
+                    <div className="flex h-full w-full items-center justify-center bg-neutral-100 text-[11px] text-neutral-600">
                       Sin foto
                     </div>
                   )}
@@ -400,7 +382,7 @@ const MiPerfilVendedor: React.FC = () => {
                     {form.nombreNegocio || "Nombre comercial"}
                   </h2>
 
-                  <p className="mt-1 text-xs text-gray-200 sm:text-sm">
+                  <p className="mt-1 text-xs text-neutral-800 sm:text-sm">
                     {form.rubro || "Rubro"} ·{" "}
                     {form.ciudadVisible || "Ciudad visible"}
                   </p>
@@ -413,19 +395,19 @@ const MiPerfilVendedor: React.FC = () => {
                     )}
 
                     {form.esPerfilPublico && (
-                      <span className="rounded-full bg-green-500/25 px-3 py-1 text-[11px] font-black text-green-200 sm:px-4 sm:text-xs">
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-800 sm:px-4 sm:text-xs">
                         Perfil visible
                       </span>
                     )}
 
                     {form.mostrarCorreo && (
-                      <span className="rounded-full bg-blue-500/25 px-3 py-1 text-[11px] font-black text-blue-200 sm:px-4 sm:text-xs">
+                      <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-black text-blue-800 sm:px-4 sm:text-xs">
                         Correo visible
                       </span>
                     )}
 
                     {form.ofreceDelivery && (
-                      <span className="rounded-full bg-green-500/25 px-3 py-1 text-[11px] font-black text-green-200 sm:px-4 sm:text-xs">
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-800 sm:px-4 sm:text-xs">
                         🛵 Delivery activo
                       </span>
                     )}
@@ -435,7 +417,7 @@ const MiPerfilVendedor: React.FC = () => {
             </div>
           </div>
 
-          <div className="border-t border-white/10 p-4 sm:p-7">
+          <div className="border-t border-neutral-200 p-4 sm:p-7">
             {form.slug && (
               <div className="mb-5 sm:mb-6">
                 <HerramientasPremiumVitrina
@@ -452,9 +434,9 @@ const MiPerfilVendedor: React.FC = () => {
                       title: "Producto agregado",
                       text: "Ya podés verlo en tu vitrina pública.",
                       icon: "success",
-                      confirmButtonColor: "#facc15",
-                      background: "#111827",
-                      color: "#ffffff",
+                      confirmButtonColor: "#ffd02b",
+                      background: "#ffffff",
+                      color: "#1b1b1b",
                     });
                   }}
                 />
@@ -466,14 +448,14 @@ const MiPerfilVendedor: React.FC = () => {
               className="grid gap-5 lg:grid-cols-[1fr_360px] lg:gap-6"
             >
               <div className="space-y-5 sm:space-y-6">
-                <section className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-3xl sm:p-5">
-                  <h3 className="text-lg font-black text-yellow-300 sm:text-xl">
+                <section className="rounded-[24px] border border-neutral-200 bg-[#fafafa] p-4 sm:rounded-3xl sm:p-5">
+                  <h3 className="text-lg font-black text-neutral-900 sm:text-xl">
                     Datos comerciales
                   </h3>
 
                   <div className="mt-4 grid gap-3 sm:mt-5 md:grid-cols-2 md:gap-4">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Nombre comercial
                       </label>
                       <input
@@ -481,26 +463,26 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("nombreNegocio", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Slug público
                       </label>
                       <input
                         value={form.slug}
                         onChange={(e) => handleSlugChange(e.target.value)}
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
-                      <p className="mt-1 text-[11px] text-gray-500 sm:text-xs">
+                      <p className="mt-1 text-[11px] text-neutral-600 sm:text-xs">
                         URL: /vendedor/{form.slug || "mi-vitrina"}
                       </p>
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Rubro
                       </label>
                       <input
@@ -508,12 +490,12 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("rubro", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Ciudad visible
                       </label>
                       <input
@@ -521,12 +503,12 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("ciudadVisible", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
 
                     <div className="md:col-span-2">
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Biografía / descripción
                       </label>
                       <textarea
@@ -535,20 +517,20 @@ const MiPerfilVendedor: React.FC = () => {
                           actualizarCampo("descripcion", e.target.value)
                         }
                         rows={4}
-                        className="scroll-elegante w-full resize-none rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm leading-6 text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="scroll-elegante w-full resize-none rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm leading-6 text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-3xl sm:p-5">
-                  <h3 className="text-lg font-black text-yellow-300 sm:text-xl">
+                <section className="rounded-[24px] border border-neutral-200 bg-[#fafafa] p-4 sm:rounded-3xl sm:p-5">
+                  <h3 className="text-lg font-black text-neutral-900 sm:text-xl">
                     Contacto y redes
                   </h3>
 
                   <div className="mt-4 grid gap-3 sm:mt-5 md:grid-cols-2 md:gap-4">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         WhatsApp
                       </label>
                       <input
@@ -556,12 +538,12 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("whatsapp", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         <Mail size={14} />
                         Correo de contacto
                       </label>
@@ -570,16 +552,16 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("email", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
-                      <p className="mt-1 text-[11px] text-gray-500 sm:text-xs">
+                      <p className="mt-1 text-[11px] text-neutral-600 sm:text-xs">
                         Este correo puede ser distinto al correo de inicio de
                         sesión.
                       </p>
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Instagram
                       </label>
                       <input
@@ -587,12 +569,12 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("instagramUrl", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Facebook
                       </label>
                       <input
@@ -600,21 +582,21 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("facebookUrl", e.target.value)
                         }
-                        className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400/70 sm:py-3"
+                        className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-neutral-900 sm:py-3"
                       />
                     </div>
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-3xl sm:p-5">
+                <section className="rounded-[24px] border border-neutral-200 bg-[#fafafa] p-4 sm:rounded-3xl sm:p-5">
                   <div className="mb-4">
-                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-green-300">
+                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-emerald-700">
                       Delivery del negocio
                     </p>
-                    <h3 className="mt-1 text-lg font-black text-yellow-300 sm:text-xl">
+                    <h3 className="mt-1 text-lg font-black text-neutral-900 sm:text-xl">
                       Servicio de entrega
                     </h3>
-                    <p className="mt-1 text-xs leading-5 text-gray-400 sm:text-sm">
+                    <p className="mt-1 text-xs leading-5 text-neutral-600 sm:text-sm">
                       Activá esta opción si tu negocio puede enviar productos a
                       domicilio. Luego cada publicación podrá marcarse como
                       disponible para delivery.
@@ -638,25 +620,25 @@ const MiPerfilVendedor: React.FC = () => {
                     }}
                     className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition ${
                       form.ofreceDelivery
-                        ? "border-green-400/40 bg-green-500/15"
-                        : "border-white/10 bg-[#070b13] hover:border-green-400/30 hover:bg-green-500/10"
+                        ? "border-emerald-200 bg-emerald-50"
+                        : "border-neutral-200 bg-white hover:border-emerald-200 hover:bg-emerald-50"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs font-black ${
                         form.ofreceDelivery
                           ? "border-green-300 bg-green-400 text-black"
-                          : "border-white/25 bg-black/20 text-transparent"
+                          : "border-neutral-200 bg-white text-transparent"
                       }`}
                     >
                       ✓
                     </span>
 
                     <span>
-                      <span className="block text-sm font-black text-white">
+                      <span className="block text-sm font-black text-neutral-900">
                         🛵 Mi negocio ofrece delivery
                       </span>
-                      <span className="mt-1 block text-xs leading-5 text-gray-400">
+                      <span className="mt-1 block text-xs leading-5 text-neutral-600">
                         En tu vitrina pública se mostrará “Delivery disponible”.
                         Los productos marcados para delivery podrán agregarse al
                         pedido y el cliente podrá enviar su ubicación por
@@ -672,7 +654,7 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("zonaDelivery", e.target.value)
                         }
-                        className="rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-yellow-400"
+                        className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900"
                         placeholder="Zona de delivery"
                       />
 
@@ -681,7 +663,7 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("costoDelivery", e.target.value)
                         }
-                        className="rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-yellow-400"
+                        className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900"
                         placeholder="Costo: A coordinar"
                       />
 
@@ -693,7 +675,7 @@ const MiPerfilVendedor: React.FC = () => {
                             e.target.value,
                           )
                         }
-                        className="rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-yellow-400"
+                        className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900"
                         placeholder="Tiempo estimado"
                       />
                     </div>
@@ -702,15 +684,15 @@ const MiPerfilVendedor: React.FC = () => {
               </div>
 
               <aside className="space-y-5 sm:space-y-6">
-                <section className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-3xl sm:p-5">
-                  <h3 className="flex items-center gap-2 text-lg font-black text-yellow-300 sm:text-xl">
+                <section className="rounded-[24px] border border-neutral-200 bg-[#fafafa] p-4 sm:rounded-3xl sm:p-5">
+                  <h3 className="flex items-center gap-2 text-lg font-black text-neutral-900 sm:text-xl">
                     <ImagePlus size={18} />
                     Foto y portada
                   </h3>
 
                   <div className="mt-4 space-y-4 sm:mt-5 sm:space-y-5">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Foto de perfil
                       </label>
 
@@ -724,13 +706,13 @@ const MiPerfilVendedor: React.FC = () => {
                         />
                       </label>
 
-                      <span className="ml-2 text-[11px] text-gray-400 sm:ml-3 sm:text-xs">
+                      <span className="ml-2 text-[11px] text-neutral-600 sm:ml-3 sm:text-xs">
                         {fotoPerfilArchivo?.name || "No se seleccionó archivo"}
                       </span>
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-200 sm:mb-2 sm:text-sm">
+                      <label className="mb-1.5 block text-xs font-semibold text-neutral-800 sm:mb-2 sm:text-sm">
                         Banner / portada
                       </label>
 
@@ -744,11 +726,11 @@ const MiPerfilVendedor: React.FC = () => {
                         />
                       </label>
 
-                      <span className="ml-2 text-[11px] text-gray-400 sm:ml-3 sm:text-xs">
+                      <span className="ml-2 text-[11px] text-neutral-600 sm:ml-3 sm:text-xs">
                         {bannerArchivo?.name || "No se seleccionó archivo"}
                       </span>
 
-                      <p className="mt-2 text-[11px] leading-relaxed text-gray-500 sm:mt-3 sm:text-xs">
+                      <p className="mt-2 text-[11px] leading-relaxed text-neutral-600 sm:mt-3 sm:text-xs">
                         Para ahorrar espacio, el backend optimiza la imagen y la
                         sube una sola vez.
                       </p>
@@ -756,18 +738,18 @@ const MiPerfilVendedor: React.FC = () => {
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-3xl sm:p-5">
-                  <h3 className="text-lg font-black text-yellow-300 sm:text-xl">
+                <section className="rounded-[24px] border border-neutral-200 bg-[#fafafa] p-4 sm:rounded-3xl sm:p-5">
+                  <h3 className="text-lg font-black text-neutral-900 sm:text-xl">
                     Visibilidad
                   </h3>
 
                   <div className="mt-4 space-y-3 sm:mt-5">
-                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#070b13] px-4 py-3">
+                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3">
                       <div>
-                        <p className="text-sm font-black text-white sm:text-base">
+                        <p className="text-sm font-black text-neutral-900 sm:text-base">
                           Perfil público
                         </p>
-                        <p className="text-[11px] text-gray-400 sm:text-xs">
+                        <p className="text-[11px] text-neutral-600 sm:text-xs">
                           Permite que otros vean tu vitrina.
                         </p>
                       </div>
@@ -778,16 +760,16 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("esPerfilPublico", e.target.checked)
                         }
-                        className="h-5 w-5 shrink-0 accent-yellow-400"
+                        className="h-5 w-5 shrink-0 accent-neutral-900"
                       />
                     </label>
 
-                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#070b13] px-4 py-3">
+                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3">
                       <div>
-                        <p className="text-sm font-black text-white sm:text-base">
+                        <p className="text-sm font-black text-neutral-900 sm:text-base">
                           Mostrar teléfono
                         </p>
-                        <p className="text-[11px] text-gray-400 sm:text-xs">
+                        <p className="text-[11px] text-neutral-600 sm:text-xs">
                           Expone tu teléfono en el perfil.
                         </p>
                       </div>
@@ -798,16 +780,16 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("mostrarTelefono", e.target.checked)
                         }
-                        className="h-5 w-5 shrink-0 accent-yellow-400"
+                        className="h-5 w-5 shrink-0 accent-neutral-900"
                       />
                     </label>
 
-                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#070b13] px-4 py-3">
+                    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3">
                       <div>
-                        <p className="text-sm font-black text-white sm:text-base">
+                        <p className="text-sm font-black text-neutral-900 sm:text-base">
                           Mostrar correo
                         </p>
-                        <p className="text-[11px] text-gray-400 sm:text-xs">
+                        <p className="text-[11px] text-neutral-600 sm:text-xs">
                           Expone el correo comercial en el perfil.
                         </p>
                       </div>
@@ -818,7 +800,7 @@ const MiPerfilVendedor: React.FC = () => {
                         onChange={(e) =>
                           actualizarCampo("mostrarCorreo", e.target.checked)
                         }
-                        className="h-5 w-5 shrink-0 accent-yellow-400"
+                        className="h-5 w-5 shrink-0 accent-neutral-900"
                       />
                     </label>
                   </div>
@@ -827,7 +809,7 @@ const MiPerfilVendedor: React.FC = () => {
                 <button
                   type="submit"
                   disabled={guardando}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3 text-sm font-black text-black shadow-lg transition hover:-translate-y-0.5 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:py-4 sm:text-base"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3 text-sm font-black text-black shadow-sm transition hover:-translate-y-0.5 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:py-4 sm:text-base"
                 >
                   <Save size={17} />
                   {guardando ? "Guardando..." : "Guardar cambios"}

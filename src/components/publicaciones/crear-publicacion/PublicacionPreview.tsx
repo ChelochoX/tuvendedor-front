@@ -60,11 +60,11 @@ const PublicacionPreview: React.FC<Props> = ({
     "PYG";
 
   return (
-    <section className="flex h-full min-h-[420px] flex-col rounded-3xl border border-white/10 bg-[#070b13] p-4">
-      <h3 className="mb-4 text-lg font-black text-yellow-300">Vista previa</h3>
+    <section className="flex h-full min-h-[420px] flex-col rounded-3xl border border-neutral-200 bg-white p-4">
+      <h3 className="mb-4 text-lg font-black text-neutral-900">Vista previa</h3>
 
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-gray-900 shadow-xl">
-        <div className="h-56 bg-gray-800">
+      <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
+        <div className="h-56 bg-neutral-100">
           {principal ? (
             principal.esVideo ? (
               <video
@@ -86,32 +86,32 @@ const PublicacionPreview: React.FC<Props> = ({
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-gray-400">
+            <div className="flex h-full items-center justify-center text-sm text-neutral-600">
               Previsualización del producto
             </div>
           )}
         </div>
 
         <div className="p-4">
-          <h4 className="line-clamp-1 text-lg font-extrabold text-white">
+          <h4 className="line-clamp-1 text-lg font-extrabold text-neutral-900">
             {form.titulo || "Título de la publicación"}
           </h4>
 
-          <p className="mt-2 line-clamp-2 text-sm text-gray-400">
+          <p className="mt-2 line-clamp-2 text-sm text-neutral-600">
             {form.descripcion || "Descripción breve de la publicación."}
           </p>
 
-          <p className="mt-3 text-xs font-semibold text-gray-500">
+          <p className="mt-3 text-xs font-semibold text-neutral-600">
             {form.ubicacion || "Ubicación"}
           </p>
 
-          <p className="mt-4 text-xl font-black text-yellow-300">
+          <p className="mt-4 text-xl font-black text-neutral-900">
             {formatearPrecioPreview(form.precio, monedaSeleccionada)}
           </p>
 
           {form.mostrarBotonesCompra && form.planCredito.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-yellow-400/20 bg-yellow-400/5 p-3">
-              <p className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wide text-yellow-300">
+            <div className="mt-4 rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-3">
+              <p className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wide text-[#7a5a00]">
                 <CreditCard size={15} />
                 Planes disponibles
               </p>
@@ -120,13 +120,13 @@ const PublicacionPreview: React.FC<Props> = ({
                 {form.planCredito.map((plan, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between rounded-xl bg-black/30 px-3 py-2 text-sm"
+                    className="flex items-center justify-between rounded-xl bg-white px-3 py-2 text-sm"
                   >
-                    <span className="text-gray-300">
+                    <span className="text-neutral-700">
                       {plan.cuotas || "0"} cuotas
                     </span>
 
-                    <span className="font-black text-white">
+                    <span className="font-black text-neutral-900">
                       {formatearPrecioPreview(
                         plan.valorCuota || "0",
                         monedaSeleccionada,
@@ -140,7 +140,7 @@ const PublicacionPreview: React.FC<Props> = ({
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs leading-relaxed text-gray-400">
+      <div className="mt-4 rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 text-xs leading-relaxed text-neutral-600">
         Esta vista es una aproximación de cómo se verá la publicación.
       </div>
     </section>

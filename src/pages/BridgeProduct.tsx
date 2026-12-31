@@ -4,18 +4,18 @@ const BridgeProduct = () => {
   const { id } = useParams<{ id: string }>();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black">
+    <div className="min-h-screen flex items-center justify-center bg-white py-10">
       <div className="flex flex-col items-center text-center px-6">
         {/* LOGO CON GLOW Y BORDES SUAVES */}
         <div className="mb-6">
           <img
-            src="/logoTuVendedor.png"
+            src="/logoTuVendedorDark.png"
             alt="TuVendedor"
             className="
               w-56 md:w-64
               rounded-3xl
               overflow-hidden
-              drop-shadow-[0_0_35px_rgba(250,204,21,0.45)]
+              bg-black p-4
             "
             loading="eager"
             decoding="async"
@@ -23,12 +23,12 @@ const BridgeProduct = () => {
         </div>
 
         {/* BIENVENIDA */}
-        <h1 className="text-yellow-400 text-3xl md:text-4xl font-extrabold mb-1">
+        <h1 className="text-neutral-900 text-3xl md:text-4xl font-extrabold mb-1">
           ¡Bienvenido!
         </h1>
 
         {/* SUBTÍTULO */}
-        <p className="text-gray-200 text-lg md:text-xl mb-10">
+        <p className="text-neutral-600 text-lg md:text-xl mb-10">
           Tu mejor opción en ventas
         </p>
 
@@ -43,8 +43,7 @@ const BridgeProduct = () => {
             text-lg
             px-10
             py-4
-            rounded-2xl
-            shadow-[0_0_30px_rgba(250,204,21,0.45)]
+            rounded-full
             transition
             transform
             hover:scale-105
@@ -55,7 +54,7 @@ const BridgeProduct = () => {
         </Link>
 
         {/* TEXTO FINAL */}
-        <p className="text-yellow-400 text-base md:text-lg font-semibold mt-10 tracking-wide">
+        <p className="text-neutral-600 text-base md:text-lg font-semibold mt-10 tracking-wide">
           Compra y vende fácil, rápido y seguro
         </p>
       </div>

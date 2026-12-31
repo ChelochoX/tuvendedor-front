@@ -24,7 +24,7 @@ const ProductGallery: React.FC<Props> = ({ imagenes }) => {
             onClick={() => setImagenPrincipal(img)}
             className={`w-16 h-16 md:w-20 md:h-20 rounded cursor-pointer object-cover border-2 ${
               imagenPrincipal === img
-                ? "border-yellow-500"
+                ? "border-neutral-300"
                 : "border-transparent"
             }`}
           />

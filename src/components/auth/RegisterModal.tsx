@@ -215,31 +215,31 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
-      <div className="bg-[#1a1a1a] p-6 rounded-lg w-[90%] max-w-md text-white relative max-h-[90vh] overflow-y-auto">
+      <div className="bg-white p-6 rounded-3xl shadow-xl w-[90%] max-w-md text-neutral-900 relative max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-2 right-3 text-white text-xl z-10"
+          className="absolute top-2 right-3 text-neutral-900 text-xl z-10"
         >
           ×
         </button>
-        <h2 className="text-xl font-bold mb-4 text-yellow-400">Registrarse</h2>
+        <h2 className="text-xl font-bold mb-4 text-neutral-900">Registrarse</h2>
 
-        <div className="flex flex-col gap-3 pb-6">
+        <div className="flex flex-col gap-4 pb-4">
           {/* Nombre completo */}
           <div>
-            <label className="text-sm text-white">Nombre Completo</label>
+            <label className="text-sm text-neutral-900">Nombre Completo</label>
             <input
               type="text"
               name="nombreUsuario"
               value={formData.nombreUsuario}
               onChange={handleNombreChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           {/* Usuario */}
           <div>
-            <label className="text-sm text-white">Usuario</label>
+            <label className="text-sm text-neutral-900">Usuario</label>
             <input
               type="text"
               name="usuarioLogin"
@@ -247,49 +247,49 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
               value={formData.usuarioLogin}
               onChange={handleUsuarioChange}
               onBlur={handleUsuarioBlur}
-              className="w-full px-4 py-2 rounded bg-gray-200 text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
             {checkingUsuario && (
-              <p className="text-yellow-400 text-xs mt-1">
+              <p className="text-[#7a5a00] text-xs mt-1">
                 Verificando disponibilidad...
               </p>
             )}
             {usuarioDisponible === true && (
-              <p className="text-green-400 text-xs mt-1">✅ Disponible</p>
+              <p className="text-emerald-700 text-xs mt-1">✅ Disponible</p>
             )}
             {usuarioDisponible === false && (
-              <p className="text-red-400 text-xs mt-1">❌ Ya está en uso</p>
+              <p className="text-red-700 text-xs mt-1">❌ Ya está en uso</p>
             )}
           </div>
 
           {/* Email */}
           <div>
-            <label className="text-sm text-white">Email</label>
+            <label className="text-sm text-neutral-900">Email</label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           {/* Password (solo si tipoLogin = clasico) */}
           {formData.tipoLogin === "clasico" && (
             <div className="relative">
-              <label className="text-sm text-white">Password</label>
+              <label className="text-sm text-neutral-900">Password</label>
               <input
                 type={mostrarClave ? "text" : "password"}
                 name="clave"
                 autoComplete="new-password" // 👈 Chrome entiende que es una nueva clave, no la guardada
                 value={formData.clave}
                 onChange={handleChange}
-                className="w-full px-4 py-2 rounded bg-white text-black pr-10"
+                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900 pr-10"
               />
               <button
                 type="button"
                 onClick={() => setMostrarClave(!mostrarClave)}
-                className="absolute right-3 top-8 text-gray-600 hover:text-yellow-400"
+                className="absolute right-3 top-8 text-neutral-600 hover:text-neutral-900"
               >
                 {mostrarClave ? "🙈" : "👁️"}
               </button>
@@ -298,48 +298,48 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
 
           {/* Teléfono */}
           <div>
-            <label className="text-sm text-white">Teléfono</label>
+            <label className="text-sm text-neutral-900">Teléfono</label>
             <input
               type="text"
               name="telefono"
               value={formData.telefono}
               onChange={handleChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           {/* Ciudad */}
           <div>
-            <label className="text-sm text-white">Ciudad</label>
+            <label className="text-sm text-neutral-900">Ciudad</label>
             <input
               type="text"
               name="ciudad"
               value={formData.ciudad}
               onChange={handleChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           {/* Dirección */}
           <div>
-            <label className="text-sm text-white">Dirección</label>
+            <label className="text-sm text-neutral-900">Dirección</label>
             <input
               type="text"
               name="direccion"
               value={formData.direccion}
               onChange={handleChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             />
           </div>
 
           {/* Sexo */}
           <div>
-            <label className="text-sm text-white">Sexo</label>
+            <label className="text-sm text-neutral-900">Sexo</label>
             <select
               name="sexo"
               value={(formData as any).sexo || ""}
               onChange={handleChange}
-              className="w-full px-4 py-2 rounded bg-white text-black"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
             >
               <option value="">Seleccioná una opción</option>
               <option value="M">Masculino</option>
@@ -363,36 +363,36 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
             <>
               {/* Nombre del negocio */}
               <div>
-                <label className="text-sm text-white">Nombre del Negocio</label>
+                <label className="text-sm text-neutral-900">Nombre del Negocio</label>
                 <input
                   type="text"
                   name="nombreNegocio"
                   value={formData.nombreNegocio}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded bg-white text-black"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
                 />
               </div>
 
               {/* RUC */}
               <div>
-                <label className="text-sm text-white">RUC</label>
+                <label className="text-sm text-neutral-900">RUC</label>
                 <input
                   type="text"
                   name="ruc"
                   value={formData.ruc}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded bg-white text-black"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
                 />
               </div>
 
               {/* Rubro como SELECT dinámico */}
               <div>
-                <label className="text-sm text-white">Rubro</label>
+                <label className="text-sm text-neutral-900">Rubro</label>
                 <select
                   name="rubro"
                   value={formData.rubro}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded bg-white text-black"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black outline-none focus:border-neutral-900"
                 >
                   <option value="">Seleccioná una categoría</option>
                   {categorias.map((cat) => (
@@ -407,7 +407,7 @@ const RegisterModal: React.FC<Props> = ({ open, onClose, datosPrevios }) => {
 
           <button
             onClick={handleSubmit}
-            className="bg-yellow-400 text-black font-semibold py-2 rounded hover:bg-yellow-300"
+            className="bg-yellow-400 text-black font-semibold py-3 rounded-full hover:bg-yellow-300"
           >
             REGISTRARSE
           </button>

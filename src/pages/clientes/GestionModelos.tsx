@@ -93,14 +93,14 @@ const GestionModelos: React.FC = () => {
     <div className="p-6">
       {/* HEADER */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-yellow-400">
+        <h1 className="text-2xl font-bold text-neutral-900">
           Gestión de Modelos
         </h1>
 
         <button
           onClick={() => navigate("/clientes/dashboard")}
           className="flex items-center gap-2 px-4 py-2 rounded-full
-          border border-yellow-400 text-yellow-400
+          border border-neutral-300 text-[#7a5a00]
           hover:bg-yellow-400 hover:text-black"
         >
           <ArrowBackIcon fontSize="small" />
@@ -110,7 +110,7 @@ const GestionModelos: React.FC = () => {
 
       {/* SELECT MARCA */}
       <div className="mb-6">
-        <label className="text-sm text-gray-300 block mb-1">Marca</label>
+        <label className="text-sm text-neutral-700 block mb-1">Marca</label>
         <select
           value={marcaSeleccionada}
           onChange={(e) =>
@@ -118,8 +118,8 @@ const GestionModelos: React.FC = () => {
               e.target.value === "" ? "" : Number(e.target.value),
             )
           }
-          className="w-full md:w-80 bg-gray-900 text-white px-4 py-2 rounded-lg
-          border border-yellow-400 focus:ring-2 focus:ring-yellow-400"
+          className="w-full md:w-80 bg-white text-neutral-900 px-4 py-2 rounded-lg
+          border border-neutral-300 focus:ring-2 focus:ring-neutral-900"
         >
           <option value="">Seleccionar marca</option>
           {marcas.map((m) => (
@@ -132,8 +132,8 @@ const GestionModelos: React.FC = () => {
 
       {/* FORM */}
       {marcaSeleccionada && (
-        <div className="bg-gray-800 p-4 rounded-lg border border-yellow-400 mb-6">
-          <h2 className="text-yellow-400 font-semibold mb-3">
+        <div className="bg-white p-4 rounded-2xl border border-neutral-200 mb-6">
+          <h2 className="text-[#7a5a00] font-semibold mb-3">
             {editandoId ? "Editar modelo" : "Nuevo modelo"}
           </h2>
 
@@ -142,19 +142,19 @@ const GestionModelos: React.FC = () => {
               placeholder="Nombre del modelo"
               value={nombreModelo}
               onChange={(e) => setNombreModelo(e.target.value)}
-              className="px-3 py-2 rounded bg-gray-900 border border-gray-600 text-white"
+              className="px-3 py-2 rounded-xl bg-white border border-neutral-300 text-neutral-900"
             />
 
             <input
               placeholder="Código referencia"
               value={codigoReferencia}
               onChange={(e) => setCodigoReferencia(e.target.value)}
-              className="px-3 py-2 rounded bg-gray-900 border border-gray-600 text-white"
+              className="px-3 py-2 rounded-xl bg-white border border-neutral-300 text-neutral-900"
             />
 
             <button
               onClick={guardarModelo}
-              className={`px-4 py-2 rounded font-semibold transition-all
+              className={`px-5 py-2.5 rounded-full font-semibold transition-all
                 ${
                   editandoId
                     ? "bg-orange-400 hover:bg-orange-500 text-black"
@@ -169,9 +169,9 @@ const GestionModelos: React.FC = () => {
       )}
 
       {/* TABLA */}
-      <div className="bg-gray-900 rounded-lg border border-yellow-400 overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-700 text-yellow-300">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <table className="tv-tarjetas w-full text-left text-sm">
+          <thead className="bg-neutral-100 text-[#7a5a00]">
             <tr>
               <th className="px-4 py-3">Modelo</th>
               <th className="px-4 py-3">Código</th>
@@ -180,16 +180,16 @@ const GestionModelos: React.FC = () => {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-700 text-gray-100">
+          <tbody className="divide-y divide-neutral-200 text-neutral-900">
             {loading ? (
               <tr>
-                <td colSpan={4} className="text-center py-6 text-gray-400">
+                <td colSpan={4} className="text-center py-6 text-neutral-600">
                   Cargando modelos...
                 </td>
               </tr>
             ) : modelos.length === 0 ? (
               <tr>
-                <td colSpan={4} className="text-center py-6 text-gray-400">
+                <td colSpan={4} className="text-center py-6 text-neutral-600">
                   No hay modelos para esta marca
                 </td>
               </tr>
@@ -197,43 +197,43 @@ const GestionModelos: React.FC = () => {
               modelos.map((m) => (
                 <tr
                   key={m.id}
-                  className="hover:bg-gray-800/70 transition-colors"
+                  className="hover:bg-neutral-100 transition-colors"
                 >
-                  <td className="px-4 py-3 font-medium text-gray-100">
+                  <td data-col="Modelo" className="px-4 py-3 font-medium text-neutral-900">
                     {m.nombreModelo}
                   </td>
 
-                  <td className="px-4 py-3 text-gray-200">
+                  <td data-col="Código" className="px-4 py-3 text-neutral-800">
                     {m.codigoReferencia}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-col="Estado" className="px-4 py-3">
                     <span
                       className={`px-3 py-1 rounded-full text-xs
                       ${
                         m.estado === "Activo"
-                          ? "bg-green-500/20 text-green-400"
-                          : "bg-red-500/20 text-red-400"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-red-50 text-red-700"
                       }`}
                     >
                       {m.estado}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-right flex gap-3 justify-end">
+                  <td data-col="Acciones" className="px-4 py-3 text-right">
                     <button
                       onClick={() => {
                         setEditandoId(m.id);
                         setNombreModelo(m.nombreModelo);
                         setCodigoReferencia(m.codigoReferencia);
                       }}
-                      className="text-yellow-400 hover:text-yellow-300"
+                      className="mr-2 rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-900 hover:border-neutral-900"
                     >
                       Editar
                     </button>
 
                     <button
                       onClick={() => toggleEstado(m)}
-                      className="text-gray-300 hover:text-white"
+                      className="rounded-full px-3 py-1.5 text-xs font-semibold text-neutral-700 underline hover:text-neutral-900"
                     >
                       {m.estado === "Activo" ? "Desactivar" : "Activar"}
                     </button>

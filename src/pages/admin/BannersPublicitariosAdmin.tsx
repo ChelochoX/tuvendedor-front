@@ -88,14 +88,14 @@ function formatearFecha(valor?: string | null) {
 
 function obtenerClaseEstado(estado: string) {
   if (estado === BANNER_ESTADOS.ACTIVO) {
-    return "border-green-400/30 bg-green-400/10 text-green-300";
+    return "border-emerald-200 bg-emerald-50 text-emerald-700";
   }
 
   if (estado === BANNER_ESTADOS.PAUSADO) {
-    return "border-orange-400/30 bg-orange-400/10 text-orange-300";
+    return "border-orange-200 bg-orange-50 text-orange-700";
   }
 
-  return "border-gray-400/30 bg-gray-400/10 text-gray-300";
+  return "border-neutral-200 bg-neutral-100 text-neutral-700";
 }
 
 function obtenerNombreCliente(banner: BannerPublicitarioAdmin) {
@@ -113,20 +113,20 @@ interface TarjetaResumenProps {
 
 function TarjetaResumen({ titulo, valor, ayuda, icono }: TarjetaResumenProps) {
   return (
-    <article className="rounded-xl border border-white/10 bg-white/5 p-3 shadow-lg sm:rounded-2xl sm:p-4">
+    <article className="rounded-xl border border-neutral-200 bg-[#fafafa] p-3 shadow-sm sm:rounded-2xl sm:p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold text-gray-400 sm:text-sm">
+        <p className="text-[11px] font-semibold text-neutral-600 sm:text-sm">
           {titulo}
         </p>
 
-        <span className="text-yellow-400">{icono}</span>
+        <span className="text-[#7a5a00]">{icono}</span>
       </div>
 
-      <strong className="mt-2 block text-2xl font-black tracking-tight text-white sm:mt-4 sm:text-3xl">
+      <strong className="mt-2 block text-2xl font-black tracking-tight text-neutral-900 sm:mt-4 sm:text-3xl">
         {valor}
       </strong>
 
-      <span className="mt-1 block text-[10px] leading-4 text-gray-500 sm:mt-2 sm:text-xs">
+      <span className="mt-1 block text-[10px] leading-4 text-neutral-600 sm:mt-2 sm:text-xs">
         {ayuda}
       </span>
     </article>
@@ -345,7 +345,7 @@ export default function BannersPublicitariosAdmin() {
 
         icon: "success",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       setModalAbierto(false);
@@ -388,7 +388,7 @@ export default function BannersPublicitariosAdmin() {
 
       cancelButtonText: "Cancelar",
 
-      confirmButtonColor: "#facc15",
+      confirmButtonColor: "#ffd02b",
     });
 
     if (!confirmacion.isConfirmed) {
@@ -448,7 +448,7 @@ export default function BannersPublicitariosAdmin() {
 
         icon: "success",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       await cargarDatos();
@@ -467,13 +467,13 @@ export default function BannersPublicitariosAdmin() {
 
   if (!esAdmin) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#1e1f23] px-4 text-white">
-        <section className="max-w-lg rounded-2xl border border-red-400/20 bg-white/5 p-8 text-center">
-          <ShieldAlert className="mx-auto text-red-300" size={42} />
+      <main className="grid min-h-screen place-items-center bg-[#f7f7f7] px-4 text-neutral-900">
+        <section className="max-w-lg rounded-2xl border border-red-200 bg-[#fafafa] p-8 text-center">
+          <ShieldAlert className="mx-auto text-red-700" size={42} />
 
           <h1 className="mt-4 text-2xl font-black">Acceso restringido</h1>
 
-          <p className="mt-2 text-gray-400">
+          <p className="mt-2 text-neutral-600">
             Esta pantalla está disponible únicamente para administradores.
           </p>
 
@@ -490,20 +490,20 @@ export default function BannersPublicitariosAdmin() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1e1f23] px-3 py-4 text-white sm:px-4 sm:py-6 md:px-8">
+    <main className="min-h-screen bg-[#f7f7f7] px-3 py-4 text-neutral-900 sm:px-4 sm:py-6 md:px-8">
       <section className="mx-auto max-w-[1600px]">
         <header className="flex flex-col justify-between gap-3 md:flex-row md:items-center md:gap-4">
           <div>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-yellow-400 hover:text-yellow-300 sm:text-sm"
+              className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#7a5a00] hover:text-neutral-900 sm:text-sm"
             >
               <ArrowLeft size={16} />
               Volver al marketplace
             </button>
 
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-yellow-400 sm:text-xs sm:tracking-[0.18em]">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#7a5a00] sm:text-xs sm:tracking-[0.18em]">
               Tu Vendedor · Publicidad
             </p>
 
@@ -511,7 +511,7 @@ export default function BannersPublicitariosAdmin() {
               Administrador de banners
             </h1>
 
-            <p className="mt-2 max-w-2xl text-xs leading-5 text-gray-400 sm:text-sm sm:leading-6">
+            <p className="mt-2 max-w-2xl text-xs leading-5 text-neutral-600 sm:text-sm sm:leading-6">
               Gestioná campañas, clientes anunciantes, vigencias, imágenes,
               enlaces y métricas comerciales.
             </p>
@@ -557,21 +557,21 @@ export default function BannersPublicitariosAdmin() {
           />
         </section>
 
-        <section className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-xl sm:mt-7">
-          <header className="flex flex-col justify-between gap-3 border-b border-white/10 p-3 sm:p-4 md:flex-row md:items-center md:gap-4">
+        <section className="mt-5 overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa] shadow-sm sm:mt-7">
+          <header className="flex flex-col justify-between gap-3 border-b border-neutral-200 p-3 sm:p-4 md:flex-row md:items-center md:gap-4">
             <div>
               <h2 className="text-lg font-black sm:text-xl">
                 Campañas cargadas
               </h2>
 
-              <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+              <p className="mt-1 text-xs text-neutral-600 sm:text-sm">
                 {bannersFiltrados.length} campañas visibles
               </p>
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
-              <label className="flex min-w-0 items-center gap-2 rounded-lg border border-white/15 bg-black/20 px-3 sm:min-w-[260px]">
-                <Search size={16} className="text-gray-500" />
+              <label className="flex min-w-0 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 sm:min-w-[260px]">
+                <Search size={16} className="text-neutral-600" />
 
                 <input
                   value={busqueda}
@@ -585,7 +585,7 @@ export default function BannersPublicitariosAdmin() {
                 type="button"
                 onClick={() => void cargarDatos()}
                 disabled={cargando}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-yellow-400/40 px-3 py-2 text-xs font-bold text-yellow-400 transition hover:bg-yellow-400 hover:text-black disabled:opacity-60 sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#ecd58a] px-3 py-2 text-xs font-bold text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black disabled:opacity-60 sm:text-sm"
               >
                 <RefreshCcw
                   size={16}
@@ -597,11 +597,11 @@ export default function BannersPublicitariosAdmin() {
           </header>
 
           {cargando ? (
-            <div className="grid min-h-[220px] place-items-center text-sm text-yellow-400">
+            <div className="grid min-h-[220px] place-items-center text-sm text-[#7a5a00]">
               Cargando banners...
             </div>
           ) : bannersFiltrados.length === 0 ? (
-            <div className="grid min-h-[220px] place-items-center px-4 text-center text-sm text-gray-400">
+            <div className="grid min-h-[220px] place-items-center px-4 text-center text-sm text-neutral-600">
               Todavía no hay campañas cargadas.
             </div>
           ) : (
@@ -613,15 +613,15 @@ export default function BannersPublicitariosAdmin() {
                 [&::-webkit-scrollbar]:h-2
                 [&::-webkit-scrollbar]:w-2
                 [&::-webkit-scrollbar-track]:rounded-full
-                [&::-webkit-scrollbar-track]:bg-white/10
+                [&::-webkit-scrollbar-track]:bg-neutral-100
                 [&::-webkit-scrollbar-thumb]:rounded-full
                 [&::-webkit-scrollbar-thumb]:bg-yellow-400
                 [&::-webkit-scrollbar-thumb:hover]:bg-yellow-300
                 [&::-webkit-scrollbar-button]:hidden
               "
             >
-              <table className="w-full min-w-[1340px]">
-                <thead className="bg-black/20 text-left text-xs uppercase tracking-wider text-gray-400">
+              <table className="tv-tarjetas w-full min-w-[1060px]">
+                <thead className="bg-white text-left text-xs uppercase tracking-wider text-neutral-600">
                   <tr>
                     <th className="px-4 py-3">Campaña</th>
 
@@ -646,9 +646,9 @@ export default function BannersPublicitariosAdmin() {
                     return (
                       <tr
                         key={String(banner.id)}
-                        className="border-t border-white/10 text-sm"
+                        className="border-t border-neutral-200 text-sm"
                       >
-                        <td className="px-4 py-4">
+                        <td data-col="Campaña" className="px-4 py-4">
                           <div className="flex min-w-[250px] items-center gap-3">
                             <img
                               src={banner.imagenDesktopUrl}
@@ -657,23 +657,23 @@ export default function BannersPublicitariosAdmin() {
                             />
 
                             <div>
-                              <strong className="block text-white">
+                              <strong className="block text-neutral-900">
                                 {banner.titulo || "Sin título"}
                               </strong>
 
                               {banner.subtitulo && (
-                                <span className="mt-1 block max-w-[240px] truncate text-xs text-gray-400">
+                                <span className="mt-1 block max-w-[240px] truncate text-xs text-neutral-600">
                                   {banner.subtitulo}
                                 </span>
                               )}
 
-                              <span className="mt-1 block text-xs text-gray-500">
+                              <span className="mt-1 block text-xs text-neutral-600">
                                 Orden: {banner.orden} · Prioridad:{" "}
                                 {banner.prioridad}
                               </span>
 
                               {banner.esExclusivo && (
-                                <span className="mt-1 inline-flex rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2 py-0.5 text-[10px] font-bold text-yellow-300">
+                                <span className="mt-1 inline-flex rounded-full border border-[#ecd58a] bg-[#fff6d6] px-2 py-0.5 text-[10px] font-bold text-[#7a5a00]">
                                   Exclusivo
                                 </span>
                               )}
@@ -681,21 +681,21 @@ export default function BannersPublicitariosAdmin() {
                           </div>
                         </td>
 
-                        <td className="px-4 py-4">
-                          <strong className="block min-w-[180px] text-white">
+                        <td data-col="Cliente anunciante" className="px-4 py-4">
+                          <strong className="block min-w-[180px] text-neutral-900">
                             {obtenerNombreCliente(banner)}
                           </strong>
 
-                          <span className="mt-1 block text-xs text-gray-500">
+                          <span className="mt-1 block text-xs text-neutral-600">
                             Anunciante contratado
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 text-gray-300">
+                        <td data-col="Ubicación" className="px-4 py-4 text-neutral-700">
                           {banner.ubicacion}
                         </td>
 
-                        <td className="px-4 py-4 text-xs leading-5 text-gray-400">
+                        <td data-col="Vigencia" className="px-4 py-4 text-xs leading-5 text-neutral-600">
                           <span className="block">
                             Desde: {formatearFecha(banner.fechaInicio)}
                           </span>
@@ -705,7 +705,7 @@ export default function BannersPublicitariosAdmin() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 text-xs leading-5 text-gray-400">
+                        <td data-col="Métricas" className="px-4 py-4 text-xs leading-5 text-neutral-600">
                           <span className="block">
                             {formatearNumero(banner.cantidadImpresiones)}{" "}
                             impresiones
@@ -724,7 +724,7 @@ export default function BannersPublicitariosAdmin() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td data-col="Estado" className="px-4 py-4">
                           <span
                             className={`inline-flex rounded-full border px-2 py-1 text-xs font-black ${obtenerClaseEstado(
                               banner.estado,
@@ -734,13 +734,13 @@ export default function BannersPublicitariosAdmin() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td data-col="Acciones" className="px-4 py-4">
                           <div className="flex justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => void abrirEdicion(banner)}
                               disabled={estaProcesando}
-                              className="rounded-lg border border-white/15 p-2 text-gray-200 transition hover:bg-white/10 disabled:opacity-50"
+                              className="rounded-lg border border-neutral-200 p-2 text-neutral-800 transition hover:bg-neutral-100 disabled:opacity-50"
                               title="Editar"
                             >
                               <Pencil size={17} />
@@ -750,7 +750,7 @@ export default function BannersPublicitariosAdmin() {
                               type="button"
                               onClick={() => void cambiarEstado(banner)}
                               disabled={estaProcesando}
-                              className="rounded-lg border border-yellow-400/30 p-2 text-yellow-400 transition hover:bg-yellow-400 hover:text-black disabled:opacity-50"
+                              className="rounded-lg border border-[#ecd58a] p-2 text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black disabled:opacity-50"
                               title={
                                 banner.estado === BANNER_ESTADOS.ACTIVO
                                   ? "Pausar"
@@ -768,7 +768,7 @@ export default function BannersPublicitariosAdmin() {
                               type="button"
                               onClick={() => void eliminar(banner)}
                               disabled={estaProcesando}
-                              className="rounded-lg border border-red-400/30 p-2 text-red-300 transition hover:bg-red-500 hover:text-white disabled:opacity-50"
+                              className="rounded-lg border border-red-200 p-2 text-red-700 transition hover:bg-red-500 hover:text-white disabled:opacity-50"
                               title="Eliminar"
                             >
                               <Trash2 size={17} />

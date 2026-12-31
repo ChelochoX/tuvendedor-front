@@ -59,14 +59,14 @@ const GestionMarcas: React.FC = () => {
   return (
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-yellow-400">
+        <h1 className="text-2xl font-bold text-neutral-900">
           Gestión de Marcas
         </h1>
 
         <button
           onClick={() => navigate("/clientes/dashboard")}
           className="flex items-center gap-2 px-4 py-2 rounded-full
-           border border-yellow-400 text-yellow-400
+           border border-neutral-300 text-[#7a5a00]
            hover:bg-yellow-400 hover:text-black
            transition-all duration-200"
         >
@@ -76,29 +76,29 @@ const GestionMarcas: React.FC = () => {
       </div>
 
       {/* Formulario */}
-      <div className="bg-gray-800 p-4 rounded-lg border border-yellow-400 mb-6">
-        <h2 className="text-yellow-400 font-semibold mb-3">
+      <div className="bg-white p-4 rounded-2xl border border-neutral-200 mb-6">
+        <h2 className="text-[#7a5a00] font-semibold mb-3">
           {editandoId ? "Editar marca" : "Nueva marca"}
         </h2>
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-3 sm:gap-4">
           <input
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             placeholder="Nombre de la marca"
-            className="flex-1 px-3 py-2 rounded bg-gray-900 border border-gray-600 text-white"
+            className="min-w-0 flex-1 basis-40 px-3 py-2 rounded-xl bg-white border border-neutral-300 text-neutral-900"
           />
 
           <button
             onClick={guardarMarca}
             disabled={!nombreValido}
-            className={`px-4 py-2 rounded font-semibold transition-all
+            className={`px-5 py-2.5 rounded-full font-semibold transition-all
               ${
                 !nombreValido
-                  ? "bg-gray-600 text-gray-300 cursor-not-allowed"
+                  ? "bg-neutral-200 text-neutral-600 cursor-not-allowed"
                   : editandoId
-                    ? "bg-blue-500 hover:bg-blue-600 text-white"
+                    ? "bg-neutral-900 hover:bg-neutral-700 text-white"
                     : "bg-yellow-400 hover:bg-yellow-500 text-black"
               }
             `}
@@ -109,9 +109,9 @@ const GestionMarcas: React.FC = () => {
       </div>
 
       {/* Tabla */}
-      <div className="bg-gray-900 rounded-lg border border-yellow-400 overflow-hidden">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-gray-700 text-yellow-300 uppercase tracking-wide">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <table className="tv-tarjetas w-full text-left text-sm">
+          <thead className="bg-neutral-100 text-[#7a5a00] uppercase tracking-wide">
             <tr>
               <th className="px-4 py-3">Nombre</th>
               <th className="px-4 py-3">Estado</th>
@@ -119,53 +119,53 @@ const GestionMarcas: React.FC = () => {
             </tr>
           </thead>
 
-          <tbody className="bg-gray-800 divide-y divide-gray-700">
+          <tbody className="bg-white divide-y divide-neutral-200">
             {loading ? (
               <tr>
-                <td colSpan={3} className="px-4 py-6 text-center text-gray-400">
+                <td colSpan={3} className="px-4 py-6 text-center text-neutral-600">
                   Cargando marcas...
                 </td>
               </tr>
             ) : marcas.length === 0 ? (
               <tr>
-                <td colSpan={3} className="px-4 py-6 text-center text-gray-400">
+                <td colSpan={3} className="px-4 py-6 text-center text-neutral-600">
                   No hay marcas registradas
                 </td>
               </tr>
             ) : (
               marcas.map((m) => (
-                <tr key={m.id} className="hover:bg-gray-700 transition-colors">
-                  <td className="px-4 py-3 font-medium text-gray-100">
+                <tr key={m.id} className="hover:bg-neutral-100 transition-colors">
+                  <td data-col="Nombre" className="px-4 py-3 font-medium text-neutral-900">
                     {m.nombre}
                   </td>
 
-                  <td className="px-4 py-3">
+                  <td data-col="Estado" className="px-4 py-3">
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-semibold
                   ${
                     m.estado === "Activo"
-                      ? "bg-green-500/20 text-green-400"
-                      : "bg-red-500/20 text-red-400"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-red-50 text-red-700"
                   }`}
                     >
                       {m.estado}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-right flex gap-3 justify-end">
+                  <td data-col="Acciones" className="px-4 py-3 text-right">
                     <button
                       onClick={() => {
                         setNombre(m.nombre);
                         setEditandoId(m.id);
                       }}
-                      className="text-yellow-400 hover:text-yellow-300 font-semibold"
+                      className="mr-2 rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-900 hover:border-neutral-900"
                     >
                       Editar
                     </button>
 
                     <button
                       onClick={() => toggleEstado(m)}
-                      className="text-gray-300 hover:text-white"
+                      className="rounded-full px-3 py-1.5 text-xs font-semibold text-neutral-700 underline hover:text-neutral-900"
                     >
                       {m.estado === "Activo" ? "Desactivar" : "Activar"}
                     </button>

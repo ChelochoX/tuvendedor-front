@@ -15,6 +15,12 @@ type Props = {
   onDesactivar?: () => void;
 };
 
+const ETIQUETAS: Record<string, string> = {
+  precioPublico: "Público",
+  precioDistribuidor: "Distribuidor",
+  precioBase: "Base",
+};
+
 const money = (v: string) => (v ? Number(v).toLocaleString("es-PY") : "");
 
 export const PrecioRow: React.FC<Props> = ({
@@ -26,13 +32,17 @@ export const PrecioRow: React.FC<Props> = ({
   onDesactivar,
 }) => {
   return (
-    <tr className="text-sm text-white border-b border-gray-700">
-      <td className="px-2 py-2 font-semibold capitalize">{tipo}</td>
+    <tr className="text-sm text-neutral-900 border-b border-neutral-200">
+      <td data-col="Tipo" className="px-2 py-2 font-semibold capitalize">{tipo}</td>
 
       {["precioPublico", "precioDistribuidor", "precioBase"].map((f) => (
-        <td key={f} className="px-2 py-1">
+        <td
+          key={f}
+          data-col={ETIQUETAS[f]}
+          className="px-2 py-1"
+        >
           <input
-            className="w-full bg-transparent border-b border-gray-600 focus:border-yellow-400 outline-none"
+            className="w-full bg-transparent border-b border-neutral-200 focus:border-neutral-900 outline-none"
             value={money(block[f as keyof PrecioBlock] as string)}
             onChange={(e) =>
               onChange(
@@ -44,9 +54,9 @@ export const PrecioRow: React.FC<Props> = ({
         </td>
       ))}
 
-      <td className="px-2 py-1">
+      <td data-col="Entrega" className="px-2 py-1">
         <input
-          className="w-full bg-transparent border-b border-gray-600"
+          className="w-full bg-transparent border-b border-neutral-200"
           value={money(block.entregaInicial)}
           onChange={(e) =>
             onChange("entregaInicial", e.target.value.replace(/\D/g, ""))
@@ -54,9 +64,9 @@ export const PrecioRow: React.FC<Props> = ({
         />
       </td>
 
-      <td className="px-2 py-1">
+      <td data-col="Cuota" className="px-2 py-1">
         <input
-          className="w-full bg-transparent border-b border-gray-600"
+          className="w-full bg-transparent border-b border-neutral-200"
           value={money(block.importeCuota)}
           onChange={(e) =>
             onChange("importeCuota", e.target.value.replace(/\D/g, ""))
@@ -64,9 +74,9 @@ export const PrecioRow: React.FC<Props> = ({
         />
       </td>
 
-      <td className="px-2 py-1">
+      <td data-col="Interés" className="px-2 py-1">
         <input
-          className="w-full bg-transparent border-b border-gray-600 focus:border-yellow-400 outline-none"
+          className="w-full bg-transparent border-b border-neutral-200 focus:border-neutral-900 outline-none"
           value={block.interes ?? ""}
           placeholder="0"
           onChange={(e) => {
@@ -82,19 +92,19 @@ export const PrecioRow: React.FC<Props> = ({
       {/* FECHAS SOLO PARA PROMO */}
       {tipo === "promo" ? (
         <>
-          <td className="px-2 py-1">
+          <td data-col="Desde" className="px-2 py-1">
             <input
               type="date"
-              className="w-full bg-transparent border-b border-gray-600"
+              className="w-full bg-transparent border-b border-neutral-200"
               value={block.fechaDesde || ""}
               onChange={(e) => onChange("fechaDesde", e.target.value)}
             />
           </td>
 
-          <td className="px-2 py-1">
+          <td data-col="Hasta" className="px-2 py-1">
             <input
               type="date"
-              className="w-full bg-transparent border-b border-gray-600"
+              className="w-full bg-transparent border-b border-neutral-200"
               value={block.fechaHasta || ""}
               onChange={(e) => onChange("fechaHasta", e.target.value)}
             />
@@ -103,43 +113,43 @@ export const PrecioRow: React.FC<Props> = ({
       ) : (
         <>
           {/* columnas vacías para mantener alineación */}
-          <td />
-          <td />
+          <td className="tv-celda-vacia" />
+          <td className="tv-celda-vacia" />
         </>
       )}
 
-      <td className="px-2 py-1">
+      <td data-col="Plan" className="px-2 py-1">
         <input
-          className="w-full bg-transparent border-b border-gray-600 focus:border-yellow-400 outline-none"
+          className="w-full bg-transparent border-b border-neutral-200 focus:border-neutral-900 outline-none"
           value={block.codigoPlan ?? ""}
           placeholder="Ej: C30C"
           onChange={(e) => onChange("codigoPlan", e.target.value.toUpperCase())}
         />
       </td>
 
-      <td className="px-2 py-1">
+      <td data-col="Estado" className="px-2 py-1">
         <span
           className={`px-2 py-0.5 rounded-full text-xs font-semibold
           ${
             block.estado === "Activo"
-              ? "bg-green-500 text-black"
+              ? "bg-emerald-50 text-emerald-800"
               : block.estado === "Inactivo"
-                ? "bg-red-500 text-white"
-                : "bg-gray-400 text-black"
+                ? "bg-red-50 text-red-700"
+                : "bg-neutral-100 text-neutral-700"
           }`}
         >
           {block.estado ?? "Nuevo"}
         </span>
       </td>
 
-      <td className="px-2 py-1 flex gap-2 justify-center">
+      <td data-col="Acciones" className="px-2 py-1 flex gap-2 justify-center">
         <button
           onClick={onGuardar}
           title={block.idListaPrecio ? "Editar precio" : "Guardar precio"}
           className={`w-8 h-8 flex items-center justify-center rounded-full
     ${
       block.idListaPrecio
-        ? "bg-blue-500 hover:bg-blue-600 text-white"
+        ? "bg-neutral-900 hover:bg-neutral-700 text-white"
         : "bg-yellow-400 hover:bg-yellow-500 text-black"
     }`}
         >

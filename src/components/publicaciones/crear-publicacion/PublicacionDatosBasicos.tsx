@@ -213,12 +213,12 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
   };
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+    <section className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
       <div className="mb-4">
-        <h3 className="text-lg font-black text-yellow-300">
+        <h3 className="text-lg font-black text-neutral-900">
           Datos principales
         </h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <p className="mt-1 text-xs text-neutral-600">
           Información básica para que el producto se entienda rápido.
         </p>
       </div>
@@ -227,7 +227,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
         <input
           value={form.titulo}
           onChange={(e) => onCampo("titulo", e.target.value)}
-          className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70 focus:bg-black"
+          className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-white"
           placeholder={
             esInmobiliario
               ? "Ej: Casa familiar en zona residencial"
@@ -239,7 +239,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
           value={form.descripcion}
           onChange={(e) => onCampo("descripcion", e.target.value)}
           rows={4}
-          className="w-full resize-none rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70 focus:bg-black"
+          className="w-full resize-none rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-white"
           placeholder={
             esInmobiliario
               ? "Describí la propiedad, ubicación, ventajas y detalles importantes..."
@@ -251,7 +251,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
           <input
             value={form.precio}
             onChange={(e) => onPrecio(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70 focus:bg-black"
+            className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-white"
             placeholder="Precio"
           />
 
@@ -261,15 +261,15 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
               onClick={abrirCerrarCategorias}
               aria-haspopup="listbox"
               aria-expanded={categoriaAbierta}
-              className={`flex w-full items-center justify-between gap-3 rounded-2xl border bg-[#070b13] px-4 py-3 text-left text-white outline-none transition ${
+              className={`flex w-full items-center justify-between gap-3 rounded-2xl border bg-white px-4 py-3 text-left text-neutral-900 outline-none transition ${
                 categoriaAbierta
-                  ? "border-yellow-400/80 bg-black shadow-[0_0_0_3px_rgba(250,204,21,0.08)]"
-                  : "border-white/10 hover:border-yellow-400/45"
+                  ? "border-[#ecd58a] bg-white shadow-sm"
+                  : "border-neutral-200 hover:border-neutral-400"
               }`}
             >
               <span
                 className={`min-w-0 truncate ${
-                  categoriaSeleccionada ? "text-white" : "text-gray-400"
+                  categoriaSeleccionada ? "text-neutral-900" : "text-neutral-600"
                 }`}
               >
                 {categoriaSeleccionada ? (
@@ -287,7 +287,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
               </span>
 
               <span
-                className={`shrink-0 text-yellow-300 transition-transform ${
+                className={`shrink-0 text-[#7a5a00] transition-transform ${
                   categoriaAbierta ? "rotate-180" : ""
                 }`}
               >
@@ -296,8 +296,8 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
             </button>
 
             {categoriaAbierta && (
-              <div className="absolute left-0 right-0 top-full z-[90] mt-2 overflow-hidden rounded-2xl border border-yellow-400/30 bg-[#05070b] shadow-[0_18px_45px_rgba(0,0,0,0.55)]">
-                <div className="border-b border-white/10 p-2">
+              <div className="absolute left-0 right-0 top-full z-[90] mt-2 overflow-hidden rounded-2xl border border-[#ecd58a] bg-white shadow-xl">
+                <div className="border-b border-neutral-200 p-2">
                   <input
                     ref={categoriaBusquedaRef}
                     value={categoriaBusqueda}
@@ -308,7 +308,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
                         seleccionarCategoria(categoriasFiltradas[0].nombre);
                       }
                     }}
-                    className="w-full rounded-xl border border-white/10 bg-[#070b13] px-3 py-2 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70 focus:bg-black"
+                    className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-white"
                     placeholder="Buscar categoría..."
                   />
                 </div>
@@ -325,7 +325,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
                     className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
                       !form.categoria
                         ? "bg-yellow-400 text-black font-bold"
-                        : "text-gray-300 hover:bg-yellow-400/10 hover:text-yellow-200"
+                        : "text-neutral-700 hover:bg-[#fff6d6] hover:text-neutral-900"
                     }`}
                   >
                     <span>✨</span>
@@ -346,7 +346,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
                           className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
                             activa
                               ? "bg-yellow-400 text-black font-bold"
-                              : "text-white hover:bg-yellow-400/10 hover:text-yellow-200"
+                              : "text-neutral-900 hover:bg-[#fff6d6] hover:text-neutral-900"
                           }`}
                         >
                           <span className="w-5 shrink-0 text-base">
@@ -359,7 +359,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
                       );
                     })
                   ) : (
-                    <div className="px-3 py-4 text-center text-xs leading-5 text-gray-400">
+                    <div className="px-3 py-4 text-center text-xs leading-5 text-neutral-600">
                       No encontramos categorías con ese texto.
                     </div>
                   )}
@@ -372,7 +372,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
         <input
           value={form.ubicacion}
           onChange={(e) => onCampo("ubicacion", e.target.value)}
-          className="w-full rounded-2xl border border-white/10 bg-[#070b13] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400/70 focus:bg-black"
+          className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-white"
           placeholder={
             esInmobiliario ? "Ciudad, barrio o zona" : "Ubicación visible"
           }
@@ -384,25 +384,25 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
             onClick={() => onCampo("permiteDelivery", !form.permiteDelivery)}
             className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
               form.permiteDelivery
-                ? "border-green-400/40 bg-green-500/15"
-                : "border-white/10 bg-white/[0.04] hover:border-green-400/30 hover:bg-green-500/10"
+                ? "border-emerald-200 bg-emerald-50"
+                : "border-neutral-200 bg-[#fafafa] hover:border-emerald-200 hover:bg-emerald-50"
             }`}
           >
             <span
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                 form.permiteDelivery
                   ? "border-green-300 bg-green-400 text-black"
-                  : "border-white/25 bg-black/20"
+                  : "border-neutral-200 bg-white"
               }`}
             >
               {form.permiteDelivery ? "✓" : ""}
             </span>
 
             <span>
-              <span className="block text-sm font-black text-white">
+              <span className="block text-sm font-black text-neutral-900">
                 🛵 Este producto se puede enviar por delivery
               </span>
-              <span className="mt-1 block text-xs leading-5 text-gray-400">
+              <span className="mt-1 block text-xs leading-5 text-neutral-600">
                 En la vitrina aparecerá como “Enviar por delivery”. El cliente
                 podrá compartir su ubicación o escribir su dirección por
                 WhatsApp.
@@ -412,7 +412,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
         )}
 
         {!vendedorOfreceDelivery && form.categoria && (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-5 text-gray-500">
+          <div className="rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-xs leading-5 text-neutral-600">
             Para ofrecer delivery en productos, primero activá “Mi negocio
             ofrece delivery” desde el perfil de tu vitrina.
           </div>
@@ -421,7 +421,7 @@ const PublicacionDatosBasicos: React.FC<Props> = ({
         {vendedorOfreceDelivery &&
           !categoriaSoportaDelivery &&
           form.categoria && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-5 text-gray-500">
+            <div className="rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-xs leading-5 text-neutral-600">
               Para esta categoría no se habilita delivery desde Tu Vendedor.
             </div>
           )}

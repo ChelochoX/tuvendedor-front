@@ -138,9 +138,9 @@ const abrirWhatsapp = (
       icon: "info",
       title: "WhatsApp no disponible",
       text: "El vendedor todavía no configuró un número de WhatsApp.",
-      confirmButtonColor: "#facc15",
-      background: "#111827",
-      color: "#ffffff",
+      confirmButtonColor: "#ffd02b",
+      background: "#ffffff",
+      color: "#1b1b1b",
     });
     return;
   }
@@ -731,9 +731,9 @@ ${urlPublicacion}`;
         icon: "info",
         title: "Ubicación no disponible",
         text: "Tu navegador no permite obtener ubicación. Abriremos WhatsApp para que puedas enviar tu dirección manualmente.",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#ffffff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       }).then(() => {
         handleConsultaDeliveryManual();
       });
@@ -763,9 +763,9 @@ ${urlPublicacion}`;
           icon: "info",
           title: "No pudimos obtener tu ubicación",
           text: "Puede ser que hayas rechazado el permiso. Igual podés consultar por WhatsApp y enviar tu dirección manualmente.",
-          confirmButtonColor: "#facc15",
-          background: "#111827",
-          color: "#ffffff",
+          confirmButtonColor: "#ffd02b",
+          background: "#ffffff",
+          color: "#1b1b1b",
         }).then(() => {
           handleConsultaDeliveryManual();
         });
@@ -814,9 +814,9 @@ ${urlPublicacion}`;
         icon: "success",
         title: "Link copiado",
         text: "El enlace de la publicación se copió al portapapeles.",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#ffffff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } catch {
       // El usuario pudo cancelar el compartir nativo.
@@ -825,44 +825,44 @@ ${urlPublicacion}`;
 
   const renderResumenProducto = () => {
     return (
-      <div className="rounded-[20px] border border-white/10 bg-[#101722]/95 p-3 shadow-2xl shadow-black/30 backdrop-blur-md sm:p-4">
+      <div className="rounded-[20px] border border-neutral-200 bg-white p-3 shadow-sm shadow-black/10 backdrop-blur-md sm:p-4">
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 text-[10px] font-black text-yellow-200">
+          <span className="rounded-full border border-[#ecd58a] bg-[#fff6d6] px-3 py-1 text-[10px] font-black text-[#7a5a00]">
             {contexto.etiqueta}
           </span>
 
           {publicacion.ubicacion && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[10px] font-bold text-gray-300">
+            <span className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-[#fafafa] px-3 py-1 text-[10px] font-bold text-neutral-700">
               <MapPin size={11} />
               {publicacion.ubicacion}
             </span>
           )}
 
           {puedeConsultarDelivery && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 text-[10px] font-black text-green-200">
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-black text-emerald-800">
               <Store size={11} />
               Delivery a consultar
             </span>
           )}
         </div>
 
-        <h2 className="mt-3 line-clamp-2 break-words text-[18px] font-black leading-snug text-white sm:text-xl lg:text-[21px]">
+        <h2 className="mt-3 line-clamp-2 break-words text-[18px] font-black leading-snug text-neutral-900 sm:text-xl lg:text-[21px]">
           {publicacion.titulo}
         </h2>
 
-        <div className="mt-3 rounded-2xl border border-yellow-400/25 bg-yellow-400/[0.07] px-3 py-3">
+        <div className="mt-3 rounded-2xl border border-[#ecd58a] bg-[#fff6d6] px-3 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[9px] font-black uppercase tracking-[0.18em] text-yellow-300">
+              <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#7a5a00]">
                 Precio
               </p>
 
-              <p className="mt-1 truncate text-[22px] font-black leading-none text-white sm:text-2xl">
+              <p className="mt-1 truncate text-[22px] font-black leading-none text-neutral-900 sm:text-2xl">
                 {precio}
               </p>
             </div>
 
-            <span className="shrink-0 rounded-full bg-green-500/15 px-2.5 py-1 text-[10px] font-black text-green-200 ring-1 ring-green-400/20">
+            <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-800 ring-1 ring-emerald-200">
               Consultable
             </span>
           </div>
@@ -872,7 +872,7 @@ ${urlPublicacion}`;
           <button
             type="button"
             onClick={handleAbrirWhatsapp}
-            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-green-500 px-3 py-2 text-xs font-black text-white shadow-lg shadow-green-500/20 transition hover:bg-green-400"
+            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#166a3c] px-3 py-2 text-xs font-black text-white shadow-sm shadow-black/10 transition hover:bg-[#0f5530]"
           >
             <MessageCircle size={15} />
             WhatsApp
@@ -881,7 +881,7 @@ ${urlPublicacion}`;
           <button
             type="button"
             onClick={handleAccionSecundaria}
-            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-3 py-2 text-xs font-black text-black shadow-lg shadow-yellow-400/20 transition hover:bg-yellow-300"
+            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-3 py-2 text-xs font-black text-black shadow-sm shadow-black/10 transition hover:bg-yellow-300"
           >
             <CalendarDays size={15} />
             {puedeAgendarVisita ? "Agendar" : "Consultar"}
@@ -891,7 +891,7 @@ ${urlPublicacion}`;
         <div className="mt-2 hidden grid-cols-2 gap-2 lg:grid">
           <button
             type="button"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-black text-gray-200 transition hover:bg-white/[0.09]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-xs font-black text-neutral-800 transition hover:bg-neutral-100"
           >
             <Heart size={14} />
             Guardar
@@ -900,7 +900,7 @@ ${urlPublicacion}`;
           <button
             type="button"
             onClick={compartirPublicacion}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-black text-gray-200 transition hover:bg-white/[0.09]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-xs font-black text-neutral-800 transition hover:bg-neutral-100"
           >
             <Share2 size={14} />
             Compartir
@@ -914,14 +914,14 @@ ${urlPublicacion}`;
             return (
               <div
                 key={`${atributo.label}-${atributo.value}`}
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5"
+                className="rounded-xl border border-neutral-200 bg-[#fafafa] p-2.5"
               >
-                <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wide text-gray-500">
-                  <Icono size={11} className="text-yellow-300" />
+                <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wide text-neutral-600">
+                  <Icono size={11} className="text-[#7a5a00]" />
                   {atributo.label}
                 </p>
 
-                <p className="mt-1 line-clamp-1 text-[11px] font-black leading-4 text-white">
+                <p className="mt-1 line-clamp-1 text-[11px] font-black leading-4 text-neutral-900">
                   {atributo.value}
                 </p>
               </div>
@@ -929,13 +929,13 @@ ${urlPublicacion}`;
           })}
         </div>
 
-        <div className="mt-3 rounded-2xl border border-white/10 bg-[#0b111c] p-3">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-gray-500">
+        <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-3">
+          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-neutral-600">
             Vendedor
           </p>
 
           <div className="mt-2 flex items-center gap-3">
-            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-neutral-200">
               {perfil.fotoPerfil ? (
                 <img
                   src={perfil.fotoPerfil}
@@ -943,18 +943,18 @@ ${urlPublicacion}`;
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-xs font-black text-yellow-300">
+                <div className="flex h-full w-full items-center justify-center text-xs font-black text-[#7a5a00]">
                   TV
                 </div>
               )}
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-black text-white">
+              <p className="truncate text-sm font-black text-neutral-900">
                 {vendedor}
               </p>
 
-              <p className="truncate text-[11px] text-gray-400">
+              <p className="truncate text-[11px] text-neutral-600">
                 {perfil.rubro || "Vendedor"}
                 {perfil.ciudadVisible ? ` · ${perfil.ciudadVisible}` : ""}
               </p>
@@ -963,7 +963,7 @@ ${urlPublicacion}`;
 
           <a
             href={urlVitrina}
-            className="mt-3 flex w-full items-center justify-center rounded-xl border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-[11px] font-black text-yellow-300 transition hover:bg-yellow-400 hover:text-black"
+            className="mt-3 flex w-full items-center justify-center rounded-xl border border-[#ecd58a] bg-[#fff6d6] px-3 py-2 text-[11px] font-black text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
           >
             Ver vitrina
           </a>
@@ -976,7 +976,7 @@ ${urlPublicacion}`;
     if (tabActivo === "descripcion") {
       return (
         <div>
-          <p className="whitespace-pre-line text-sm leading-7 text-gray-200">
+          <p className="whitespace-pre-line text-sm leading-7 text-neutral-800">
             {publicacion.descripcion ||
               "Esta publicación todavía no tiene una descripción detallada. Consultá al vendedor para recibir más información."}
           </p>
@@ -987,11 +987,11 @@ ${urlPublicacion}`;
     if (tabActivo === "detalles") {
       return (
         <div>
-          <h3 className="text-lg font-black text-white">
+          <h3 className="text-lg font-black text-neutral-900">
             {contexto.detalleTitulo}
           </h3>
 
-          <p className="mt-2 text-sm leading-6 text-gray-400">
+          <p className="mt-2 text-sm leading-6 text-neutral-600">
             {contexto.detalleIntro}
           </p>
 
@@ -999,11 +999,11 @@ ${urlPublicacion}`;
             {detallesLista.map((detalle) => (
               <li
                 key={detalle}
-                className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm font-semibold text-gray-200"
+                className="flex items-start gap-3 rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 text-sm font-semibold text-neutral-800"
               >
                 <CheckCircle2
                   size={18}
-                  className="mt-0.5 shrink-0 text-yellow-300"
+                  className="mt-0.5 shrink-0 text-[#7a5a00]"
                 />
                 <span>{detalle}</span>
               </li>
@@ -1015,16 +1015,16 @@ ${urlPublicacion}`;
 
     if (tabActivo === "ubicacion") {
       return (
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-gray-400">
+        <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-5">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-neutral-600">
             Ubicación / entrega
           </p>
 
-          <h3 className="mt-2 text-xl font-black text-white">
+          <h3 className="mt-2 text-xl font-black text-neutral-900">
             {publicacion.ubicacion || perfil.ciudadVisible || "A consultar"}
           </h3>
 
-          <p className="mt-3 text-sm leading-6 text-gray-400">
+          <p className="mt-3 text-sm leading-6 text-neutral-600">
             Consultá la ubicación, retiro, entrega o visita según el tipo de
             publicación. Para coordinar, usá el botón fijo de WhatsApp que
             aparece abajo.
@@ -1051,25 +1051,25 @@ ${urlPublicacion}`;
   return (
     <>
       <div className="fixed inset-0 z-[9999] bg-black/90 p-0 backdrop-blur-sm sm:p-3 md:p-5">
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col overflow-hidden rounded-none border border-white/10 bg-[#070b12] shadow-2xl sm:rounded-[28px]">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col overflow-hidden rounded-none border border-neutral-200 bg-white shadow-sm sm:rounded-[28px]">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(250,204,21,0.10),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(34,197,94,0.08),transparent_35%)]" />
 
-          <div className="relative z-10 flex items-center justify-between border-b border-white/10 bg-[#070b12]/90 px-3 py-3 backdrop-blur-md sm:px-4 md:px-5">
+          <div className="relative z-10 flex items-center justify-between border-b border-neutral-200 bg-white px-3 py-3 backdrop-blur-md sm:px-4 md:px-5">
             <button
               type="button"
               onClick={cerrarModal}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-black text-yellow-300 transition hover:border-yellow-400/50 hover:bg-yellow-400 hover:text-black sm:px-4"
+              className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#fafafa] px-3 py-2 text-xs font-black text-[#7a5a00] transition hover:border-neutral-400 hover:bg-yellow-400 hover:text-black sm:px-4"
             >
               <ChevronLeft size={16} />
               Ver publicaciones
             </button>
 
-            <div className="hidden min-w-0 items-center gap-2 text-xs font-bold text-gray-400 md:flex">
+            <div className="hidden min-w-0 items-center gap-2 text-xs font-bold text-neutral-600 md:flex">
               <span>Inicio</span>
               <span>/</span>
               <span>{publicacion.categoria || "Publicación"}</span>
               <span>/</span>
-              <span className="max-w-[260px] truncate text-white">
+              <span className="max-w-[260px] truncate text-neutral-900">
                 {publicacion.titulo}
               </span>
             </div>
@@ -1078,7 +1078,7 @@ ${urlPublicacion}`;
               type="button"
               onClick={cerrarModal}
               aria-label="Cerrar publicación"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-yellow-300 transition hover:bg-yellow-400 hover:text-black"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-[#fafafa] text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
             >
               <X size={21} />
             </button>
@@ -1087,7 +1087,7 @@ ${urlPublicacion}`;
           <section className="tv-scroll relative z-10 min-h-0 flex-1 overflow-y-auto px-3 pb-24 pt-4 sm:px-4 md:px-5 lg:pb-8">
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <div className="min-w-0">
-                <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-black shadow-2xl shadow-black/40 sm:rounded-[26px]">
+                <div className="relative overflow-hidden rounded-[22px] border border-neutral-200 bg-white shadow-sm shadow-black/10 sm:rounded-[26px]">
                   <div className="aspect-[4/3] min-h-[280px] sm:aspect-[16/10] lg:aspect-[16/9]">
                     <div className="block h-full w-full sm:hidden">
                       <VitrinaMedia
@@ -1155,10 +1155,10 @@ ${urlPublicacion}`;
                         type="button"
                         onClick={() => setIndiceActual(index)}
                         aria-label={`Ver imagen ${index + 1}`}
-                        className={`h-16 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-black transition sm:h-20 sm:w-28 md:h-24 md:w-32 ${
+                        className={`h-16 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-white transition sm:h-20 sm:w-28 md:h-24 md:w-32 ${
                           indiceActual === index
-                            ? "border-yellow-400 shadow-lg shadow-yellow-400/20"
-                            : "border-white/10 opacity-75 hover:opacity-100"
+                            ? "border-neutral-300 shadow-sm shadow-black/10"
+                            : "border-neutral-200 opacity-75 hover:opacity-100"
                         }`}
                       >
                         <VitrinaMedia
@@ -1177,8 +1177,8 @@ ${urlPublicacion}`;
 
                 <div className="mt-4 lg:hidden">{renderResumenProducto()}</div>
 
-                <div className="mt-4 rounded-[24px] border border-white/10 bg-[#101722]/90 p-4 shadow-xl shadow-black/20 sm:rounded-[26px] md:p-5">
-                  <div className="tv-scroll flex gap-2 overflow-x-auto border-b border-white/10 pb-3">
+                <div className="mt-4 rounded-[24px] border border-neutral-200 bg-white p-4 shadow-sm shadow-black/10 sm:rounded-[26px] md:p-5">
+                  <div className="tv-scroll flex gap-2 overflow-x-auto border-b border-neutral-200 pb-3">
                     {(
                       [
                         ["descripcion", contexto.tabs.descripcion],
@@ -1196,7 +1196,7 @@ ${urlPublicacion}`;
                           className={`shrink-0 rounded-2xl px-4 py-2 text-xs font-black transition ${
                             activo
                               ? "bg-yellow-400 text-black"
-                              : "border border-white/10 bg-white/[0.04] text-gray-300 hover:bg-white/[0.08]"
+                              : "border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:bg-neutral-100"
                           }`}
                         >
                           {etiqueta}
@@ -1212,8 +1212,8 @@ ${urlPublicacion}`;
               <aside className="hidden lg:sticky lg:top-4 lg:block">
                 {renderResumenProducto()}
 
-                <div className="mt-4 rounded-[24px] border border-white/10 bg-[#101722]/90 p-5">
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-gray-500">
+                <div className="mt-4 rounded-[24px] border border-neutral-200 bg-white p-5">
+                  <p className="text-xs font-black uppercase tracking-[0.18em] text-neutral-600">
                     Confianza
                   </p>
 
@@ -1226,11 +1226,11 @@ ${urlPublicacion}`;
                     ].map((item) => (
                       <p
                         key={item}
-                        className="flex items-start gap-3 text-sm font-semibold leading-6 text-gray-300"
+                        className="flex items-start gap-3 text-sm font-semibold leading-6 text-neutral-700"
                       >
                         <ShieldCheck
                           size={17}
-                          className="mt-1 shrink-0 text-green-300"
+                          className="mt-1 shrink-0 text-emerald-700"
                         />
                         {item}
                       </p>
@@ -1242,14 +1242,14 @@ ${urlPublicacion}`;
           </section>
 
           <div
-            className="relative z-20 shrink-0 border-t border-white/10 bg-[#101722]/95 px-3 pt-2 backdrop-blur-md lg:hidden"
+            className="relative z-20 shrink-0 border-t border-neutral-200 bg-white px-3 pt-2 backdrop-blur-md lg:hidden"
             style={{ paddingBottom: "calc(8px + env(safe-area-inset-bottom))" }}
           >
             <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={handleAbrirWhatsapp}
-                className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#22c55e] px-3 py-2 text-[11px] font-black text-white shadow-sm transition hover:bg-[#16a34a]"
+                className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#166a3c] px-3 py-2 text-[11px] font-black text-white shadow-sm transition hover:bg-neutral-100"
               >
                 <MessageCircle size={14} strokeWidth={2} />
                 WhatsApp
@@ -1270,13 +1270,13 @@ ${urlPublicacion}`;
 
       {mostrarModalConsulta && (
         <div className="fixed inset-0 z-[10000] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center">
-          <div className="w-full max-w-md overflow-hidden rounded-[26px] border border-white/10 bg-[#101722] shadow-2xl shadow-black/50">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+          <div className="w-full max-w-md overflow-hidden rounded-[26px] border border-neutral-200 bg-white shadow-sm shadow-black/10">
+            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-300">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#7a5a00]">
                   Consulta rápida
                 </p>
-                <h3 className="mt-1 text-lg font-black text-white">
+                <h3 className="mt-1 text-lg font-black text-neutral-900">
                   ¿Cómo querés consultar?
                 </h3>
               </div>
@@ -1284,7 +1284,7 @@ ${urlPublicacion}`;
               <button
                 type="button"
                 onClick={() => setMostrarModalConsulta(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-yellow-300 transition hover:bg-yellow-400 hover:text-black"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-[#fafafa] text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
               >
                 <X size={20} />
               </button>
@@ -1294,17 +1294,17 @@ ${urlPublicacion}`;
               <button
                 type="button"
                 onClick={handleConsultaNormal}
-                className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-left transition hover:border-yellow-400/40 hover:bg-white/[0.08]"
+                className="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 text-left transition hover:border-neutral-400 hover:bg-neutral-100"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-500/15 text-green-300">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
                   <MessageCircle size={20} />
                 </span>
 
                 <span>
-                  <span className="block text-sm font-black text-white">
+                  <span className="block text-sm font-black text-neutral-900">
                     Consulta normal
                   </span>
-                  <span className="mt-1 block text-xs leading-5 text-gray-400">
+                  <span className="mt-1 block text-xs leading-5 text-neutral-600">
                     Enviar mensaje al vendedor para pedir más información.
                   </span>
                 </span>
@@ -1315,19 +1315,19 @@ ${urlPublicacion}`;
                   type="button"
                   onClick={handleConsultaDeliveryConUbicacion}
                   disabled={obteniendoUbicacion}
-                  className="flex w-full items-center gap-3 rounded-2xl border border-green-400/25 bg-green-500/10 p-4 text-left transition hover:border-green-400/50 hover:bg-green-500/15 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex w-full items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left transition hover:border-emerald-200 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-500 text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#166a3c] text-white">
                     <Navigation size={20} />
                   </span>
 
                   <span>
-                    <span className="block text-sm font-black text-white">
+                    <span className="block text-sm font-black text-neutral-900">
                       {obteniendoUbicacion
                         ? "Obteniendo ubicación..."
                         : "Enviar por delivery usando mi ubicación"}
                     </span>
-                    <span className="mt-1 block text-xs leading-5 text-gray-400">
+                    <span className="mt-1 block text-xs leading-5 text-neutral-600">
                       El cliente autoriza su ubicación y se envía un link de
                       Google Maps por WhatsApp.
                     </span>
@@ -1339,17 +1339,17 @@ ${urlPublicacion}`;
                 <button
                   type="button"
                   onClick={handleConsultaDeliveryManual}
-                  className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-left transition hover:border-yellow-400/40 hover:bg-white/[0.08]"
+                  className="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 text-left transition hover:border-neutral-400 hover:bg-neutral-100"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-yellow-400/15 text-yellow-300">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff6d6] text-[#7a5a00]">
                     <MapPin size={20} />
                   </span>
 
                   <span>
-                    <span className="block text-sm font-black text-white">
+                    <span className="block text-sm font-black text-neutral-900">
                       Enviar por delivery escribiendo mi dirección
                     </span>
-                    <span className="mt-1 block text-xs leading-5 text-gray-400">
+                    <span className="mt-1 block text-xs leading-5 text-neutral-600">
                       Abrir WhatsApp y escribir la dirección manualmente.
                     </span>
                   </span>
@@ -1359,17 +1359,17 @@ ${urlPublicacion}`;
               <button
                 type="button"
                 onClick={handleConsultaRetiro}
-                className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-left transition hover:border-yellow-400/40 hover:bg-white/[0.08]"
+                className="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-[#fafafa] p-4 text-left transition hover:border-neutral-400 hover:bg-neutral-100"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-yellow-400/15 text-yellow-300">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff6d6] text-[#7a5a00]">
                   <Store size={20} />
                 </span>
 
                 <span>
-                  <span className="block text-sm font-black text-white">
+                  <span className="block text-sm font-black text-neutral-900">
                     Coordinar retiro o entrega
                   </span>
-                  <span className="mt-1 block text-xs leading-5 text-gray-400">
+                  <span className="mt-1 block text-xs leading-5 text-neutral-600">
                     Ideal para confirmar disponibilidad, horario o forma de
                     entrega.
                   </span>

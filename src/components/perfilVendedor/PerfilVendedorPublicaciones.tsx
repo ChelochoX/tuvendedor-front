@@ -210,11 +210,11 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
   if (!publicaciones.length) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center">
-          <p className="text-xl font-black text-white">
+        <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-8 text-center">
+          <p className="text-xl font-black text-neutral-900">
             Esta vitrina todavía no tiene publicaciones activas.
           </p>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-neutral-600">
             Cuando el negocio cargue publicaciones, aparecerán en esta sección.
           </p>
         </div>
@@ -226,16 +226,16 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
     <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-4 py-1.5 text-xs font-black uppercase tracking-wide text-yellow-300 ring-1 ring-yellow-400/20">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#fff6d6] px-4 py-1.5 text-xs font-black uppercase tracking-wide text-[#7a5a00] ring-1 ring-[#ecd58a]">
             <SlidersHorizontal size={14} />
             Catálogo
           </p>
 
-          <h2 className="mt-3 text-3xl font-black text-white">
+          <h2 className="mt-3 text-3xl font-black text-neutral-900">
             Publicaciones disponibles
           </h2>
 
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-neutral-600">
             Explorá esta vitrina, agregá productos al pedido o consultá una
             ficha.
           </p>
@@ -244,14 +244,14 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
         <div className="relative w-full lg:max-w-sm">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-600"
           />
 
           <input
             value={busqueda}
             onChange={(event) => setBusqueda(event.target.value)}
             placeholder="Buscar publicación..."
-            className="w-full rounded-2xl border border-yellow-400/40 bg-white/[0.06] py-3 pl-11 pr-4 text-sm font-semibold text-white outline-none transition placeholder:text-gray-500 focus:border-yellow-400 focus:bg-white/[0.09]"
+            className="w-full rounded-2xl border border-[#ecd58a] bg-[#fafafa] py-3 pl-11 pr-4 text-sm font-semibold text-neutral-900 outline-none transition placeholder:text-neutral-600 focus:border-neutral-900 focus:bg-neutral-100"
           />
         </div>
       </div>
@@ -269,8 +269,8 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                 className={[
                   "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-black transition",
                   activo
-                    ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20"
-                    : "border border-white/10 bg-white/[0.05] text-gray-300 hover:bg-white/[0.09] hover:text-white",
+                    ? "bg-yellow-400 text-black shadow-sm shadow-black/10"
+                    : "border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
                 ].join(" ")}
               >
                 {categoria.nombre}
@@ -278,7 +278,7 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                 <span
                   className={[
                     "rounded-full px-2 py-0.5 text-[10px]",
-                    activo ? "bg-black/15" : "bg-black/30 text-gray-400",
+                    activo ? "bg-white" : "bg-white text-neutral-600",
                   ].join(" ")}
                 >
                   {categoria.cantidad}
@@ -290,9 +290,9 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
       )}
 
       {!publicacionesFiltradas.length ? (
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center">
-          <p className="font-black text-white">No encontramos publicaciones.</p>
-          <p className="mt-2 text-sm text-gray-400">
+        <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-8 text-center">
+          <p className="font-black text-neutral-900">No encontramos publicaciones.</p>
+          <p className="mt-2 text-sm text-neutral-600">
             Probá con otra categoría o cambiá el texto de búsqueda.
           </p>
         </div>
@@ -307,9 +307,9 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
               <article
                 key={item.id}
                 onClick={() => onVerDetalle?.(item)}
-                className="group cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-[#101722] shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-yellow-400/40 hover:shadow-yellow-400/10"
+                className="group cursor-pointer overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-neutral-400 hover:shadow-black/10"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
+                <div className="relative aspect-[16/10] overflow-hidden bg-white">
                   <VitrinaMedia
                     media={mediaPrincipal}
                     alt={item.titulo}
@@ -320,7 +320,7 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                     showPlayIcon
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
 
                   <div className="absolute left-3 top-3 flex flex-wrap gap-2">
                     {item.esDestacada && (
@@ -345,28 +345,28 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                 </div>
 
                 <div className="flex min-h-[220px] flex-col p-4">
-                  <h3 className="line-clamp-2 text-lg font-black leading-tight text-white">
+                  <h3 className="line-clamp-2 text-lg font-black leading-tight text-neutral-900">
                     {item.titulo}
                   </h3>
 
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-400">
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600">
                     {item.descripcion ||
                       "Publicación disponible en esta vitrina."}
                   </p>
 
                   {item.ubicacion && (
-                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-gray-400">
-                      <MapPin size={14} className="text-yellow-300" />
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600">
+                      <MapPin size={14} className="text-[#7a5a00]" />
                       {item.ubicacion}
                     </p>
                   )}
 
                   <div className="mt-auto pt-5">
                     <div className="mb-3">
-                      <p className="text-xs font-black uppercase tracking-wide text-yellow-300">
+                      <p className="text-xs font-black uppercase tracking-wide text-[#7a5a00]">
                         Precio
                       </p>
-                      <p className="mt-1 text-xl font-black text-yellow-300">
+                      <p className="mt-1 text-xl font-black text-neutral-900">
                         {formatearPrecio(item.precio, item.moneda)}
                       </p>
                     </div>
@@ -378,7 +378,7 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                           event.stopPropagation();
                           onAgregarAlPedido?.(item);
                         }}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-green-500 px-3 py-3 text-xs font-black text-white transition hover:bg-green-400"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#166a3c] px-3 py-3 text-xs font-black text-white transition hover:bg-[#0f5530]"
                       >
                         <ShoppingCart size={15} />
                         Agregar al pedido
@@ -390,7 +390,7 @@ const PerfilVendedorPublicaciones: React.FC<Props> = ({
                           event.stopPropagation();
                           onVerDetalle?.(item);
                         }}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white/10 px-3 py-3 text-xs font-black text-white transition hover:bg-yellow-400 hover:text-black"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-neutral-100 px-3 py-3 text-xs font-black text-neutral-900 transition hover:bg-yellow-400 hover:text-black"
                       >
                         <Eye size={15} />
                         Ver ficha

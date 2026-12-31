@@ -1006,7 +1006,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                     </div>
                   )}
                   <div className="sw-table-scroll">
-                    <table>
+                    <table className="tv-tarjetas">
                       <thead>
                         <tr>
                           <th>Cliente / moto</th>
@@ -1020,27 +1020,27 @@ const SeguimientoWhatsapp: React.FC = () => {
                       <tbody>
                         {visibles.map((item) => (
                           <tr key={item.id}>
-                            <td>
+                            <td data-col="Cliente / moto">
                               <b>{item.cliente || "Sin nombre"}</b>
                               <small>
                                 {item.telefono} ·{" "}
                                 {item.productoInteres || "Moto sin especificar"}
                               </small>
                             </td>
-                            <td>
+                            <td data-col="Paso">
                               <span className="sw-step-pill">
                                 #{item.numeroSeguimiento}
                               </span>
                             </td>
-                            <td>{fechaPantalla(item.programadoPara)}</td>
-                            <td>
+                            <td data-col="Programado">{fechaPantalla(item.programadoPara)}</td>
+                            <td data-col="Estado del envío">
                               <span
                                 className={`sw-status sw-status-${item.estado.toLowerCase()}`}
                               >
                                 {item.estado}
                               </span>
                             </td>
-                            <td>
+                            <td data-col="Etapa del cliente">
                               <span
                                 className={claseEtapa(
                                   etapaCliente(crm[item.idInteresado]),
@@ -1051,7 +1051,7 @@ const SeguimientoWhatsapp: React.FC = () => {
                                 )}
                               </span>
                             </td>
-                            <td>
+                            <td data-col="Historial">
                               <button
                                 type="button"
                                 className="sw-link"

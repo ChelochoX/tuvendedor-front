@@ -27,21 +27,21 @@ const PublicacionMediaUploader: React.FC<Props> = ({
   onEliminarArchivo,
 }) => {
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+    <section className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 text-lg font-black text-yellow-300">
+          <h3 className="flex items-center gap-2 text-lg font-black text-neutral-900">
             <ImagePlus size={19} />
             Fotos y videos
           </h3>
 
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-neutral-600">
             Máximo {maxArchivos} archivos, de hasta {maxTamanoArchivoMb} MB cada
             uno.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-200 transition hover:bg-yellow-400 hover:text-black">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-4 py-2 text-sm font-bold text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black">
           <UploadCloud size={17} />
           Agregar
           <input
@@ -64,7 +64,7 @@ const PublicacionMediaUploader: React.FC<Props> = ({
       </div>
 
       {previews.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 bg-black/20 px-4 py-5 text-center text-sm text-gray-400">
+        <div className="rounded-2xl border border-dashed border-neutral-200 bg-white px-4 py-5 text-center text-sm text-neutral-600">
           Aún no seleccionaste archivos.
         </div>
       ) : (
@@ -72,7 +72,7 @@ const PublicacionMediaUploader: React.FC<Props> = ({
           {previews.map((preview, index) => (
             <div
               key={`${preview.archivo.name}-${index}`}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gray-950"
+              className="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white"
             >
               {preview.esVideo ? (
                 <video src={preview.url} className="h-24 w-full object-cover" />

@@ -297,9 +297,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Archivo no compatible",
         text: `“${archivoNoPermitido.name}” no tiene un formato compatible. Usá JPG, JPEG, PNG, WEBP, GIF, MP4, WEBM o MOV.`,
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       return;
@@ -312,9 +312,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Archivo inválido",
         text: `“${archivoVacio.name}” está vacío o no pudo ser leído correctamente.`,
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       return;
@@ -329,9 +329,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Archivo demasiado grande",
         text: `“${archivoExcedido.name}” supera el máximo de ${MAX_TAMANO_ARCHIVO_MB} MB por archivo.`,
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       return;
@@ -345,9 +345,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Demasiados archivos",
         text: `Podés cargar como máximo ${MAX_ARCHIVOS_PUBLICACION} imágenes o videos por publicación.`,
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       return;
@@ -464,9 +464,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Ubicación no disponible",
         text: "Tu navegador no soporta geolocalización.",
         icon: "info",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
       return;
     }
@@ -493,8 +493,8 @@ const CrearPublicacionModal: React.FC<Props> = ({
           icon: "success",
           timer: 1600,
           showConfirmButton: false,
-          background: "#111827",
-          color: "#fff",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
       },
       () => {
@@ -504,9 +504,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
           title: "No se pudo obtener ubicación",
           text: "Verificá los permisos del navegador o pegá el enlace de Google Maps manualmente.",
           icon: "warning",
-          confirmButtonColor: "#facc15",
-          background: "#111827",
-          color: "#fff",
+          confirmButtonColor: "#ffd02b",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
       },
       {
@@ -523,9 +523,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Ubicación no cargada",
         text: "Ingresá latitud y longitud, pegá un enlace de Google Maps o usá tu ubicación actual.",
         icon: "info",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
       return;
     }
@@ -538,14 +538,14 @@ const CrearPublicacionModal: React.FC<Props> = ({
       title: esEdicion ? "Actualizando publicación" : "Creando publicación",
       html: `
         <div style="padding-top: 6px;">
-          <p style="margin: 0; color: #cbd5e1; font-size: 14px;">
+          <p style="margin: 0; color: #444444; font-size: 14px;">
             ${
               esEdicion
                 ? "Estamos guardando los cambios de tu publicación."
                 : "Estamos guardando los datos, subiendo las imágenes y preparando tu vitrina."
             }
           </p>
-          <p style="margin: 10px 0 0; color: #facc15; font-size: 13px; font-weight: 600;">
+          <p style="margin: 10px 0 0; color: #7a5a00; font-size: 13px; font-weight: 600;">
             Aguardá un momento...
           </p>
         </div>
@@ -553,8 +553,8 @@ const CrearPublicacionModal: React.FC<Props> = ({
       allowOutsideClick: false,
       allowEscapeKey: false,
       showConfirmButton: false,
-      background: "#111827",
-      color: "#ffffff",
+      background: "#ffffff",
+      color: "#1b1b1b",
       didOpen: () => {
         Swal.showLoading();
       },
@@ -571,9 +571,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: "Faltan datos",
         text: error,
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
       return;
     }
@@ -626,9 +626,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
               ? "Los cambios se guardaron y la publicación continúa únicamente en el marketplace."
               : "La publicación fue creada únicamente para el marketplace.",
         icon: "success",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       limpiarFormulario();
@@ -662,9 +662,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
         title: esEdicion ? "No se pudo actualizar" : "No se pudo publicar",
         text: mensaje,
         icon: "error",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setGuardando(false);
@@ -673,11 +673,11 @@ const CrearPublicacionModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 px-3 py-4 backdrop-blur-md">
-      <div className="relative flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b111c] text-white shadow-2xl">
-        <div className="shrink-0 border-b border-white/10 bg-gradient-to-r from-yellow-400/10 via-white/[0.03] to-green-500/10 px-5 py-4 sm:px-7">
+      <div className="relative flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-[2rem] border border-neutral-200 bg-white text-neutral-900 shadow-2xl">
+        <div className="shrink-0 border-b border-neutral-200 bg-gradient-to-r from-[#fff6d6] via-transparent to-green-50 px-5 py-4 sm:px-7">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/20 bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-yellow-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#7a5a00]">
                 {esModoVitrina ? <Store size={13} /> : <Wand2 size={13} />}
                 {esModoVitrina
                   ? esEdicion
@@ -688,11 +688,11 @@ const CrearPublicacionModal: React.FC<Props> = ({
                     : "Marketplace"}
               </div>
 
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
                 {esEdicion ? "Editar publicación" : "Crear publicación"}
               </h2>
 
-              <p className="mt-1 max-w-3xl text-sm font-normal leading-relaxed text-gray-400">
+              <p className="mt-1 max-w-3xl text-sm font-normal leading-relaxed text-neutral-600">
                 {esModoVitrina
                   ? "Cargá fotos, precio, ubicación y descripción. Esta publicación aparecerá únicamente en tu vitrina pública y podrá usarse en campañas de WhatsApp."
                   : "Cargá la información principal del producto. Esta publicación aparecerá únicamente en el marketplace."}
@@ -703,7 +703,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
               type="button"
               onClick={cerrarModal}
               disabled={guardando}
-              className="shrink-0 rounded-full border border-white/10 bg-white/10 p-2 text-gray-300 transition hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="shrink-0 rounded-full border border-neutral-200 bg-neutral-100 p-2 text-neutral-700 transition hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Cerrar modal"
             >
               <X size={20} />
@@ -719,17 +719,17 @@ const CrearPublicacionModal: React.FC<Props> = ({
           <div className="premium-scroll min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.82fr)]">
               <div className="space-y-5">
-                <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-4 sm:p-5">
+                <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
                   <div className="mb-4 flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-yellow-400/15 text-yellow-300">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#fff6d6] text-[#7a5a00]">
                       <Wand2 size={19} />
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-semibold text-white">
+                      <h3 className="text-lg font-semibold text-neutral-900">
                         Datos principales
                       </h3>
-                      <p className="mt-1 text-[13px] font-normal leading-5 text-gray-400">
+                      <p className="mt-1 text-[13px] font-normal leading-5 text-neutral-600">
                         Usá un título claro, una descripción útil y una
                         ubicación visible para que el cliente entienda rápido la
                         publicación.
@@ -757,7 +757,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                 )}
 
                 {esInmobiliario && (
-                  <div className="rounded-3xl border border-yellow-400/15 bg-yellow-400/[0.04] p-4 sm:p-5">
+                  <div className="rounded-3xl border border-[#ecd58a] bg-[#fff6d6] p-4 sm:p-5">
                     <PublicacionCamposInmuebles
                       form={form}
                       onCampoInmueble={actualizarCampoInmueble}
@@ -766,17 +766,17 @@ const CrearPublicacionModal: React.FC<Props> = ({
                 )}
 
                 {esInmobiliario && (
-                  <div className="rounded-3xl border border-emerald-400/15 bg-emerald-500/[0.045] p-4 sm:p-5">
+                  <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
                     <div className="mb-4 flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-200">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
                         <MapPin size={19} />
                       </div>
 
                       <div>
-                        <h3 className="text-lg font-semibold text-white">
+                        <h3 className="text-lg font-semibold text-neutral-900">
                           Ubicación exacta / GPS
                         </h3>
-                        <p className="mt-1 text-[13px] font-normal leading-5 text-gray-400">
+                        <p className="mt-1 text-[13px] font-normal leading-5 text-neutral-600">
                           Si estás en el inmueble, usá tu ubicación actual. Si
                           no, pegá un enlace de Google Maps o cargá latitud y
                           longitud.
@@ -793,7 +793,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                           actualizarUbicacionGps("latitud", event.target.value)
                         }
                         placeholder="Latitud (ej: -25.289724)"
-                        className="premium-input rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm font-normal text-white outline-none placeholder:text-slate-500 focus:border-emerald-300/60"
+                        className="premium-input rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-normal text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-emerald-200"
                       />
 
                       <input
@@ -804,7 +804,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                           actualizarUbicacionGps("longitud", event.target.value)
                         }
                         placeholder="Longitud (ej: -57.604542)"
-                        className="premium-input rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm font-normal text-white outline-none placeholder:text-slate-500 focus:border-emerald-300/60"
+                        className="premium-input rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-normal text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-emerald-200"
                       />
 
                       <input
@@ -817,12 +817,12 @@ const CrearPublicacionModal: React.FC<Props> = ({
                           )
                         }
                         placeholder="Pegá el enlace de Google Maps si ya lo tenés"
-                        className="premium-input rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm font-normal text-white outline-none placeholder:text-slate-500 focus:border-emerald-300/60 sm:col-span-2"
+                        className="premium-input rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-normal text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-emerald-200 sm:col-span-2"
                       />
                     </div>
 
                     {googleMapsUrlFinal && (
-                      <div className="mt-3 rounded-2xl border border-emerald-400/10 bg-black/20 px-4 py-3 text-[12px] leading-5 text-emerald-100/80">
+                      <div className="mt-3 rounded-2xl border border-emerald-200 bg-white px-4 py-3 text-[12px] leading-5 text-emerald-800">
                         Mapa listo para esta publicación.
                       </div>
                     )}
@@ -832,7 +832,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                         type="button"
                         onClick={usarUbicacionActual}
                         disabled={obteniendoUbicacion || guardando}
-                        className="inline-flex items-center gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-100 transition hover:bg-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <LocateFixed size={16} />
                         {obteniendoUbicacion
@@ -844,7 +844,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                         type="button"
                         onClick={abrirMapa}
                         disabled={guardando}
-                        className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <ExternalLink size={16} />
                         Ver mapa
@@ -853,17 +853,17 @@ const CrearPublicacionModal: React.FC<Props> = ({
                   </div>
                 )}
 
-                <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-4 sm:p-5">
+                <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
                   <div className="mb-4 flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-400/10 text-blue-200">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-800">
                       <ImagePlus size={20} />
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-semibold text-white">
+                      <h3 className="text-lg font-semibold text-neutral-900">
                         Fotos y videos
                       </h3>
-                      <p className="mt-1 text-[13px] font-normal leading-5 text-gray-400">
+                      <p className="mt-1 text-[13px] font-normal leading-5 text-neutral-600">
                         {esEdicion
                           ? "Podés quitar imágenes actuales y agregar nuevas. Se guardará exactamente lo que quede seleccionado."
                           : "Agregá varias fotos para que la galería de la publicación se vea completa y profesional."}
@@ -872,14 +872,14 @@ const CrearPublicacionModal: React.FC<Props> = ({
                   </div>
 
                   {esEdicion && (
-                    <div className="mb-5 rounded-2xl border border-emerald-400/10 bg-emerald-500/[0.04] p-4">
+                    <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
                       <div className="mb-3 flex items-start justify-between gap-3">
                         <div>
-                          <h4 className="text-sm font-semibold text-emerald-200">
+                          <h4 className="text-sm font-semibold text-emerald-800">
                             Imágenes actuales
                           </h4>
 
-                          <p className="mt-1 text-xs leading-5 text-emerald-100/70">
+                          <p className="mt-1 text-xs leading-5 text-emerald-800">
                             Tocá el basurero para quitar una imagen. Si agregás
                             nuevas, se guardará exactamente lo que quede
                             seleccionado.
@@ -891,7 +891,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                             type="button"
                             onClick={eliminarTodasImagenesExistentes}
                             disabled={guardando}
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-800 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             <Trash2 size={13} />
                             Quitar todas
@@ -900,7 +900,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                       </div>
 
                       {imagenesExistentes.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-yellow-400/25 bg-black/20 px-4 py-4 text-xs leading-5 text-yellow-100/75">
+                        <div className="rounded-2xl border border-dashed border-[#ecd58a] bg-white px-4 py-4 text-xs leading-5 text-[#7a5a00]">
                           No queda ninguna imagen actual. Agregá una nueva antes
                           de guardar para reemplazar la publicación.
                         </div>
@@ -909,7 +909,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                           {imagenesExistentes.map((img, index) => (
                             <div
                               key={`${img.mainUrl}-${index}`}
-                              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/20"
+                              className="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white"
                             >
                               <img
                                 src={img.thumbUrl || img.mainUrl}
@@ -922,7 +922,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                                 onClick={() => eliminarImagenExistente(index)}
                                 disabled={guardando}
                                 title="Quitar imagen"
-                                className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-red-300/30 bg-red-600/90 text-white shadow-lg transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-red-200 bg-red-600/90 text-white shadow-lg transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
                               >
                                 <Trash2 size={15} />
                               </button>
@@ -942,7 +942,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                   />
                 </div>
 
-                <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-4 sm:p-5">
+                <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4 sm:p-5">
                   <PublicacionPlanCredito
                     form={form}
                     onMostrarCompra={(valor) =>
@@ -968,14 +968,14 @@ const CrearPublicacionModal: React.FC<Props> = ({
                       type="button"
                       onClick={abrirMapa}
                       disabled={guardando}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-100 transition hover:bg-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <MapPin size={17} />
                       Vista previa de ubicación en Google Maps
                     </button>
                   )}
 
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3.5 text-[13px] font-normal leading-6 text-slate-300">
+                  <div className="rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3.5 text-[13px] font-normal leading-6 text-neutral-700">
                     {esModoVitrina ? (
                       <>
                         Tu publicación se mostrará únicamente en tu vitrina
@@ -990,11 +990,11 @@ const CrearPublicacionModal: React.FC<Props> = ({
                     )}
                   </div>
 
-                  <div className="rounded-2xl border border-emerald-400/15 bg-emerald-500/[0.07] px-4 py-3.5 text-[13px] font-normal leading-6 text-emerald-100/90">
-                    <p className="text-[13px] font-semibold text-emerald-200">
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-[13px] font-normal leading-6 text-emerald-800">
+                    <p className="text-[13px] font-semibold text-emerald-800">
                       Consejo para vender mejor
                     </p>
-                    <p className="mt-1 text-[13px] font-normal leading-6 text-emerald-100/75">
+                    <p className="mt-1 text-[13px] font-normal leading-6 text-emerald-800">
                       Subí al menos 3 fotos nítidas, agregá ubicación clara y
                       una descripción concreta. Eso ayuda mucho en WhatsApp y en
                       la vitrina.
@@ -1005,9 +1005,9 @@ const CrearPublicacionModal: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-white/10 bg-[#0b111c]/95 px-5 py-4 backdrop-blur sm:px-7">
+          <div className="shrink-0 border-t border-neutral-200 bg-white px-5 py-4 backdrop-blur sm:px-7">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs leading-5 text-slate-400">
+              <p className="text-xs leading-5 text-neutral-600">
                 {esModoVitrina
                   ? "La publicación aparecerá únicamente en tu vitrina pública."
                   : "La publicación aparecerá únicamente en el marketplace."}
@@ -1018,7 +1018,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                   type="button"
                   onClick={cerrarModal}
                   disabled={guardando}
-                  className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-2xl border border-neutral-200 bg-[#fafafa] px-5 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Cancelar
                 </button>
@@ -1026,7 +1026,7 @@ const CrearPublicacionModal: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={guardando}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-yellow-300/30 bg-yellow-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex items-center justify-center gap-2 rounded-2xl border border-[#ecd58a] bg-yellow-400 px-6 py-3 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <CheckCircle2 size={18} strokeWidth={2} />
                   {guardando

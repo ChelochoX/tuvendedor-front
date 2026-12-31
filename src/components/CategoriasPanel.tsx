@@ -1,18 +1,13 @@
 // src/components/CategoriasPanel.tsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Categoria } from "../types/categoria";
-import AddIcon from "@mui/icons-material/Add";
-import PersonIcon from "@mui/icons-material/Person";
-import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
-import PublicIcon from "@mui/icons-material/Public";
-import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
-import ImageIcon from "@mui/icons-material/Image";
-import DashboardIcon from "@mui/icons-material/Dashboard";
 import { useNavigate } from "react-router-dom";
 import { useUsuario } from "../context/UsuarioContext";
 import Swal from "sweetalert2";
 import { enviarSugerencia as enviarSugerenciaService } from "../api/publicacionesService";
 import SugerenciaModal from "./SugerenciaModal";
+import { AVATAR_POR_DEFECTO } from "./Cabecera";
+import Icono, { NombreIcono } from "./marketplace/Icono";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
 
@@ -21,6 +16,7 @@ interface Props {
   categoriaSeleccionada: Categoria | null;
   onSelect: (categoria: Categoria) => void;
   onCrearPublicacion: () => void;
+  abierto: boolean;
   onCerrarSidebar?: () => void;
 }
 
@@ -29,12 +25,19 @@ const CategoriasPanel: React.FC<Props> = ({
   categoriaSeleccionada,
   onSelect,
   onCrearPublicacion,
+  abierto,
   onCerrarSidebar,
 }) => {
   const navigate = useNavigate();
 
-  const { esVisitante, puedePublicar, puedeVerClientes, esAdmin } =
-    useUsuario();
+  const {
+    usuario,
+    cerrarSesion,
+    esVisitante,
+    puedePublicar,
+    puedeVerClientes,
+    esAdmin,
+  } = useUsuario();
 
   const [abrirSugerencia, setAbrirSugerencia] = useState(false);
 
@@ -93,266 +96,172 @@ const CategoriasPanel: React.FC<Props> = ({
     onCerrarSidebar?.();
   };
 
-  const botonAdminClass =
-    "w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-full font-semibold text-sm text-yellow-400 border border-yellow-400 hover:bg-yellow-400 hover:text-black transition-all";
+  useEffect(() => {
+    if (!abierto) return;
 
-  const botonUsuarioClass =
-    "w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-full font-semibold text-sm text-yellow-400 border border-yellow-400 hover:bg-yellow-400 hover:text-black transition-all";
+    const alPresionar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCerrarSidebar?.();
+    };
 
-  const botonMobileClass =
-    "flex min-h-[32px] w-full items-center justify-center gap-1.5 rounded-full border border-yellow-400 px-3 py-1 text-[12px] font-semibold leading-none text-yellow-400 transition-all hover:bg-yellow-400 hover:text-black [&_svg]:!text-[16px]";
+    const scrollPrevio = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", alPresionar);
+
+    return () => {
+      document.body.style.overflow = scrollPrevio;
+      window.removeEventListener("keydown", alPresionar);
+    };
+  }, [abierto, onCerrarSidebar]);
+
+  const opcion = (icono: NombreIcono, texto: string, accion: () => void) => (
+    <button type="button" className="tv-menu-opcion" onClick={accion}>
+      <Icono nombre={icono} />
+      {texto}
+    </button>
+  );
+
   return (
-    <div className="flex h-full flex-col justify-start">
-      {/* ENCABEZADO MOBILE */}
-      <div className="mb-3 flex flex-col gap-2 px-1 pt-1 md:hidden">
-        {puedePublicar && (
-          <button
-            onClick={() => {
-              onCrearPublicacion();
-              onCerrarSidebar?.();
-            }}
-            className="flex min-h-[32px] w-full items-center justify-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[12px] font-bold leading-none text-black shadow transition-all hover:bg-yellow-300 [&_svg]:!text-[16px]"
-          >
-            <AddIcon fontSize="small" />
-            Crear publicación
-          </button>
-        )}
+    <>
+      {abierto && (
+        <>
+          <div className="tv-menu-fondo" onClick={onCerrarSidebar} />
 
-        {!esVisitante && puedePublicar && (
-          <>
-            <button onClick={verMisPublicaciones} className={botonMobileClass}>
-              <LibraryBooksIcon fontSize="small" />
-              Mis publicaciones
-            </button>
+          <aside className="tv-menu" role="dialog" aria-label="Menú">
+            <div className="tv-menu-cabecera">
+              {usuario && (
+                <img
+                  src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
+                  alt=""
+                />
+              )}
 
-            <button onClick={irAMiVitrinaPublica} className={botonMobileClass}>
-              <PublicIcon fontSize="small" />
-              Mi vitrina pública
-            </button>
-          </>
-        )}
+              <div>
+                <b>{usuario ? usuario.nombreUsuario || "Usuario" : "Menú"}</b>
+              </div>
 
-        {puedeVerClientes && (
-          <button onClick={irAGestionClientes} className={botonMobileClass}>
-            <PersonIcon fontSize="small" />
-            Gestionar Clientes
-          </button>
-        )}
-
-        {esAdmin && (
-          <>
-            <button
-              onClick={irADashboardComercial}
-              className={botonMobileClass}
-            >
-              <DashboardIcon fontSize="small" />
-              Dashboard comercial
-            </button>
-
-            <button onClick={irAServiciosPremium} className={botonMobileClass}>
-              <WorkspacePremiumIcon fontSize="small" />
-              Servicios Premium
-            </button>
-
-            <button
-              onClick={irABannersPublicitarios}
-              className={botonMobileClass}
-            >
-              <ImageIcon fontSize="small" />
-              Banners publicitarios
-            </button>
-          </>
-        )}
-
-        <hr className="border-yellow-400 opacity-40" />
-      </div>
-
-      {/* LISTA DE CATEGORÍAS MÁS COMPACTA */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between px-1">
-          <h3 className="text-base font-semibold text-yellow-400">
-            Categorías
-          </h3>
-
-          <span className="hidden text-[10px] text-gray-400 md:inline">
-            Filtrar
-          </span>
-        </div>
-
-        <hr className="hidden border-yellow-400 opacity-40 md:block" />
-
-        <div className="scroll-elegante flex h-[210px] flex-col gap-1 overflow-y-auto pr-2 md:h-[230px] xl:h-[250px]">
-          {categorias.map((cat) => {
-            const esSel = categoriaSeleccionada?.id === cat.id;
-
-            return (
               <button
-                key={cat.id}
+                type="button"
+                className="tv-menu-cerrar"
+                onClick={onCerrarSidebar}
+                aria-label="Cerrar menú"
+              >
+                <Icono nombre="cerrar" tamano={20} />
+              </button>
+            </div>
+
+            {esVisitante && (
+              <button
+                type="button"
+                className="tv-btn tv-btn-amarillo"
+                style={{ width: "100%" }}
                 onClick={() => {
-                  onSelect(cat);
                   onCerrarSidebar?.();
+                  window.dispatchEvent(new Event("abrir-login"));
                 }}
-                className={`flex items-center gap-2 rounded-md px-2 py-1 text-xs transition-all md:text-[13px] ${
-                  esSel
-                    ? "bg-yellow-400 font-semibold text-black"
-                    : "text-white hover:bg-[#3b3b3b]"
-                }`}
               >
-                <span className="text-base">{cat.icono}</span>
-                <span className="truncate">{cat.nombre}</span>
+                Iniciar sesión
               </button>
-            );
-          })}
-        </div>
+            )}
 
-        <hr className="hidden border-yellow-400 opacity-40 md:block" />
+            {puedePublicar && (
+              <>
+                <button
+                  type="button"
+                  className="tv-btn tv-btn-amarillo"
+                  style={{ width: "100%" }}
+                  onClick={() => {
+                    onCrearPublicacion();
+                    onCerrarSidebar?.();
+                  }}
+                >
+                  <Icono nombre="mas" tamano={20} />
+                  Crear publicación
+                </button>
 
-        {/* BOTONES ESCRITORIO */}
-        <div className="hidden flex-col gap-2 md:flex">
-          {puedePublicar && (
-            <button
-              className="flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-4 py-2 font-semibold text-black shadow transition-all hover:bg-yellow-300"
-              onClick={onCrearPublicacion}
-            >
-              <AddIcon fontSize="small" />
-              Crear publicación
-            </button>
-          )}
+                <h3>Mi negocio</h3>
+                {opcion("lista", "Mis publicaciones", verMisPublicaciones)}
+                {opcion("vitrina", "Mi vitrina pública", irAMiVitrinaPublica)}
+              </>
+            )}
 
-          {!esVisitante && puedePublicar && (
-            <>
-              <hr className="border-yellow-400 opacity-40" />
+            {(puedeVerClientes || esAdmin) && <h3>Gestión</h3>}
+            {puedeVerClientes &&
+              opcion("personas", "Gestionar Clientes", irAGestionClientes)}
 
-              <button
-                onClick={verMisPublicaciones}
-                className={botonUsuarioClass}
+            {esAdmin && (
+              <>
+                {opcion("grafico", "Dashboard comercial", irADashboardComercial)}
+                {opcion("estrella", "Servicios Premium", irAServiciosPremium)}
+                {opcion(
+                  "imagen",
+                  "Banners publicitarios",
+                  irABannersPublicitarios,
+                )}
+              </>
+            )}
+
+            <h3>Categorías</h3>
+            <div className="tv-menu-categorias">
+              {categorias.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className="tv-menu-opcion"
+                  aria-pressed={categoriaSeleccionada?.id === cat.id}
+                  onClick={() => {
+                    onSelect(cat);
+                    onCerrarSidebar?.();
+                  }}
+                >
+                  <span aria-hidden="true">{cat.icono}</span>
+                  {cat.nombre}
+                </button>
+              ))}
+            </div>
+
+            <h3>Más</h3>
+            {opcion("megafono", "Anunciá tu negocio", () => {
+              window.open(
+                whatsappConsultaEspaciosUrl,
+                "_blank",
+                "noopener,noreferrer",
+              );
+            })}
+            {opcion("corazon", "Enviar sugerencia", () => {
+              setAbrirSugerencia(true);
+              onCerrarSidebar?.();
+            })}
+            {usuario &&
+              opcion("salir", "Cerrar sesión", () => {
+                cerrarSesion();
+                onCerrarSidebar?.();
+              })}
+
+            <p className="tv-menu-pie">
+              <a href="mailto:soporte@tuvendedor.com.py">
+                soporte@tuvendedor.com.py
+              </a>
+              <br />
+              Desarrollado por{" "}
+              <a
+                href="https://www.graciatech.com.py"
+                target="_blank"
+                rel="noreferrer"
               >
-                <LibraryBooksIcon fontSize="small" />
-                Mis publicaciones
-              </button>
-
-              <button
-                onClick={irAMiVitrinaPublica}
-                className={botonUsuarioClass}
-              >
-                <PublicIcon fontSize="small" />
-                Mi vitrina pública
-              </button>
-            </>
-          )}
-
-          {puedeVerClientes && (
-            <>
-              <hr className="border-yellow-400 opacity-40" />
-
-              <button
-                onClick={irAGestionClientes}
-                className={botonUsuarioClass}
-              >
-                <PersonIcon fontSize="small" />
-                Gestionar Clientes
-              </button>
-            </>
-          )}
-
-          {esAdmin && (
-            <>
-              <button
-                onClick={irADashboardComercial}
-                className={botonAdminClass}
-              >
-                <DashboardIcon fontSize="small" />
-                Dashboard comercial
-              </button>
-
-              <button onClick={irAServiciosPremium} className={botonAdminClass}>
-                <WorkspacePremiumIcon fontSize="small" />
-                Servicios Premium
-              </button>
-
-              <button
-                onClick={irABannersPublicitarios}
-                className={botonAdminClass}
-              >
-                <ImageIcon fontSize="small" />
-                Banners publicitarios
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* BLOQUE COMERCIAL */}
-      <div className="mt-3 rounded-xl border border-yellow-400/40 bg-yellow-400/5 p-3">
-        <div className="flex items-start gap-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yellow-400/40 bg-yellow-400/10 text-yellow-400">
-            📣
-          </div>
-
-          <div>
-            <p className="text-sm font-bold text-white">Anunciá tu negocio</p>
-
-            <p className="mt-1 text-xs leading-5 text-white">
-              Tu empresa puede aparecer en banners dentro de Tu Vendedor y
-              llegar a más personas desde la portada del marketplace.
+                Gracia Tech
+              </a>
             </p>
-          </div>
-        </div>
+          </aside>
+        </>
+      )}
 
-        <button
-          onClick={() => {
-            window.open(
-              whatsappConsultaEspaciosUrl,
-              "_blank",
-              "noopener,noreferrer",
-            );
-          }}
-          className="mt-3 w-full rounded-full bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300"
-        >
-          Consultar espacios
-        </button>
-      </div>
-
-      {/* FOOTER */}
-      <div className="mt-3 flex flex-col gap-2 rounded-xl border border-yellow-400/30 bg-white/5 p-3 text-center text-xs text-gray-400">
-        <span>
-          Desarrollado por{" "}
-          <a
-            href="https://www.graciatech.com.py"
-            onClick={onCerrarSidebar}
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-yellow-400 hover:underline"
-          >
-            Gracia Tech
-          </a>
-        </span>
-
-        <a
-          href="mailto:soporte@tuvendedor.com.py"
-          onClick={onCerrarSidebar}
-          className="rounded-lg border border-white/10 bg-black/20 px-2 py-1 text-[11px] text-gray-300 hover:text-yellow-400"
-        >
-          soporte@tuvendedor.com.py
-        </a>
-
-        <button
-          onClick={() => {
-            setAbrirSugerencia(true);
-            onCerrarSidebar?.();
-          }}
-          className="rounded-full border border-yellow-400/40 px-3 py-1.5 text-center text-xs font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-black"
-        >
-          Enviar sugerencia
-        </button>
-
-        <SugerenciaModal
-          abierto={abrirSugerencia}
-          onClose={() => setAbrirSugerencia(false)}
-          onEnviar={enviarSugerencia}
-        />
-      </div>
-    </div>
+      <SugerenciaModal
+        abierto={abrirSugerencia}
+        onClose={() => setAbrirSugerencia(false)}
+        onEnviar={enviarSugerencia}
+      />
+    </>
   );
 };
 

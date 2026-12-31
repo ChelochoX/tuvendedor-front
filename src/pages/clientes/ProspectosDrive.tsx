@@ -42,10 +42,10 @@ const ESTADOS: Array<{ valor: EstadoProspecto; texto: string }> = [
   { valor: "DESCARTADO", texto: "Descartado" },
 ];
 const claseEstado: Record<EstadoProspecto, string> = {
-  NUEVO: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-  EN_REVISION: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-  CONTACTADO: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  DESCARTADO: "border-slate-500/30 bg-slate-500/10 text-slate-400",
+  NUEVO: "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]",
+  EN_REVISION: "border-sky-200 bg-sky-50 text-sky-700",
+  CONTACTADO: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  DESCARTADO: "border-neutral-200 bg-neutral-100 text-neutral-600",
 };
 const formatoFecha = (valor: string | null) => {
   if (!valor) return "Sin sincronizar";
@@ -76,10 +76,10 @@ const etiqueta = (valor?: string | null) => valor?.trim() || "No consta";
 function Info({ titulo, valor }: { titulo: string; valor?: string | null }) {
   return (
     <div className="space-y-1">
-      <dt className="text-xs uppercase tracking-wide text-slate-500">
+      <dt className="text-xs uppercase tracking-wide text-neutral-600">
         {titulo}
       </dt>
-      <dd className="break-words text-sm text-slate-200">{etiqueta(valor)}</dd>
+      <dd className="break-words text-sm text-neutral-800">{etiqueta(valor)}</dd>
     </div>
   );
 }
@@ -120,16 +120,16 @@ function ModalProspecto({
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-prospecto"
-        className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-700 bg-[#101c2e] p-5 shadow-2xl sm:p-7"
+        className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-neutral-200 bg-white p-5 shadow-2xl sm:p-7"
       >
         <header className="flex items-start justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-amber-300">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[#7a5a00]">
               Detalle de oportunidad
             </p>
             <h2
               id="titulo-prospecto"
-              className="text-xl font-bold leading-snug text-white"
+              className="text-xl font-bold leading-snug text-neutral-900"
             >
               {prospecto.solicitudCompra}
             </h2>
@@ -138,12 +138,12 @@ function ModalProspecto({
             type="button"
             onClick={cerrando}
             aria-label="Cerrar detalle"
-            className="rounded-xl bg-white/10 p-2 hover:bg-white/20"
+            className="rounded-xl bg-neutral-100 p-2 hover:bg-neutral-100"
           >
             <X size={20} />
           </button>
         </header>
-        <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:grid-cols-2">
           <Info
             titulo="Zona buscada"
             valor={[prospecto.distrito, prospecto.departamento]
@@ -185,7 +185,7 @@ function ModalProspecto({
               href={prospecto.urlOriginal}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-neutral-900 hover:bg-amber-300"
             >
               <ExternalLink size={17} /> Ver anuncio original
             </a>
@@ -195,19 +195,19 @@ function ModalProspecto({
               href={prospecto.urlPlanilla}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 px-4 py-2.5 text-sm text-neutral-800 hover:bg-neutral-100"
             >
               <FileSpreadsheet size={17} /> Abrir planilla
             </a>
           )}
         </div>
-        <div className="mt-6 border-t border-white/10 pt-5">
+        <div className="mt-6 border-t border-neutral-200 pt-5">
           <div className="mb-4 flex items-center gap-2 font-semibold">
-            <NotebookPen size={18} className="text-amber-300" /> Seguimiento
+            <NotebookPen size={18} className="text-[#7a5a00]" /> Seguimiento
             comercial
           </div>
           <label
-            className="block text-xs font-medium text-slate-400"
+            className="block text-xs font-medium text-neutral-600"
             htmlFor="estado-gestion"
           >
             Estado del prospecto
@@ -216,14 +216,14 @@ function ModalProspecto({
             id="estado-gestion"
             value={estado}
             onChange={(e) => setEstado(e.target.value as EstadoProspecto)}
-            style={{ colorScheme: "dark" }}
-            className="mt-2 w-full rounded-xl border border-slate-600 bg-[#0a1423] p-3 text-sm text-white focus:border-amber-400 focus:outline-none"
+            style={{ colorScheme: "light" }}
+            className="mt-2 w-full rounded-xl border border-neutral-300 bg-white p-3 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none"
           >
             {ESTADOS.map((x) => (
               <option
                 key={x.valor}
                 value={x.valor}
-                className="bg-[#101c2e] text-slate-100"
+                className="bg-white text-neutral-900"
               >
                 {x.texto}
               </option>
@@ -231,7 +231,7 @@ function ModalProspecto({
           </select>
           <label
             htmlFor="notas-gestion"
-            className="mt-4 block text-xs font-medium text-slate-400"
+            className="mt-4 block text-xs font-medium text-neutral-600"
           >
             Notas internas
           </label>
@@ -242,14 +242,14 @@ function ModalProspecto({
             onChange={(e) => setNotas(e.target.value)}
             rows={3}
             placeholder="Ej.: Verificar vigencia del anuncio antes de contactar"
-            className="mt-2 w-full resize-y rounded-xl border border-slate-600 bg-[#0a1423] p-3 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+            className="mt-2 w-full resize-y rounded-xl border border-neutral-300 bg-white p-3 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-neutral-900 focus:outline-none"
           />
-          {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
+          {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
           <div className="mt-4 flex justify-end gap-3">
             <button
               type="button"
               onClick={cerrando}
-              className="rounded-xl px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10"
+              className="rounded-xl px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-100"
             >
               Cancelar
             </button>
@@ -264,7 +264,7 @@ function ModalProspecto({
                   setError(textoError(e));
                 }
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-neutral-900 disabled:opacity-50"
             >
               {guardando && <Loader2 size={16} className="animate-spin" />}{" "}
               Guardar seguimiento
@@ -319,13 +319,13 @@ function FiltroEstadoProspectos({
         aria-haspopup="listbox"
         aria-expanded={abierto}
         onClick={() => setAbierto((anterior) => !anterior)}
-        className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-700 bg-[#0a1423] px-3 text-sm font-medium text-slate-100 transition-colors hover:border-amber-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
       >
-        <Filter size={17} className="text-amber-300" aria-hidden="true" />
+        <Filter size={17} className="text-[#7a5a00]" aria-hidden="true" />
         <span>{nombre}</span>
         <ChevronDown
           size={16}
-          className={`text-slate-400 transition-transform ${abierto ? "rotate-180" : ""}`}
+          className={`text-neutral-600 transition-transform ${abierto ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
       </button>
@@ -333,7 +333,7 @@ function FiltroEstadoProspectos({
         <div
           role="listbox"
           aria-label="Estado comercial"
-          className="absolute right-0 top-full z-30 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-slate-600 bg-[#101c2e] p-1.5 text-slate-100 shadow-2xl shadow-black/50"
+          className="absolute right-0 top-full z-30 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-neutral-200 bg-white p-1.5 text-neutral-900 shadow-2xl shadow-black/10"
         >
           {opciones.map((opcion) => (
             <button
@@ -345,7 +345,7 @@ function FiltroEstadoProspectos({
                 alCambiar(opcion.valor);
                 setAbierto(false);
               }}
-              className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 ${valor === opcion.valor ? "bg-amber-400/15 font-semibold text-amber-300" : "text-slate-200 hover:bg-white/10"}`}
+              className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-900 ${valor === opcion.valor ? "bg-[#fff6d6] font-semibold text-[#7a5a00]" : "text-neutral-800 hover:bg-neutral-100"}`}
             >
               {opcion.texto}
             </button>
@@ -494,8 +494,8 @@ export default function ProspectosDrive() {
   const registros = useMemo(() => datos?.items ?? [], [datos]);
 
   return (
-    <div className="min-h-screen bg-[#08101e] text-slate-100 md:flex">
-      <aside className="w-full border-r border-white/10 bg-[#0d1524] p-3 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:overflow-auto">
+    <div className="min-h-screen bg-[#f7f7f7] text-neutral-900 md:flex">
+      <aside className="tv-panel-tira w-full border-r border-neutral-200 bg-white p-3 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:overflow-auto">
         <Panel />
       </aside>
       <main className="mx-auto w-full min-w-0 max-w-7xl space-y-6 p-4 pb-24 md:p-8">
@@ -504,14 +504,14 @@ export default function ProspectosDrive() {
             <div className="flex items-start gap-3">
               <BotonVolverPanel className="mt-1" />
               <div className="flex min-w-0 items-center gap-3">
-                <span className="rounded-2xl bg-amber-400/10 p-3 text-amber-300">
+                <span className="rounded-2xl bg-[#fff6d6] p-3 text-[#7a5a00]">
                   <Sparkles size={26} />
                 </span>
                 <div>
                   <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                     Investigaciones comerciales
                   </h1>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-neutral-600">
                     Oportunidades detectadas en Drive, sin esperar al informe
                     diario.
                   </p>
@@ -524,7 +524,7 @@ export default function ProspectosDrive() {
               type="button"
               disabled={procesandoDrive}
               onClick={sincronizar}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-neutral-900 hover:bg-amber-300 disabled:opacity-60"
             >
               <RefreshCcw
                 size={17}
@@ -535,9 +535,9 @@ export default function ProspectosDrive() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101c2e] p-3 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="mr-2 text-xs font-semibold uppercase tracking-wide text-neutral-600">
               Rubro
             </span>
             {(
@@ -556,22 +556,22 @@ export default function ProspectosDrive() {
                   setTexto("");
                   setSeleccionado(null);
                 }}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${rubro === valor ? "bg-amber-400 text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${rubro === valor ? "bg-amber-400 text-neutral-900" : "bg-[#fafafa] text-neutral-700 hover:bg-neutral-100"}`}
               >
                 <Icono size={17} /> {texto}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 text-xs text-neutral-600">
             <Clock3 size={15} /> Última sincronización:{" "}
-            <span className="font-medium text-slate-200">
+            <span className="font-medium text-neutral-800">
               {formatoFecha(datos?.ultimaSincronizacionUtc ?? null)}
             </span>
           </div>
         </div>
 
         {!esAdmin && (
-          <div className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5 text-amber-200">
+          <div className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-5 text-[#7a5a00]">
             Solo un administrador puede acceder a investigaciones comerciales.
           </div>
         )}
@@ -580,7 +580,7 @@ export default function ProspectosDrive() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200"
+                className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
               >
                 <AlertCircle size={19} className="shrink-0" /> {error}
               </div>
@@ -588,7 +588,7 @@ export default function ProspectosDrive() {
             {textoEstadoDrive && (
               <div
                 role="status"
-                className={`flex items-start gap-2 rounded-xl border p-4 text-sm ${estadoTrabajo?.estado === "fallido" ? "border-red-500/30 bg-red-500/10 text-red-200" : procesandoDrive ? "border-sky-500/30 bg-sky-500/10 text-sky-200" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"}`}
+                className={`flex items-start gap-2 rounded-xl border p-4 text-sm ${estadoTrabajo?.estado === "fallido" ? "border-red-200 bg-red-50 text-red-800" : procesandoDrive ? "border-sky-200 bg-sky-50 text-sky-800" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}
               >
                 {procesandoDrive ? <Loader2 size={19} className="shrink-0 animate-spin" /> : estadoTrabajo?.estado === "fallido" ? <AlertCircle size={19} className="shrink-0" /> : <CheckCircle2 size={19} className="shrink-0" />}
                 {textoEstadoDrive}
@@ -597,7 +597,7 @@ export default function ProspectosDrive() {
             {datos &&
               !datos.ultimaSincronizacionExitosa &&
               datos.ultimaSincronizacionUtc && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-200">
+                <div className="rounded-xl border border-[#ecd58a] bg-[#fff6d6] p-3 text-sm text-[#7a5a00]">
                   La última sincronización falló. Los registros existentes
                   siguen disponibles; comprobá el acceso de Google Drive en el
                   servidor.
@@ -632,18 +632,18 @@ export default function ProspectosDrive() {
               ].map(({ nombre, valor, icono: Icono, ayuda }) => (
                 <div
                   key={nombre}
-                  className="rounded-2xl border border-white/10 bg-[#101c2e] p-5"
+                  className="rounded-2xl border border-neutral-200 bg-white p-5"
                 >
-                  <div className="mb-3 flex items-center justify-between text-slate-400">
+                  <div className="mb-3 flex items-center justify-between text-neutral-600">
                     <span className="text-sm">{nombre}</span>
-                    <Icono size={18} className="text-amber-300" />
+                    <Icono size={18} className="text-[#7a5a00]" />
                   </div>
                   <p className="text-3xl font-bold">{valor}</p>
-                  <p className="mt-1 text-xs text-slate-500">{ayuda}</p>
+                  <p className="mt-1 text-xs text-neutral-600">{ayuda}</p>
                 </div>
               ))}
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#101c2e] p-4 sm:p-5">
+            <div className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold">
@@ -651,20 +651,20 @@ export default function ProspectosDrive() {
                       ? "Compradores de inmuebles"
                       : "Interesados en motocicletas"}
                   </h2>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-neutral-600">
                     La detección indica interés, no confirma que la compra siga
                     vigente.
                   </p>
                 </div>
                 <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-                  <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-700 bg-[#0a1423] px-3 sm:w-60">
-                    <Search size={18} className="shrink-0 text-slate-500" />
+                  <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 sm:w-60">
+                    <Search size={18} className="shrink-0 text-neutral-600" />
                     <input
                       value={texto}
                       onChange={(e) => setTexto(e.target.value)}
                       placeholder="Buscar por zona, fuente..."
                       aria-label="Buscar prospectos"
-                      className="w-full min-w-0 bg-transparent py-2.5 text-sm text-white outline-none placeholder:text-slate-500"
+                      className="w-full min-w-0 bg-transparent py-2.5 text-sm text-neutral-900 outline-none placeholder:text-neutral-600"
                     />
                   </label>
                   <FiltroEstadoProspectos
@@ -677,8 +677,8 @@ export default function ProspectosDrive() {
                 </div>
               </div>
               <div className="mt-5 overflow-x-auto">
-                <table className="w-full min-w-[750px] text-left text-sm">
-                  <thead className="border-b border-white/10 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <table className="tv-tarjetas w-full min-w-[750px] text-left text-sm">
+                  <thead className="border-b border-neutral-200 text-xs font-semibold uppercase tracking-wider text-neutral-600">
                     <tr>
                       <th className="pb-4 pr-4">Interés detectado</th>
                       <th className="pb-4 pr-4">Ubicación</th>
@@ -688,40 +688,40 @@ export default function ProspectosDrive() {
                       <th className="pb-4 text-right">Acción</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-neutral-200">
                     {registros.map((p) => (
-                      <tr key={p.id} className="hover:bg-white/[0.025]">
-                        <td className="max-w-xs py-4 pr-4 align-top">
-                          <p className="line-clamp-3 font-medium leading-relaxed text-slate-100">
+                      <tr key={p.id} className="hover:bg-neutral-100">
+                        <td data-col="Interés detectado" className="max-w-xs py-4 pr-4 align-top">
+                          <p className="line-clamp-3 font-medium leading-relaxed text-neutral-900">
                             {p.solicitudCompra}
                           </p>
-                          <span className="mt-2 inline-block text-xs text-slate-500">
+                          <span className="mt-2 inline-block text-xs text-neutral-600">
                             Confianza: {etiqueta(p.confianza)}
                           </span>
                         </td>
-                        <td className="py-4 pr-4 align-top">
-                          <div className="flex items-start gap-1.5 text-slate-300">
+                        <td data-col="Ubicación" className="py-4 pr-4 align-top">
+                          <div className="flex items-start gap-1.5 text-neutral-700">
                             <MapPin
                               size={16}
-                              className="mt-0.5 shrink-0 text-slate-500"
+                              className="mt-0.5 shrink-0 text-neutral-600"
                             />
                             <span>{etiqueta(p.distrito)}</span>
                           </div>
                         </td>
-                        <td className="py-4 pr-4 align-top">
-                          <p className="text-slate-300">{etiqueta(p.fuente)}</p>
-                          <p className="mt-1 text-xs text-slate-500">
+                        <td data-col="Fuente / publicación" className="py-4 pr-4 align-top">
+                          <p className="text-neutral-700">{etiqueta(p.fuente)}</p>
+                          <p className="mt-1 text-xs text-neutral-600">
                             {etiqueta(p.fechaPublicacionOriginal)}
                           </p>
                         </td>
-                        <td className="py-4 pr-4 align-top">
+                        <td data-col="Prioridad" className="py-4 pr-4 align-top">
                           <span
-                            className={`rounded-full border px-2.5 py-1 text-xs ${p.prioridad?.toLowerCase() === "alta" ? "border-amber-400/30 bg-amber-400/10 text-amber-300" : "border-white/10 bg-white/5 text-slate-300"}`}
+                            className={`rounded-full border px-2.5 py-1 text-xs ${p.prioridad?.toLowerCase() === "alta" ? "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]" : "border-neutral-200 bg-[#fafafa] text-neutral-700"}`}
                           >
                             {etiqueta(p.prioridad)}
                           </span>
                         </td>
-                        <td className="py-4 pr-4 align-top">
+                        <td data-col="Gestión" className="py-4 pr-4 align-top">
                           <span
                             className={`inline-flex rounded-full border px-2.5 py-1 text-xs ${claseEstado[p.estadoGestion]}`}
                           >
@@ -729,11 +729,11 @@ export default function ProspectosDrive() {
                               ?.texto || p.estadoGestion}
                           </span>
                         </td>
-                        <td className="py-4 text-right align-top">
+                        <td data-col="Acción" className="py-4 text-right align-top">
                           <button
                             type="button"
                             onClick={() => setSeleccionado(p)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/10"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#ecd58a] px-3 py-2 text-xs font-semibold text-[#7a5a00] hover:bg-[#fff6d6]"
                           >
                             Ver detalle <ArrowUpRight size={15} />
                           </button>
@@ -746,25 +746,25 @@ export default function ProspectosDrive() {
                   <div className="py-16 text-center">
                     <FileSpreadsheet
                       size={34}
-                      className="mx-auto mb-3 text-slate-500"
+                      className="mx-auto mb-3 text-neutral-600"
                     />
-                    <p className="font-semibold text-slate-200">
+                    <p className="font-semibold text-neutral-800">
                       No hay registros para mostrar
                     </p>
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-2 text-sm text-neutral-600">
                       Probá quitando filtros o sincronizando la carpeta de
                       Drive.
                     </p>
                   </div>
                 )}
                 {cargando && (
-                  <div className="flex justify-center gap-2 py-12 text-sm text-slate-400">
+                  <div className="flex justify-center gap-2 py-12 text-sm text-neutral-600">
                     <Loader2 className="animate-spin" size={18} /> Cargando
                     investigaciones...
                   </div>
                 )}
               </div>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-slate-400">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4 text-xs text-neutral-600">
                 <span>
                   {datos?.total ?? 0} registros filtrados · página {pagina} de{" "}
                   {paginas}
@@ -773,21 +773,21 @@ export default function ProspectosDrive() {
                   <button
                     disabled={pagina <= 1}
                     onClick={() => setPagina((p) => p - 1)}
-                    className="rounded-lg border border-white/15 px-3 py-2 disabled:opacity-30"
+                    className="rounded-lg border border-neutral-200 px-3 py-2 disabled:opacity-30"
                   >
                     Anterior
                   </button>
                   <button
                     disabled={pagina >= paginas}
                     onClick={() => setPagina((p) => p + 1)}
-                    className="rounded-lg border border-white/15 px-3 py-2 disabled:opacity-30"
+                    className="rounded-lg border border-neutral-200 px-3 py-2 disabled:opacity-30"
                   >
                     Siguiente
                   </button>
                 </div>
               </div>
             </div>
-            <p className="flex items-start gap-2 text-xs text-slate-500">
+            <p className="flex items-start gap-2 text-xs text-neutral-600">
               <CalendarDays size={15} className="shrink-0" /> Los importes
               mostrados en anuncios no equivalen necesariamente a presupuestos
               confirmados. Verificá la vigencia y evitá mensajes no solicitados.

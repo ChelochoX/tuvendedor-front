@@ -145,8 +145,8 @@ export default function CanalesWhatsapp() {
   }
   const conectados = canales.filter((c) => c.listo).length;
   return (
-    <div className="min-h-screen bg-[#080e19] text-slate-100 md:flex">
-      <aside className="w-full border-r border-white/10 bg-[#0d1524] md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:overflow-auto p-3">
+    <div className="min-h-screen bg-[#f7f7f7] text-neutral-900 md:flex">
+      <aside className="tv-panel-tira w-full border-r border-neutral-200 bg-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:overflow-auto p-3">
         <Panel />
       </aside>
       <main className="w-full min-w-0 max-w-7xl mx-auto p-4 pb-24 md:p-8 space-y-6">
@@ -154,19 +154,19 @@ export default function CanalesWhatsapp() {
           <div>
             <button
               onClick={() => navegar("/clientes/dashboard")}
-              className="mb-3 flex items-center gap-2 text-sm text-slate-400 hover:text-amber-300"
+              className="mb-3 flex items-center gap-2 text-sm text-neutral-600 hover:text-neutral-900"
             >
               <ArrowLeft size={16} /> Panel de clientes
             </button>
             <div className="flex items-center gap-3">
-              <span className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-3 text-amber-300">
+              <span className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-3 text-[#7a5a00]">
                 <MessageCircle size={26} />
               </span>
               <div>
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   Canales de WhatsApp
                 </h1>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-neutral-600">
                   Vinculá más números y atendé todo el catálogo con Panambí.
                 </p>
               </div>
@@ -178,26 +178,26 @@ export default function CanalesWhatsapp() {
               void actualizar();
             }}
             disabled={cargando}
-            className={`${claseBoton} border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10`}
+            className={`${claseBoton} border border-neutral-200 bg-[#fafafa] text-neutral-800 hover:bg-neutral-100`}
           >
             <RefreshCw size={16} className={cargando ? "animate-spin" : ""} />{" "}
             Actualizar
           </button>
         </header>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-[#111d30] p-4">
-            <span className="text-xs text-slate-400">Canales registrados</span>
+          <div className="rounded-2xl border border-neutral-200 bg-white p-4">
+            <span className="text-xs text-neutral-600">Canales registrados</span>
             <div className="mt-2 text-3xl font-bold">{canales.length}</div>
           </div>
-          <div className="rounded-2xl border border-emerald-500/20 bg-[#111d30] p-4">
-            <span className="text-xs text-slate-400">Conectados</span>
-            <div className="mt-2 text-3xl font-bold text-emerald-400">
+          <div className="rounded-2xl border border-emerald-200 bg-white p-4">
+            <span className="text-xs text-neutral-600">Conectados</span>
+            <div className="mt-2 text-3xl font-bold text-emerald-700">
               {conectados}
             </div>
           </div>
-          <div className="col-span-2 rounded-2xl border border-amber-400/20 bg-[#111d30] p-4 sm:col-span-1">
-            <span className="text-xs text-slate-400">Catálogo disponible</span>
-            <div className="mt-2 text-base font-semibold text-amber-300">
+          <div className="col-span-2 rounded-2xl border border-[#ecd58a] bg-white p-4 sm:col-span-1">
+            <span className="text-xs text-neutral-600">Catálogo disponible</span>
+            <div className="mt-2 text-base font-semibold text-neutral-900">
               Todos los rubros
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function CanalesWhatsapp() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-red-200"
+            className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
           >
             {error}
           </div>
@@ -213,15 +213,15 @@ export default function CanalesWhatsapp() {
         {aviso && (
           <div
             role="status"
-            className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-emerald-200"
+            className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800"
           >
             {aviso}
           </div>
         )}
-        <section className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-sm text-slate-300 flex items-start gap-3">
-          <ShieldCheck size={22} className="shrink-0 text-amber-300" />
+        <section className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-4 text-sm text-neutral-700 flex items-start gap-3">
+          <ShieldCheck size={22} className="shrink-0 text-[#7a5a00]" />
           <p>
-            <strong className="text-amber-200">
+            <strong className="text-[#7a5a00]">
               Todos los números se administran desde acá.
             </strong>{" "}
             El principal mantiene sus credenciales originales; los nuevos se
@@ -231,23 +231,23 @@ export default function CanalesWhatsapp() {
         </section>
         <section className="grid gap-4 lg:grid-cols-2">
           {cargando && canales.length === 0 ? (
-            <div className="text-slate-400 flex items-center gap-2">
+            <div className="text-neutral-600 flex items-center gap-2">
               <Loader2 className="animate-spin" /> Consultando canales…
             </div>
           ) : (
             canales.map((c) => (
               <article
                 key={c.id}
-                className="rounded-2xl border border-white/10 bg-[#111d30] p-5 shadow-xl shadow-black/10 space-y-4"
+                className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm shadow-black/10 space-y-4"
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-amber-300">
+                    <div className="rounded-xl border border-neutral-200 bg-[#fafafa] p-2 text-[#7a5a00]">
                       <Smartphone size={23} />
                     </div>
                     <div className="min-w-0">
                       <h2 className="font-bold truncate">{c.nombre}</h2>
-                      <p className="text-xs text-slate-400 break-all">
+                      <p className="text-xs text-neutral-600 break-all">
                         {c.numero ||
                           (c.principal
                             ? "Número existente"
@@ -256,7 +256,7 @@ export default function CanalesWhatsapp() {
                     </div>
                   </div>
                   <span
-                    className={`rounded-full px-2 py-1 text-xs font-bold ${c.listo ? "bg-emerald-400/15 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}
+                    className={`rounded-full px-2 py-1 text-xs font-bold ${c.listo ? "bg-emerald-50 text-emerald-700" : "bg-[#fff6d6] text-[#7a5a00]"}`}
                   >
                     {c.listo
                       ? "Conectado"
@@ -269,28 +269,28 @@ export default function CanalesWhatsapp() {
                             : "Sin conectar"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-neutral-600">
                   {c.listo ? (
-                    <CheckCircle2 size={16} className="text-emerald-400" />
+                    <CheckCircle2 size={16} className="text-emerald-700" />
                   ) : (
-                    <WifiOff size={16} className="text-amber-400" />
+                    <WifiOff size={16} className="text-[#7a5a00]" />
                   )}
                   {c.principal
                     ? "Número principal · Sesión original protegida · Catálogo completo"
                     : "Sesión independiente · Catálogo completo"}
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#0b1422] px-3 py-3 flex items-center justify-between gap-2">
+                <div className="rounded-xl border border-neutral-200 bg-white px-3 py-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-sm">
                     <Bot
                       size={17}
                       className={
-                        c.activo ? "text-emerald-300" : "text-slate-400"
+                        c.activo ? "text-emerald-700" : "text-neutral-600"
                       }
                     />
                     {c.activo ? "Panambí activo" : "Panambí pausado"}
                   </div>
                   {!c.editable ? (
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-neutral-600">
                       El bridge de este número todavía no está disponible para
                       administrar
                     </span>
@@ -312,7 +312,7 @@ export default function CanalesWhatsapp() {
                             : "Panambí pausado. WhatsApp sigue vinculado.",
                         );
                       }}
-                      className={`${claseBoton} px-3 py-1.5 text-xs ${c.activo ? "bg-rose-500/15 text-rose-300 hover:bg-rose-500/25" : "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"}`}
+                      className={`${claseBoton} px-3 py-1.5 text-xs ${c.activo ? "bg-rose-50 text-rose-700 hover:bg-rose-100" : "bg-emerald-50 text-emerald-700 hover:bg-emerald-50"}`}
                     >
                       {c.activo ? (
                         <ShieldOff size={14} />
@@ -333,7 +333,7 @@ export default function CanalesWhatsapp() {
                           "Conectando WhatsApp. Panambí permanece pausado; si hace falta, mostrá el QR.",
                         )
                       }
-                      className={`${claseBoton} bg-emerald-500/15 text-emerald-300 text-sm`}
+                      className={`${claseBoton} bg-emerald-50 text-emerald-700 text-sm`}
                     >
                       <Power size={16} /> Volver a conectar
                     </button>
@@ -370,7 +370,7 @@ export default function CanalesWhatsapp() {
                                   "Número desconectado temporalmente. Podés volver a conectarlo cuando quieras.",
                                 );
                             }}
-                            className={`${claseBoton} border border-white/15 bg-white/5 text-slate-200 text-sm`}
+                            className={`${claseBoton} border border-neutral-200 bg-[#fafafa] text-neutral-800 text-sm`}
                           >
                             <Power size={15} /> Desconectar
                           </button>
@@ -387,7 +387,7 @@ export default function CanalesWhatsapp() {
                                   "Conexión reiniciándose sin perder la vinculación.",
                                 );
                             }}
-                            className={`${claseBoton} border border-white/15 bg-white/5 text-slate-200 text-sm`}
+                            className={`${claseBoton} border border-neutral-200 bg-[#fafafa] text-neutral-800 text-sm`}
                           >
                             <RefreshCw size={15} /> Reiniciar
                           </button>
@@ -408,7 +408,7 @@ export default function CanalesWhatsapp() {
                               );
                             }
                           }}
-                          className={`${claseBoton} border border-rose-500/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 text-sm`}
+                          className={`${claseBoton} border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 text-sm`}
                         >
                           <LogOut size={15} /> Cerrar sesión
                         </button>
@@ -416,21 +416,21 @@ export default function CanalesWhatsapp() {
                     </>
                   )}
                   {!c.editable && !c.puedeQr && (
-                    <span className="text-xs text-amber-300">
+                    <span className="text-xs text-[#7a5a00]">
                       Bridge no disponible o no actualizado. Instalá el puente
                       principal del paquete unificado.
                     </span>
                   )}
                 </div>
                 {c.principal && c.editable && (
-                  <p className="text-xs text-emerald-200/75">
+                  <p className="text-xs text-emerald-800">
                     Este número principal tiene los mismos controles de sesión
                     que los demás. Su autenticación actual permanece en su
                     carpeta original.
                   </p>
                 )}
                 {c.estado === "DESCONECTADO_MANUAL" && (
-                  <p className="text-xs text-amber-200/75">
+                  <p className="text-xs text-[#7a5a00]">
                     Sesión guardada. Para recibir nuevos mensajes en TuVendedor,
                     pulsá «Volver a conectar».
                   </p>
@@ -439,12 +439,12 @@ export default function CanalesWhatsapp() {
             ))
           )}
         </section>
-        <section className="rounded-2xl border border-white/10 bg-[#111d30] p-5 space-y-4">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <Plus size={19} className="text-amber-300" />
+            <Plus size={19} className="text-[#7a5a00]" />
             <h2 className="text-lg font-bold">Agregar otro número</h2>
           </div>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-neutral-600">
             Asignale un nombre para identificarlo. Después podrás escanear el QR
             desde el teléfono correspondiente. Panambí estará pausado
             inicialmente.
@@ -461,7 +461,7 @@ export default function CanalesWhatsapp() {
               onChange={(e) => setNombre(e.target.value)}
               placeholder="Ej. WhatsApp de ventas 2"
               maxLength={65}
-              className="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#080e19] px-4 py-3 text-slate-100 outline-none focus:border-amber-400"
+              className="min-w-0 flex-1 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-neutral-900 outline-none focus:border-neutral-900"
             />
             <button
               type="submit"
@@ -472,7 +472,7 @@ export default function CanalesWhatsapp() {
             </button>
           </form>
         </section>
-        <p className="flex items-center gap-2 text-xs text-slate-500">
+        <p className="flex items-center gap-2 text-xs text-neutral-600">
           <CircleHelp size={16} /> Vinculación mediante WhatsApp Web
           (integración no oficial). Su disponibilidad depende de WhatsApp y
           puede requerir volver a escanear QR.
@@ -489,18 +489,18 @@ export default function CanalesWhatsapp() {
             role="dialog"
             aria-modal="true"
             aria-label="Vincular WhatsApp"
-            className="w-full max-w-md rounded-3xl border border-amber-400/20 bg-[#111d30] p-5 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-3xl border border-[#ecd58a] bg-white p-5 shadow-sm space-y-4"
           >
             <div className="flex justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold">Vincular WhatsApp</h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-neutral-600 mt-1">
                   {canales.find((c) => c.id === qrId)?.nombre || "Canal"}
                 </p>
               </div>
               <button
                 onClick={() => setQrId(null)}
-                className="rounded-lg p-2 hover:bg-white/10"
+                className="rounded-lg p-2 hover:bg-neutral-100"
                 aria-label="Cerrar"
               >
                 <X size={20} />
@@ -514,7 +514,7 @@ export default function CanalesWhatsapp() {
                   className="w-full max-w-[300px] aspect-square object-contain"
                 />
               ) : (
-                <div className="text-center text-slate-700 p-7">
+                <div className="text-center text-neutral-900 p-7">
                   {qrCargando ? (
                     <Loader2 className="mx-auto animate-spin mb-3" size={36} />
                   ) : (
@@ -524,7 +524,7 @@ export default function CanalesWhatsapp() {
                 </div>
               )}
             </div>
-            <ol className="list-decimal pl-5 space-y-1 text-sm text-slate-300">
+            <ol className="list-decimal pl-5 space-y-1 text-sm text-neutral-700">
               <li>Abrí WhatsApp en el otro celular.</li>
               <li>
                 Entrá a <strong>Dispositivos vinculados</strong>.
@@ -536,7 +536,7 @@ export default function CanalesWhatsapp() {
             <button
               onClick={() => void refrescarQr(qrId)}
               disabled={qrCargando}
-              className={`${claseBoton} w-full border border-amber-400/35 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20`}
+              className={`${claseBoton} w-full border border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00] hover:bg-[#fff6d6]`}
             >
               <RefreshCw size={16} /> Actualizar QR
             </button>

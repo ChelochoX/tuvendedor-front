@@ -1,441 +1,299 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
-import ProductoCard from "./ProductoCard";
-import { Producto } from "../types/producto";
-
-import "../styles/carrusel.css";
+import type { Producto } from "../types/producto";
+import {
+  colorDeTexto,
+  esVideo,
+  formatearPrecio,
+  obtenerPrimeraCuota,
+} from "../utils/publicacionVista";
+import EtiquetasPublicacion from "./marketplace/EtiquetasPublicacion";
+import Icono from "./marketplace/Icono";
+import MarcasPublicacion from "./marketplace/MarcasPublicacion";
+import TituloPublicacion from "./marketplace/TituloPublicacion";
 
 interface Props {
   productos: Producto[];
-  mostrarAcciones?: boolean;
-  onEliminarProducto?: (id: number) => void;
 }
 
 /*
- * El carrusel comienza a desplazarse automáticamente
- * cuando existen al menos dos publicaciones.
- *
- * El avance se realiza card por card, tanto en escritorio
- * como en celular. Ya no se utiliza desplazamiento continuo.
+ * El carrusel avanza solo cuando hay al menos dos publicaciones.
+ * Se pausa al pasar el mouse, al tocarlo o con el botón de pausa.
  */
 const MINIMO_PRODUCTOS_AUTOPLAY = 2;
 const INTERVALO_AUTOPLAY_MS = 3000;
+const PAUSA_TRAS_INTERACCION_MS = 1500;
+const COLOR_POR_DEFECTO = "#ffd02b";
 
-/*
- * Utilizamos SVG en lugar de caracteres como ‹ y ›.
- * De esta forma los íconos quedan perfectamente centrados
- * dentro de los botones circulares en todos los navegadores.
- */
-const FlechaIzquierdaIcon = () => (
-  <svg
-    className="h-5 w-5"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M15 18 9 12l6-6" />
-  </svg>
-);
+const formatearFechaFin = (fecha?: string): string => {
+  const partes = /^(\d{4})-(\d{2})-(\d{2})/.exec(fecha || "");
 
-const FlechaDerechaIcon = () => (
-  <svg
-    className="h-5 w-5"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="m9 18 6-6-6-6" />
-  </svg>
-);
+  if (!partes) return "Ofertas por tiempo limitado";
 
-const CarruselEspeciales: React.FC<Props> = ({
-  productos,
-  mostrarAcciones = false,
-  onEliminarProducto,
-}) => {
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const dia = new Date(+partes[1], +partes[2] - 1, +partes[3]);
 
-  const timeoutPausaRef = useRef<number | null>(null);
+  return `Ofertas hasta el ${dia.toLocaleDateString("es-PY", {
+    day: "numeric",
+    month: "long",
+  })}`;
+};
+
+/** "AÑO NUEVO" pasa a "Año Nuevo"; si ya tiene minúsculas queda igual. */
+const nombreLegible = (texto: string): string =>
+  texto === texto.toUpperCase()
+    ? texto
+        .toLowerCase()
+        .replace(
+          /(^|\s)(\S+)/g,
+          (_, espacio: string, palabra: string) =>
+            espacio +
+            (espacio && /^(de|del|la|el|los|las|a|y)$/.test(palabra)
+              ? palabra
+              : palabra.charAt(0).toUpperCase() + palabra.slice(1)),
+        )
+    : texto;
+
+const CarruselEspeciales: React.FC<Props> = ({ productos }) => {
+  const pistaRef = useRef<HTMLDivElement>(null);
+  const reanudarRef = useRef<number | null>(null);
 
   const [indiceActivo, setIndiceActivo] = useState(0);
-
-  const [puedeDesplazarse, setPuedeDesplazarse] = useState(false);
-
   const [pausado, setPausado] = useState(false);
 
-  /*
-   * Evitamos reiniciar innecesariamente el carrusel
-   * si el componente padre genera una nueva referencia
-   * del array, pero conserva los mismos productos.
-   */
+  const [detenido, setDetenido] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  const total = productos.length;
+
   const productosKey = useMemo(
     () => productos.map((producto) => producto.id).join("|"),
     [productos],
   );
 
-  /* ---------------------------------
-   * Temporada más frecuente
-   * --------------------------------- */
-  const temporadaActual = useMemo(() => {
-    const nombres = productos
-      .filter((producto) => producto.esTemporada && producto.badgeTexto)
-      .map((producto) => producto.badgeTexto!.trim());
-
-    if (nombres.length === 0) {
-      return "Especiales";
-    }
+  /* La temporada que se muestra es la más frecuente entre las publicaciones. */
+  const temporada = useMemo(() => {
+    const conBadge = productos.filter(
+      (producto) => producto.esTemporada && producto.badgeTexto?.trim(),
+    );
 
     const frecuencias = new Map<string, number>();
 
-    for (const nombre of nombres) {
+    conBadge.forEach((producto) => {
+      const nombre = producto.badgeTexto!.trim();
+
       frecuencias.set(nombre, (frecuencias.get(nombre) || 0) + 1);
-    }
+    });
 
-    let mejorNombre = nombres[0];
-    let mayorCantidad = 0;
+    let nombre = "";
 
-    for (const [nombre, cantidad] of frecuencias) {
-      if (cantidad > mayorCantidad) {
-        mejorNombre = nombre;
-        mayorCantidad = cantidad;
-      }
-    }
+    frecuencias.forEach((cantidad, clave) => {
+      if (!nombre || cantidad > (frecuencias.get(nombre) || 0)) nombre = clave;
+    });
 
-    return mejorNombre;
+    const referencia = conBadge.find((p) => p.badgeTexto!.trim() === nombre);
+
+    return {
+      nombre: nombre ? nombreLegible(nombre) : "Especiales",
+      color: referencia?.badgeColor || COLOR_POR_DEFECTO,
+      hasta: formatearFechaFin(referencia?.fechaFinTemporada),
+    };
   }, [productos]);
 
-  /* ---------------------------------
-   * Obtener las cards renderizadas
-   * --------------------------------- */
-  const obtenerItems = useCallback(() => {
-    const viewport = viewportRef.current;
-
-    if (!viewport) {
-      return [];
-    }
-
-    return Array.from(
-      viewport.querySelectorAll<HTMLElement>("[data-carrusel-item]"),
-    );
-  }, []);
-
-  /* ---------------------------------
-   * Desplazarse hasta una card
-   * --------------------------------- */
   const irAIndice = useCallback(
-    (nuevoIndice: number, comportamiento: ScrollBehavior = "smooth") => {
-      const viewport = viewportRef.current;
-      const items = obtenerItems();
+    (indice: number, behavior: ScrollBehavior = "smooth") => {
+      const pista = pistaRef.current;
 
-      if (!viewport || items.length === 0) {
-        return;
-      }
+      if (!pista || total === 0) return;
 
-      const indiceNormalizado = (nuevoIndice + items.length) % items.length;
-
-      const item = items[indiceNormalizado];
-
-      viewport.scrollTo({
-        left: item.offsetLeft,
-        behavior: comportamiento,
+      pista.scrollTo({
+        left: ((indice + total) % total) * pista.clientWidth,
+        behavior,
       });
-
-      setIndiceActivo(indiceNormalizado);
     },
-    [obtenerItems],
+    [total],
   );
 
-  /* ---------------------------------
-   * Detectar si realmente existe scroll
-   * --------------------------------- */
   useEffect(() => {
-    const viewport = viewportRef.current;
-
-    if (!viewport) {
-      return;
-    }
-
-    const actualizarLimites = () => {
-      const tieneScroll = viewport.scrollWidth > viewport.clientWidth + 1;
-
-      setPuedeDesplazarse(tieneScroll);
-
-      if (!tieneScroll) {
-        viewport.scrollTo({
-          left: 0,
-          behavior: "auto",
-        });
-
-        setIndiceActivo(0);
-      }
-    };
-
-    actualizarLimites();
-
-    const observer = new ResizeObserver(actualizarLimites);
-
-    observer.observe(viewport);
-
-    obtenerItems().forEach((item) => {
-      observer.observe(item);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [obtenerItems, productosKey]);
-
-  /* ---------------------------------
-   * Actualizar indicador al deslizar
-   * --------------------------------- */
-  const actualizarIndiceVisible = useCallback(() => {
-    const viewport = viewportRef.current;
-    const items = obtenerItems();
-
-    if (!viewport || items.length === 0) {
-      return;
-    }
-
-    let indiceMasCercano = 0;
-
-    let menorDistancia = Number.POSITIVE_INFINITY;
-
-    items.forEach((item, indice) => {
-      const distancia = Math.abs(item.offsetLeft - viewport.scrollLeft);
-
-      if (distancia < menorDistancia) {
-        menorDistancia = distancia;
-        indiceMasCercano = indice;
-      }
-    });
-
-    setIndiceActivo(indiceMasCercano);
-  }, [obtenerItems]);
-
-  /* ---------------------------------
-   * Volver al inicio si cambian productos
-   * --------------------------------- */
-  useEffect(() => {
-    const viewport = viewportRef.current;
-
-    if (!viewport) {
-      return;
-    }
-
-    viewport.scrollTo({
-      left: 0,
-      behavior: "auto",
-    });
-
+    pistaRef.current?.scrollTo({ left: 0, behavior: "auto" });
     setIndiceActivo(0);
   }, [productosKey]);
 
-  /* ---------------------------------
-   * Autoplay card por card
-   * --------------------------------- */
   useEffect(() => {
-    if (
-      pausado ||
-      !puedeDesplazarse ||
-      productos.length < MINIMO_PRODUCTOS_AUTOPLAY
-    ) {
-      return;
-    }
+    if (pausado || detenido || total < MINIMO_PRODUCTOS_AUTOPLAY) return;
 
-    const intervalo = window.setInterval(() => {
-      const siguienteIndice = (indiceActivo + 1) % productos.length;
+    const intervalo = window.setInterval(
+      () => irAIndice(indiceActivo + 1),
+      INTERVALO_AUTOPLAY_MS,
+    );
 
-      irAIndice(siguienteIndice, "smooth");
-    }, INTERVALO_AUTOPLAY_MS);
+    return () => window.clearInterval(intervalo);
+  }, [detenido, indiceActivo, irAIndice, pausado, total]);
 
-    return () => {
-      window.clearInterval(intervalo);
-    };
-  }, [indiceActivo, irAIndice, pausado, puedeDesplazarse, productos.length]);
+  useEffect(
+    () => () => {
+      if (reanudarRef.current) window.clearTimeout(reanudarRef.current);
+    },
+    [],
+  );
 
-  /* ---------------------------------
-   * Limpiar timeout al desmontar
-   * --------------------------------- */
-  useEffect(() => {
-    return () => {
-      if (timeoutPausaRef.current) {
-        window.clearTimeout(timeoutPausaRef.current);
-      }
-    };
-  }, []);
-
-  /* ---------------------------------
-   * Pausar temporalmente después
-   * de una interacción manual
-   * --------------------------------- */
   const pausarTemporalmente = () => {
     setPausado(true);
 
-    if (timeoutPausaRef.current) {
-      window.clearTimeout(timeoutPausaRef.current);
-    }
+    if (reanudarRef.current) window.clearTimeout(reanudarRef.current);
 
-    timeoutPausaRef.current = window.setTimeout(() => {
-      setPausado(false);
-    }, 1500);
+    reanudarRef.current = window.setTimeout(
+      () => setPausado(false),
+      PAUSA_TRAS_INTERACCION_MS,
+    );
   };
 
-  /* ---------------------------------
-   * Flechas manuales para escritorio
-   * --------------------------------- */
-  const moverManual = (direccion: "left" | "right") => {
+  const mover = (direccion: number) => {
     pausarTemporalmente();
-
-    const diferencia = direccion === "left" ? -1 : 1;
-
-    irAIndice(indiceActivo + diferencia);
+    irAIndice(indiceActivo + direccion);
   };
 
-  if (!productos || productos.length === 0) {
-    return null;
-  }
+  if (total === 0) return null;
 
   return (
-    <section className="carrusel-section mb-6 w-full md:mb-8">
-      <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-[#2b172a] via-[#2a1a2e] to-[#1f1b30] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.04)] md:p-4">
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
-          <div className="flex items-start gap-2 px-1 pt-1 md:px-0 md:pt-0">
-            <span className="text-xl md:text-3xl">🎊</span>
+    <section
+      className="tv-ancho tv-sec"
+      aria-roledescription="carrusel"
+      aria-label={`Temporada ${temporada.nombre}`}
+    >
+      <div
+        className="tv-temporada"
+        style={
+          {
+            "--tc": temporada.color,
+            "--ti": colorDeTexto(temporada.color),
+          } as React.CSSProperties
+        }
+        onMouseEnter={() => setPausado(true)}
+        onMouseLeave={() => setPausado(false)}
+        onTouchStart={() => setPausado(true)}
+        onTouchEnd={pausarTemporalmente}
+        onTouchCancel={pausarTemporalmente}
+      >
+        <div
+          ref={pistaRef}
+          className="tv-temporada-pista"
+          onScroll={(e) =>
+            setIndiceActivo(
+              Math.round(
+                e.currentTarget.scrollLeft /
+                  Math.max(1, e.currentTarget.clientWidth),
+              ),
+            )
+          }
+        >
+          {productos.map((producto) => {
+            const cuota = obtenerPrimeraCuota(producto);
+            const foto = producto.imagenes?.[0];
+            const destino = `/producto/${producto.id}`;
 
-            <div>
-              <div className="text-xs text-white/80 md:text-base">
-                Temporada:
-              </div>
+            return (
+              <div key={producto.id} className="tv-temporada-slide">
+                <div className="tv-texto">
+                  <div className="tv-temporada-nombre">{temporada.nombre}</div>
+                  <div className="tv-temporada-hasta">{temporada.hasta}</div>
 
-              <div className="text-base font-extrabold tracking-wide text-white md:text-2xl">
-                {temporadaActual.toUpperCase()}
-              </div>
+                  <div className="tv-temporada-producto">
+                    <TituloPublicacion texto={producto.nombre} />
+                  </div>
 
-              <div className="text-[10px] text-white/60 md:text-sm">
-                Ofertas por tiempo limitado
+                  <div className="tv-temporada-precio">
+                    {cuota
+                      ? `${cuota.cuotas} x ${formatearPrecio(cuota.valorCuota, producto.moneda)}`
+                      : formatearPrecio(producto.precio, producto.moneda)}
+                  </div>
+
+                  <div className="tv-temporada-detalle">
+                    {cuota && producto.precio > 0 && (
+                      <span>
+                        Contado{" "}
+                        {formatearPrecio(producto.precio, producto.moneda)}
+                      </span>
+                    )}
+                    <span>
+                      {producto.categoria?.trim() || "Producto o servicio"} ·{" "}
+                      {producto.vendedor?.nombre?.trim() || "Vendedor"}
+                    </span>
+                  </div>
+
+                  <Link className="tv-btn" to={destino}>
+                    {producto.estado === "Vendido" ? "Vendido" : "Ver oferta"}
+                  </Link>
+                </div>
+
+                <Link
+                  className="tv-imagen"
+                  to={destino}
+                  tabIndex={-1}
+                  aria-label={producto.nombre}
+                >
+                  {esVideo(foto?.mainUrl) ? (
+                    <video
+                      src={foto?.mainUrl}
+                      muted
+                      autoPlay
+                      loop
+                      playsInline
+                    />
+                  ) : (
+                    foto && (
+                      <img
+                        src={foto.mainUrl || foto.thumbUrl}
+                        alt={producto.nombre}
+                      />
+                    )
+                  )}
+
+                  <EtiquetasPublicacion producto={producto} />
+                  <MarcasPublicacion producto={producto} />
+                </Link>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
-        {/*
-          En escritorio reservamos espacio lateral para las flechas.
-          Así nunca quedan encima de los corazones ni de los cards.
-          En celular no aplicamos padding porque las flechas permanecen ocultas.
-        */}
-        <div className="carrusel-body relative mt-3 md:mt-4 md:px-12">
-          {puedeDesplazarse && (
-            <>
-              <button
-                type="button"
-                aria-label="Ver publicación anterior"
-                onClick={() => moverManual("left")}
-                className="
-                  absolute left-1 top-1/2 z-20
-                  hidden h-10 w-10 -translate-y-1/2
-                  items-center justify-center
-                  rounded-full border border-yellow-300/80
-                  bg-yellow-400 text-[#111827]
-                  shadow-[0_6px_14px_rgba(15,23,42,0.28)]
-                  transition duration-150
-                  hover:scale-110 hover:bg-yellow-300
-                  active:scale-95
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-yellow-200
-                  md:flex
-                "
-              >
-                <FlechaIzquierdaIcon />
-              </button>
+        {total > 1 && (
+          <div className="tv-temporada-controles">
+            <button
+              type="button"
+              aria-label="Ver publicación anterior"
+              onClick={() => mover(-1)}
+            >
+              <Icono nombre="izquierda" tamano={20} />
+            </button>
 
-              <button
-                type="button"
-                aria-label="Ver publicación siguiente"
-                onClick={() => moverManual("right")}
-                className="
-                  absolute right-1 top-1/2 z-20
-                  hidden h-10 w-10 -translate-y-1/2
-                  items-center justify-center
-                  rounded-full border border-yellow-300/80
-                  bg-yellow-400 text-[#111827]
-                  shadow-[0_6px_14px_rgba(15,23,42,0.28)]
-                  transition duration-150
-                  hover:scale-110 hover:bg-yellow-300
-                  active:scale-95
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-yellow-200
-                  md:flex
-                "
-              >
-                <FlechaDerechaIcon />
-              </button>
-            </>
-          )}
+            <button
+              type="button"
+              aria-label="Ver publicación siguiente"
+              onClick={() => mover(1)}
+            >
+              <Icono nombre="derecha" tamano={20} />
+            </button>
 
-          <div
-            ref={viewportRef}
-            className="carrusel-viewport no-scrollbar"
-            onScroll={actualizarIndiceVisible}
-            onMouseEnter={() => setPausado(true)}
-            onMouseLeave={() => setPausado(false)}
-            onTouchStart={() => setPausado(true)}
-            onTouchEnd={pausarTemporalmente}
-          >
-            {productos.map((producto) => (
-              <div
-                key={producto.id}
-                data-carrusel-item
-                className="carrusel-item"
-              >
-                <ProductoCard
-                  producto={producto}
-                  mostrarAcciones={mostrarAcciones}
-                  onEliminado={onEliminarProducto}
+            <button
+              type="button"
+              aria-label={detenido ? "Reanudar carrusel" : "Pausar carrusel"}
+              onClick={() => setDetenido((actual) => !actual)}
+            >
+              <Icono nombre={detenido ? "reproducir" : "pausa"} tamano={20} />
+            </button>
+
+            <div className="tv-puntos" aria-hidden="true">
+              {productos.map((producto, indice) => (
+                <i
+                  key={producto.id}
+                  className={indice === indiceActivo ? "activo" : ""}
                 />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/*
-          En móvil mantenemos únicamente indicadores y desplazamiento táctil.
-          Las flechas permanecen ocultas para no tapar contenido.
-        */}
-        {productos.length > 1 && (
-          <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
-            {productos.map((producto, indice) => (
-              <button
-                key={producto.id}
-                type="button"
-                aria-label={`Ver publicación ${indice + 1}`}
-                onClick={() => {
-                  pausarTemporalmente();
-
-                  irAIndice(indice);
-                }}
-                className={
-                  indice === indiceActivo
-                    ? "h-1.5 w-5 rounded-full bg-yellow-400 transition-all"
-                    : "h-1.5 w-1.5 rounded-full bg-white/30 transition-all"
-                }
-              />
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>

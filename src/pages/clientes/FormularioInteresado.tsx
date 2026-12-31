@@ -417,8 +417,8 @@ const FormularioInteresado: React.FC<Props> = ({
 
   if (seleccionado && cargandoDetalle && !detalle) {
     return (
-      <main className="flex-1 min-w-0 p-6 grid place-items-center bg-gray-950">
-        <div className="text-gray-400 flex items-center gap-2">
+      <main className="flex-1 min-w-0 p-6 grid place-items-center bg-white">
+        <div className="text-neutral-600 flex items-center gap-2">
           <RefreshCw size={18} className="animate-spin" />
           Cargando información del cliente...
         </div>
@@ -427,13 +427,13 @@ const FormularioInteresado: React.FC<Props> = ({
   }
 
   return (
-    <main className="flex-1 min-w-0 overflow-y-auto bg-gray-950">
+    <main className="flex-1 min-w-0 overflow-y-auto bg-white">
       <div className="p-4 md:p-5 space-y-4">
         {!seleccionado ? (
           <>
-            <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
+            <div className="rounded-2xl border border-neutral-200 bg-white p-5">
               <div className="flex items-center gap-3 mb-5">
-                <div className="h-10 w-10 rounded-xl bg-yellow-400/10 text-yellow-300 grid place-items-center">
+                <div className="h-10 w-10 rounded-xl bg-[#fff6d6] text-[#7a5a00] grid place-items-center">
                   <UserRoundPlus size={20} />
                 </div>
 
@@ -441,7 +441,7 @@ const FormularioInteresado: React.FC<Props> = ({
                   <h3 className="font-bold text-lg">
                     Registrar nuevo interesado
                   </h3>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-neutral-600">
                     Esta carga manual convive con los clientes que Panambí
                     registra automáticamente desde WhatsApp.
                   </p>
@@ -465,8 +465,8 @@ const FormularioInteresado: React.FC<Props> = ({
               </button>
             </div>
 
-            <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 text-sm text-gray-400">
-              <strong className="text-white">
+            <div className="rounded-2xl border border-neutral-200 bg-white p-5 text-sm text-neutral-600">
+              <strong className="text-neutral-900">
                 Los clientes de WhatsApp aparecen solos.
               </strong>{" "}
               Seleccioná uno desde la lista de la izquierda para ver qué moto
@@ -476,8 +476,8 @@ const FormularioInteresado: React.FC<Props> = ({
           </>
         ) : (
           <>
-            <section className="rounded-2xl border border-gray-800 bg-gray-900 overflow-hidden">
-              <div className="p-4 md:p-5 border-b border-gray-800 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <section className="rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+              <div className="p-4 md:p-5 border-b border-neutral-200 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-xl md:text-2xl font-bold truncate">
@@ -489,11 +489,11 @@ const FormularioInteresado: React.FC<Props> = ({
                     />
                   </div>
 
-                  <div className="text-yellow-300 font-semibold mt-1">
+                  <div className="text-[#7a5a00] font-semibold mt-1">
                     {nombreModeloActual}
                   </div>
 
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 mt-2">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-600 mt-2">
                     <span>
                       Origen:{" "}
                       {detalle?.interesado.origen || seleccionado.origen || "—"}
@@ -526,7 +526,7 @@ const FormularioInteresado: React.FC<Props> = ({
                       ).replace(/\D/g, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-sm font-semibold inline-flex items-center gap-2"
+                      className="px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold inline-flex items-center gap-2"
                     >
                       <Phone size={16} />
                       WhatsApp
@@ -551,8 +551,8 @@ const FormularioInteresado: React.FC<Props> = ({
                       }
                       className={`px-3 py-2 rounded-lg border text-sm font-extrabold inline-flex items-center gap-2 transition-colors disabled:opacity-50 ${
                         modoAtencion === "HUMANO"
-                          ? "border-teal-400/60 bg-teal-500/15 text-teal-200 hover:bg-teal-500/25"
-                          : "border-yellow-400/60 bg-yellow-400/15 text-yellow-200 hover:bg-yellow-400/25"
+                          ? "border-teal-200 bg-teal-50 text-teal-700 hover:bg-teal-100"
+                          : "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00] hover:bg-[#fff6d6]"
                       }`}
                     >
                       {modoAtencion === "HUMANO" ? (
@@ -570,7 +570,7 @@ const FormularioInteresado: React.FC<Props> = ({
 
                   <a
                     href="#editar-datos-cliente"
-                    className="px-3 py-2 rounded-lg border border-yellow-400/40 bg-yellow-400/10 text-yellow-300 text-sm font-semibold inline-flex items-center gap-2"
+                    className="px-3 py-2 rounded-lg border border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00] text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <Edit3 size={16} />
                     Editar datos
@@ -579,14 +579,14 @@ const FormularioInteresado: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={limpiarFormulario}
-                    className="px-3 py-2 rounded-lg border border-gray-700 text-gray-300 text-sm"
+                    className="px-3 py-2 rounded-lg border border-neutral-200 text-neutral-700 text-sm"
                   >
                     Nuevo cliente
                   </button>
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-px bg-gray-800">
+              <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-px bg-neutral-100">
                 <InfoMini
                   label="Teléfono / ID"
                   value={
@@ -630,26 +630,26 @@ const FormularioInteresado: React.FC<Props> = ({
               </div>
             </section>
 
-            <section className="rounded-2xl border border-sky-500/25 bg-gradient-to-r from-sky-950/40 via-gray-900 to-gray-900 p-4 md:p-5">
+            <section className="rounded-2xl border border-sky-200 bg-gradient-to-r from-sky-50 via-white to-white p-4 md:p-5">
               <div className="flex items-start gap-3">
                 <MessageCircleMore
                   size={18}
-                  className="text-sky-300 mt-0.5 shrink-0"
+                  className="text-sky-700 mt-0.5 shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-bold text-white">
+                  <h3 className="font-bold text-neutral-900">
                     Decisión comercial registrada
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-neutral-600 mt-1">
                     Esta información se conserva en el CRM y es distinta del
                     estado técnico de los envíos automáticos.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3 mt-4">
-                    <div className="rounded-xl bg-gray-950/65 border border-gray-700/70 px-3 py-3">
-                      <span className="block text-[11px] text-slate-400">
+                    <div className="rounded-xl bg-white border border-neutral-200 px-3 py-3">
+                      <span className="block text-[11px] text-neutral-600">
                         Estado de la oportunidad
                       </span>
-                      <strong className="block mt-1 text-sm text-sky-200">
+                      <strong className="block mt-1 text-sm text-sky-800">
                         {estadoLabel(
                           (detalle?.interesado.estadoConsulta ||
                             seleccionado.estadoConsulta) === "CERRADO"
@@ -659,12 +659,12 @@ const FormularioInteresado: React.FC<Props> = ({
                         )}
                       </strong>
                     </div>
-                    <div className="rounded-xl bg-gray-950/65 border border-gray-700/70 px-3 py-3">
-                      <span className="block text-[11px] text-slate-400">
+                    <div className="rounded-xl bg-white border border-neutral-200 px-3 py-3">
+                      <span className="block text-[11px] text-neutral-600">
                         Seguimiento CRM
                       </span>
                       <strong
-                        className={`block mt-1 text-sm ${detalle?.interesado.requiereSeguimiento ? "text-emerald-300" : "text-slate-300"}`}
+                        className={`block mt-1 text-sm ${detalle?.interesado.requiereSeguimiento ? "text-emerald-700" : "text-neutral-700"}`}
                       >
                         {detalle?.interesado.requiereSeguimiento
                           ? "Habilitado"
@@ -674,11 +674,11 @@ const FormularioInteresado: React.FC<Props> = ({
                   </div>
                   {(detalle?.interesado.motivoSeguimiento ||
                     seleccionado.motivoSeguimiento) && (
-                    <div className="mt-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-3 py-3">
-                      <span className="block text-[11px] text-amber-200">
+                    <div className="mt-3 rounded-xl border border-[#ecd58a] bg-[#fff6d6] px-3 py-3">
+                      <span className="block text-[11px] text-[#7a5a00]">
                         Motivo / decisión guardada
                       </span>
-                      <strong className="block mt-1 text-sm font-semibold text-white break-words">
+                      <strong className="block mt-1 text-sm font-semibold text-neutral-900 break-words">
                         {(
                           detalle?.interesado.motivoSeguimiento ||
                           seleccionado.motivoSeguimiento ||
@@ -689,7 +689,7 @@ const FormularioInteresado: React.FC<Props> = ({
                   )}
                   {(detalle?.interesado.estadoConsulta ||
                     seleccionado.estadoConsulta) === "CERRADO" && (
-                    <div className="mt-3 text-xs text-rose-200/90">
+                    <div className="mt-3 text-xs text-rose-700">
                       Oportunidad cerrada. No debe reactivarse un seguimiento
                       automático por una negativa del cliente.
                     </div>
@@ -703,10 +703,10 @@ const FormularioInteresado: React.FC<Props> = ({
               <div
                 className={`rounded-xl border px-4 py-3 flex gap-3 items-start text-sm ${
                   modoAtencion === "HUMANO"
-                    ? "bg-yellow-500/10 border-yellow-400/35 text-yellow-200"
+                    ? "bg-[#fff6d6] border-[#ecd58a] text-[#7a5a00]"
                     : modoAtencion === "IA"
-                      ? "bg-sky-500/10 border-sky-400/25 text-sky-200"
-                      : "bg-red-500/10 border-red-400/30 text-red-200"
+                      ? "bg-sky-50 border-sky-200 text-sky-800"
+                      : "bg-red-50 border-red-200 text-red-800"
                 }`}
               >
                 {modoAtencion === "HUMANO" ? (
@@ -733,13 +733,13 @@ const FormularioInteresado: React.FC<Props> = ({
               </div>
             )}
 
-            <section className="rounded-2xl border border-yellow-400/25 bg-yellow-400/[0.04] p-4 md:p-5">
+            <section className="rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-4 md:p-5">
               <div className="flex items-center gap-2 mb-4">
-                <CalendarClock size={18} className="text-yellow-300" />
+                <CalendarClock size={18} className="text-[#7a5a00]" />
 
                 <div>
                   <h3 className="font-bold">Próximo seguimiento</h3>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-neutral-600">
                     Programá cuándo volver a contactar al cliente y dejá una
                     nota para el vendedor.
                   </p>
@@ -748,7 +748,7 @@ const FormularioInteresado: React.FC<Props> = ({
 
               <div className="grid md:grid-cols-2 gap-3">
                 <label className="space-y-1">
-                  <span className="text-xs text-gray-400">Fecha y hora</span>
+                  <span className="text-xs text-neutral-600">Fecha y hora</span>
 
                   <input
                     type="datetime-local"
@@ -756,12 +756,12 @@ const FormularioInteresado: React.FC<Props> = ({
                     onChange={(event) =>
                       setFechaSeguimiento(event.target.value)
                     }
-                    className="w-full h-10 rounded-lg bg-gray-950 border border-gray-700 px-3 text-sm focus:outline-none focus:border-yellow-400"
+                    className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
                   />
                 </label>
 
                 <label className="space-y-1">
-                  <span className="text-xs text-gray-400">Motivo</span>
+                  <span className="text-xs text-neutral-600">Motivo</span>
 
                   <input
                     value={motivoSeguimiento}
@@ -769,12 +769,12 @@ const FormularioInteresado: React.FC<Props> = ({
                       setMotivoSeguimiento(event.target.value)
                     }
                     placeholder="Ej.: Volver a consultar si consiguió garante"
-                    className="w-full h-10 rounded-lg bg-gray-950 border border-gray-700 px-3 text-sm focus:outline-none focus:border-yellow-400"
+                    className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
                   />
                 </label>
 
                 <label className="md:col-span-2 space-y-1">
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-neutral-600">
                     Nota de seguimiento
                   </span>
 
@@ -785,20 +785,20 @@ const FormularioInteresado: React.FC<Props> = ({
                       setComentarioSeguimiento(event.target.value)
                     }
                     placeholder="Ej.: Hablé con el cliente. Me pidió que lo contacte el jueves por la tarde."
-                    className="w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-sm focus:outline-none focus:border-yellow-400"
+                    className="w-full rounded-lg bg-white border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-neutral-900"
                   />
                 </label>
               </div>
 
               <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-sm text-gray-300">
+                <label className="inline-flex items-center gap-2 text-sm text-neutral-700">
                   <input
                     type="checkbox"
                     checked={requiereSeguimiento}
                     onChange={(event) =>
                       setRequiereSeguimiento(event.target.checked)
                     }
-                    className="accent-yellow-400"
+                    className="accent-neutral-900"
                   />
                   Mantener pendiente de seguimiento
                 </label>
@@ -816,9 +816,9 @@ const FormularioInteresado: React.FC<Props> = ({
             </section>
 
             <div className="grid 2xl:grid-cols-2 gap-4">
-              <section className="rounded-2xl border border-gray-800 bg-gray-900 p-4">
+              <section className="rounded-2xl border border-neutral-200 bg-white p-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <ClipboardList size={18} className="text-sky-300" />
+                  <ClipboardList size={18} className="text-sky-700" />
                   <h3 className="font-bold">Modelos consultados</h3>
                 </div>
 
@@ -827,43 +827,43 @@ const FormularioInteresado: React.FC<Props> = ({
                     {detalle.consultasMoto.map((consulta) => (
                       <div
                         key={consulta.id}
-                        className="rounded-xl border border-gray-800 bg-gray-950/70 p-3"
+                        className="rounded-xl border border-neutral-200 bg-white p-3"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <div className="font-bold text-yellow-300">
+                            <div className="font-bold text-[#7a5a00]">
                               {[consulta.marca, consulta.modelo]
                                 .filter(Boolean)
                                 .join(" ") || "Modelo no definido"}
                             </div>
 
                             {consulta.codigoReferencia && (
-                              <div className="text-[11px] text-gray-500 mt-0.5">
+                              <div className="text-[11px] text-neutral-600 mt-0.5">
                                 Ref. {consulta.codigoReferencia}
                               </div>
                             )}
                           </div>
 
-                          <span className="text-[10px] px-2 py-1 rounded-full border border-gray-700 text-gray-400">
+                          <span className="text-[10px] px-2 py-1 rounded-full border border-neutral-200 text-neutral-600">
                             {estadoLabel(consulta.estadoConsulta)}
                           </span>
                         </div>
 
-                        <div className="text-xs text-gray-500 mt-2">
+                        <div className="text-xs text-neutral-600 mt-2">
                           {consulta.tipoConsulta?.replaceAll("_", " ") ||
                             "Consulta"}{" "}
                           · {fechaHoraServidor(consulta.fechaUltimaConsulta)}
                         </div>
 
                         {consulta.ultimoMensajeCliente && (
-                          <div className="mt-2 text-sm text-gray-300">
-                            <span className="text-gray-500">Cliente:</span>{" "}
+                          <div className="mt-2 text-sm text-neutral-700">
+                            <span className="text-neutral-600">Cliente:</span>{" "}
                             {consulta.ultimoMensajeCliente}
                           </div>
                         )}
 
                         {consulta.ultimaRespuesta && (
-                          <div className="mt-1 text-sm text-gray-500">
+                          <div className="mt-1 text-sm text-neutral-600">
                             <span>Panambí:</span> {consulta.ultimaRespuesta}
                           </div>
                         )}
@@ -875,9 +875,9 @@ const FormularioInteresado: React.FC<Props> = ({
                 )}
               </section>
 
-              <section className="rounded-2xl border border-gray-800 bg-gray-900 p-4">
+              <section className="rounded-2xl border border-neutral-200 bg-white p-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <MessageCircleMore size={18} className="text-emerald-300" />
+                  <MessageCircleMore size={18} className="text-emerald-700" />
                   <h3 className="font-bold">Última conversación</h3>
                 </div>
 
@@ -897,8 +897,8 @@ const FormularioInteresado: React.FC<Props> = ({
                           <div
                             className={`max-w-[90%] rounded-xl px-3 py-2 text-sm ${
                               esCliente
-                                ? "bg-emerald-900/60 border border-emerald-700/40 text-gray-100"
-                                : "bg-gray-950 border border-gray-800 text-gray-300"
+                                ? "bg-emerald-50 border border-emerald-200 text-neutral-900"
+                                : "bg-white border border-neutral-200 text-neutral-700"
                             }`}
                           >
                             <div className="text-[10px] uppercase tracking-wide opacity-60 mb-1">
@@ -923,9 +923,9 @@ const FormularioInteresado: React.FC<Props> = ({
               </section>
             </div>
 
-            <section className="rounded-2xl border border-gray-800 bg-gray-900 p-4">
+            <section className="rounded-2xl border border-neutral-200 bg-white p-4">
               <div className="flex items-center gap-2 mb-4">
-                <Clock3 size={18} className="text-yellow-300" />
+                <Clock3 size={18} className="text-[#7a5a00]" />
                 <h3 className="font-bold">Historial de seguimiento</h3>
               </div>
 
@@ -936,11 +936,11 @@ const FormularioInteresado: React.FC<Props> = ({
                       <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-yellow-400 shrink-0" />
 
                       <div>
-                        <p className="text-sm text-gray-300">
+                        <p className="text-sm text-neutral-700">
                           {item.comentario}
                         </p>
 
-                        <div className="text-xs text-gray-500 mt-1">
+                        <div className="text-xs text-neutral-600 mt-1">
                           {fechaHoraServidor(item.fecha)}
                           {item.usuario ? ` · ${item.usuario}` : ""}
                         </div>
@@ -955,13 +955,13 @@ const FormularioInteresado: React.FC<Props> = ({
 
             <section
               id="editar-datos-cliente"
-              className="rounded-2xl border border-gray-800 bg-gray-900 p-4 scroll-mt-4"
+              className="rounded-2xl border border-neutral-200 bg-white p-4 scroll-mt-4"
             >
               <details open>
                 <summary className="cursor-pointer list-none flex items-center gap-2 font-bold">
-                  <Edit3 size={17} className="text-gray-400" />
+                  <Edit3 size={17} className="text-neutral-600" />
                   Editar datos del cliente
-                  <span className="text-xs font-normal text-gray-500">
+                  <span className="text-xs font-normal text-neutral-600">
                     (opcional)
                   </span>
                 </summary>
@@ -977,7 +977,7 @@ const FormularioInteresado: React.FC<Props> = ({
                     type="button"
                     onClick={guardarInteresado}
                     disabled={guardando}
-                    className="mt-4 w-full h-11 rounded-lg border border-yellow-400/40 bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 font-bold disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                    className="mt-4 w-full h-11 rounded-lg border border-[#ecd58a] bg-[#fff6d6] hover:bg-[#fff6d6] text-[#7a5a00] font-bold disabled:opacity-50 inline-flex items-center justify-center gap-2"
                   >
                     <Save size={17} />
                     Actualizar datos
@@ -1072,7 +1072,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
       }
     />
 
-    <div className="sm:col-span-2 flex flex-wrap items-center gap-4 rounded-xl border border-gray-800 bg-gray-950/50 p-3">
+    <div className="sm:col-span-2 flex flex-wrap items-center gap-4 rounded-xl border border-neutral-200 bg-white p-3">
       <label className="inline-flex items-center gap-2 text-sm">
         <input
           type="checkbox"
@@ -1086,14 +1086,14 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
                 : 0,
             }))
           }
-          className="accent-yellow-400"
+          className="accent-neutral-900"
         />
         Aporta IPS
       </label>
 
       {form.aportaIPS && (
         <label className="inline-flex items-center gap-2 text-sm">
-          <span className="text-gray-400">Aportes:</span>
+          <span className="text-neutral-600">Aportes:</span>
 
           <input
             type="number"
@@ -1105,13 +1105,13 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
                 cantidadAportes: Number(event.target.value) || 0,
               }))
             }
-            className="w-24 h-9 rounded bg-gray-900 border border-gray-700 px-2"
+            className="w-24 h-9 rounded bg-white border border-neutral-200 px-2"
           />
         </label>
       )}
 
       <label className="inline-flex items-center gap-2 text-sm ml-auto">
-        <span className="text-gray-400">Registro activo</span>
+        <span className="text-neutral-600">Registro activo</span>
 
         <input
           type="checkbox"
@@ -1122,13 +1122,13 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
               estado: event.target.checked ? "Activo" : "Inactivo",
             }))
           }
-          className="accent-yellow-400"
+          className="accent-neutral-900"
         />
       </label>
     </div>
 
     <div className="sm:col-span-2">
-      <label className="text-xs text-gray-400">Archivo de conversación</label>
+      <label className="text-xs text-neutral-600">Archivo de conversación</label>
 
       <input
         ref={fileInputRef}
@@ -1140,7 +1140,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
             archivoConversacion: event.target.files?.[0] || null,
           }))
         }
-        className="mt-1 block w-full text-sm text-gray-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-yellow-50 file:text-yellow-800 file:font-semibold"
+        className="mt-1 block w-full text-sm text-neutral-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-yellow-50 file:text-yellow-800 file:font-semibold"
       />
 
       {form.archivoUrl && (
@@ -1148,7 +1148,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
           href={form.archivoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1 text-sm text-yellow-300"
+          className="mt-2 inline-flex items-center gap-1 text-sm text-[#7a5a00]"
         >
           Ver archivo existente
           <ExternalLink size={13} />
@@ -1157,7 +1157,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
     </div>
 
     <label className="sm:col-span-2 space-y-1">
-      <span className="text-xs text-gray-400">Descripción</span>
+      <span className="text-xs text-neutral-600">Descripción</span>
 
       <textarea
         rows={3}
@@ -1168,7 +1168,7 @@ const FormularioDatos: React.FC<FormularioDatosProps> = ({
             descripcion: event.target.value,
           }))
         }
-        className="w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-sm focus:outline-none focus:border-yellow-400"
+        className="w-full rounded-lg bg-white border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-neutral-900"
       />
     </label>
   </div>
@@ -1188,13 +1188,13 @@ const Campo: React.FC<CampoProps> = ({
   onChange,
 }) => (
   <label className="space-y-1">
-    <span className="text-xs text-gray-400">{label}</span>
+    <span className="text-xs text-neutral-600">{label}</span>
 
     <input
       type={type}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full h-10 rounded-lg bg-gray-950 border border-gray-700 px-3 text-sm focus:outline-none focus:border-yellow-400"
+      className="w-full h-10 rounded-lg bg-white border border-neutral-300 px-3 text-sm focus:outline-none focus:border-neutral-900"
     />
   </label>
 );
@@ -1203,8 +1203,8 @@ const InfoMini: React.FC<{
   label: string;
   value: string;
 }> = ({ label, value }) => (
-  <div className="bg-gray-900 p-3">
-    <div className="text-[10px] uppercase tracking-wide text-gray-500">
+  <div className="bg-white p-3">
+    <div className="text-[10px] uppercase tracking-wide text-neutral-600">
       {label}
     </div>
     <div className="text-sm font-semibold mt-1 break-words">{value}</div>
@@ -1226,12 +1226,12 @@ const EstadoBadge: React.FC<{
 
   const clase =
     interesado.estadoConsulta === "CERRADO"
-      ? "border-rose-400/40 bg-rose-400/10 text-rose-200"
+      ? "border-rose-200 bg-rose-50 text-rose-700"
       : esSinRespuesta
-        ? "border-red-400/40 bg-red-400/10 text-red-300"
+        ? "border-red-200 bg-red-50 text-red-700"
         : interesado.seguimientoVencido
-          ? "border-orange-400/40 bg-orange-400/10 text-orange-300"
-          : "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
+          ? "border-orange-200 bg-orange-50 text-orange-700"
+          : "border-emerald-200 bg-emerald-50 text-emerald-700";
 
   return (
     <span
@@ -1245,7 +1245,7 @@ const EstadoBadge: React.FC<{
 const Vacio: React.FC<{
   texto: string;
 }> = ({ texto }) => (
-  <div className="py-8 text-center text-sm text-gray-500">{texto}</div>
+  <div className="py-8 text-center text-sm text-neutral-600">{texto}</div>
 );
 
 export default FormularioInteresado;

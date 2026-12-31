@@ -284,14 +284,14 @@ const GestionPrecios: React.FC = () => {
       {/* HEADER */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-bold text-yellow-400">
+          <h1 className="text-2xl font-bold text-neutral-900">
             Gestión de Precios
           </h1>
 
           <button
             onClick={() => navigate("/clientes/dashboard")}
             className="flex items-center gap-2 px-4 py-2 rounded-full
-              border border-yellow-400 text-yellow-400
+              border border-neutral-300 text-[#7a5a00]
               hover:bg-yellow-400 hover:text-black transition"
           >
             <ArrowBackIcon fontSize="small" />
@@ -301,7 +301,7 @@ const GestionPrecios: React.FC = () => {
 
         {/* SELECT MARCAS */}
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-          <label className="text-sm text-gray-300 font-medium">Marcas</label>
+          <label className="text-sm text-neutral-700 font-medium">Marcas</label>
 
           <select
             value={marcaSeleccionada}
@@ -309,15 +309,15 @@ const GestionPrecios: React.FC = () => {
             className={`
               w-full sm:w-72 px-4 py-2 rounded-lg font-medium
               transition-all duration-200
-              focus:outline-none focus:ring-2 focus:ring-yellow-400
+              focus:outline-none focus:ring-2 focus:ring-neutral-900
               ${
                 marcaSeleccionada === "ALL"
-                  ? "bg-gray-900 text-gray-300 border border-gray-600"
-                  : "bg-yellow-100 text-gray-900 border border-yellow-400"
+                  ? "bg-white text-neutral-700 border border-neutral-200"
+                  : "bg-yellow-100 text-neutral-900 border border-neutral-300"
               }
             `}
           >
-            <option value="ALL" className="bg-gray-900 text-white">
+            <option value="ALL" className="bg-white text-neutral-900">
               Todas las marcas
             </option>
 
@@ -325,7 +325,7 @@ const GestionPrecios: React.FC = () => {
               <option
                 key={m.id}
                 value={m.nombre}
-                className="bg-gray-900 text-white"
+                className="bg-white text-neutral-900"
               >
                 {m.nombre}
               </option>
@@ -333,7 +333,7 @@ const GestionPrecios: React.FC = () => {
           </select>
 
           {marcaSeleccionada !== "ALL" && (
-            <span className="text-xs text-yellow-300 mt-1">
+            <span className="text-xs text-[#7a5a00] mt-1">
               Marca seleccionada para la carga de precios
             </span>
           )}
@@ -342,7 +342,7 @@ const GestionPrecios: React.FC = () => {
 
       {/* CONTENIDO */}
       {loading ? (
-        <div className="text-gray-400">Cargando…</div>
+        <div className="text-neutral-600">Cargando…</div>
       ) : (
         modelosFiltrados.map((m) => {
           const data = precios[m.id];
@@ -351,9 +351,9 @@ const GestionPrecios: React.FC = () => {
           return (
             <div
               key={m.id}
-              className="mb-6 border border-gray-300/40 rounded-2xl p-5 bg-black/20"
+              className="mb-6 border border-neutral-200 rounded-2xl p-3 sm:p-5 bg-white"
             >
-              <div className="text-gray-200 font-semibold mb-3">
+              <div className="text-neutral-800 font-semibold mb-3">
                 {m.marca} – {m.nombreModelo} ({m.codigoReferencia})
               </div>
 

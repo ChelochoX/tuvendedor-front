@@ -143,7 +143,7 @@ const VitrinaMedia: React.FC<VitrinaMediaProps> = ({
   if (!url && !thumb) {
     return (
       <div
-        className={`${className} flex items-center justify-center bg-[#020617] text-xs font-bold text-white/50`}
+        className={`${className} flex items-center justify-center bg-white text-xs font-bold text-neutral-500`}
       >
         Sin imagen
       </div>
@@ -154,7 +154,7 @@ const VitrinaMedia: React.FC<VitrinaMediaProps> = ({
     const videoSrc = url || thumb;
 
     return (
-      <div className={`relative overflow-hidden bg-black ${className}`}>
+      <div className={`relative overflow-hidden bg-white ${className}`}>
         {poster && !controls ? (
           <img
             src={poster}
@@ -188,7 +188,7 @@ const VitrinaMedia: React.FC<VitrinaMediaProps> = ({
 
         {showPlayIcon && !controls && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-yellow-400/80 bg-black/70 pl-0.5 text-base font-black text-yellow-300 shadow-xl">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#ecd58a] bg-white pl-0.5 text-base font-black text-neutral-900 shadow-sm">
               ▶
             </span>
           </div>

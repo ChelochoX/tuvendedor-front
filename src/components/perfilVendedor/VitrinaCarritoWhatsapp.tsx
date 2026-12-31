@@ -162,9 +162,9 @@ const abrirWhatsapp = (
       icon: "info",
       title: "WhatsApp no disponible",
       text: "El vendedor todavía no configuró un número de WhatsApp.",
-      confirmButtonColor: "#facc15",
-      background: "#111827",
-      color: "#ffffff",
+      confirmButtonColor: "#ffd02b",
+      background: "#ffffff",
+      color: "#1b1b1b",
     });
     return;
   }
@@ -304,9 +304,9 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
         icon: "warning",
         title: "Falta la dirección",
         text: "Escribí la dirección o referencia de entrega para enviar el pedido.",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#ffffff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
       return;
     }
@@ -321,9 +321,9 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
         icon: "info",
         title: "Ubicación no disponible",
         text: "Tu navegador no permite obtener ubicación. Escribí tu dirección manualmente.",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#ffffff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
       return;
     }
@@ -347,9 +347,9 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
           icon: "info",
           title: "No pudimos obtener tu ubicación",
           text: "Puede ser que hayas rechazado el permiso. Podés escribir tu dirección manualmente.",
-          confirmButtonColor: "#facc15",
-          background: "#111827",
-          color: "#ffffff",
+          confirmButtonColor: "#ffd02b",
+          background: "#ffffff",
+          color: "#1b1b1b",
         });
       },
       {
@@ -367,7 +367,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
       <style>{`
         .vitrina-carrito-scroll {
           scrollbar-width: thin;
-          scrollbar-color: #facc15 #111827;
+          scrollbar-color: #c9c9c9 transparent;
         }
 
         .vitrina-carrito-scroll::-webkit-scrollbar {
@@ -375,32 +375,32 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
         }
 
         .vitrina-carrito-scroll::-webkit-scrollbar-track {
-          background: #111827;
+          background: transparent;
           border-radius: 999px;
         }
 
         .vitrina-carrito-scroll::-webkit-scrollbar-thumb {
-          background: linear-gradient(180deg, #facc15 0%, #22c55e 100%);
+          background: #c9c9c9;
           border-radius: 999px;
-          border: 2px solid #111827;
+          border: 2px solid #ffffff;
         }
 
         .vitrina-carrito-scroll::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(180deg, #fde047 0%, #16a34a 100%);
+          background: #9a9a9a;
         }
 
         .vitrina-carrito-scroll::-webkit-scrollbar-corner {
-          background: #111827;
+          background: transparent;
         }
       `}</style>
 
       <button
         type="button"
         onClick={() => setAbierto(true)}
-        className="fixed bottom-3 left-1/2 z-[9990] flex w-[calc(100%-24px)] max-w-[820px] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-yellow-400/60 bg-[#0f1722]/95 px-3 py-2.5 text-white shadow-2xl shadow-black/50 backdrop-blur-md transition hover:border-yellow-300 sm:bottom-5 sm:px-4 sm:py-3"
+        className="fixed bottom-3 left-1/2 z-[9990] flex w-[calc(100%-24px)] max-w-[820px] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-[#ecd58a] bg-white px-3 py-2.5 text-neutral-900 shadow-2xl shadow-black/10 backdrop-blur-md transition hover:border-neutral-400 sm:bottom-5 sm:px-4 sm:py-3"
       >
         <span className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-black shadow-lg shadow-yellow-500/20">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-black shadow-sm shadow-black/10">
             <svg
               viewBox="0 0 24 24"
               className="h-6 w-6"
@@ -422,20 +422,20 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
               Pedido · {totalItems} producto{totalItems === 1 ? "" : "s"}
             </span>
 
-            <span className="block text-xs font-bold text-yellow-300">
+            <span className="block text-xs font-bold text-[#7a5a00]">
               {totalTexto}
             </span>
           </span>
         </span>
 
         {feedbackAgregado ? (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-green-400/40 bg-green-500/15 px-3 py-2 text-xs font-black text-green-300 shadow-lg shadow-green-950/30">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-700 shadow-sm shadow-black/10">
             <span className="hidden sm:inline">{feedbackAgregado}</span>
             <span className="sm:hidden">Agregado</span>
             <span aria-hidden="true">✓</span>
           </span>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-green-500 px-3 py-2 text-xs font-black text-white shadow-lg shadow-green-950/30 transition hover:bg-green-400">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#166a3c] px-3 py-2 text-xs font-black text-white shadow-sm shadow-black/10 transition hover:bg-[#0f5530]">
             Ver pedido
           </span>
         )}
@@ -443,10 +443,10 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
 
       {abierto && (
         <div className="fixed inset-0 z-[10000] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center">
-          <div className="w-full max-w-lg overflow-hidden rounded-[28px] border border-white/10 bg-[#101722] text-white shadow-2xl shadow-black/60">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+          <div className="w-full max-w-lg overflow-hidden rounded-[28px] border border-neutral-200 bg-white text-neutral-900 shadow-sm shadow-black/10">
+            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-300">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#7a5a00]">
                   Pedido por WhatsApp
                 </p>
                 <h3 className="mt-1 text-xl font-black">Tu pedido</h3>
@@ -455,7 +455,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
               <button
                 type="button"
                 onClick={() => setAbierto(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-yellow-300 transition hover:bg-yellow-400 hover:text-black"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-[#fafafa] text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
               >
                 <X size={20} />
               </button>
@@ -474,10 +474,10 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                   return (
                     <div
                       key={item.publicacion.id}
-                      className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                      className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-4"
                     >
                       <div className="flex gap-4">
-                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-black sm:h-24 sm:w-24">
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white sm:h-24 sm:w-24">
                           {item.publicacion.thumbUrl ||
                           item.publicacion.imagenPrincipal ? (
                             <img
@@ -489,7 +489,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                               className="h-full w-full object-cover"
                             />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-xs text-gray-500">
+                            <div className="flex h-full w-full items-center justify-center text-xs text-neutral-600">
                               Sin foto
                             </div>
                           )}
@@ -502,14 +502,14 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                                 {item.publicacion.titulo}
                               </p>
 
-                              <p className="mt-1 text-lg font-extrabold text-yellow-300 sm:text-xl">
+                              <p className="mt-1 text-lg font-extrabold text-neutral-900 sm:text-xl">
                                 {formatearPrecio(
                                   item.publicacion.precio,
                                   item.publicacion.moneda,
                                 )}
                               </p>
 
-                              <p className="mt-1 text-xs font-medium text-gray-400">
+                              <p className="mt-1 text-xs font-medium text-neutral-600">
                                 Precio base x cantidad solicitada
                               </p>
                             </div>
@@ -517,19 +517,19 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                             <button
                               type="button"
                               onClick={() => onEliminar(item.publicacion.id)}
-                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-300 transition hover:bg-red-500 hover:text-white"
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700 transition hover:bg-red-500 hover:text-white"
                             >
                               <Trash2 size={15} />
                             </button>
                           </div>
 
-                          <div className="mt-3 rounded-2xl border border-white/10 bg-black/20 p-3">
+                          <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-3">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[11px] font-black uppercase tracking-wide text-gray-400">
+                              <span className="text-[11px] font-black uppercase tracking-wide text-neutral-600">
                                 Cantidad
                               </span>
 
-                              <span className="text-sm font-extrabold text-yellow-300">
+                              <span className="text-sm font-extrabold text-[#7a5a00]">
                                 Subtotal: {subtotalTexto}
                               </span>
                             </div>
@@ -538,7 +538,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                               <button
                                 type="button"
                                 onClick={() => onDisminuir(item.publicacion.id)}
-                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-yellow-400 hover:text-black"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 transition hover:bg-yellow-400 hover:text-black"
                               >
                                 <Minus size={15} />
                               </button>
@@ -564,7 +564,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                                     valor,
                                   );
                                 }}
-                                className="h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.06] px-3 text-center text-sm font-black text-white outline-none transition focus:border-yellow-400"
+                                className="h-10 min-w-0 flex-1 rounded-xl border border-neutral-200 bg-[#fafafa] px-3 text-center text-sm font-black text-neutral-900 outline-none transition focus:border-neutral-900"
                               />
 
                               <button
@@ -572,13 +572,13 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                                 onClick={() =>
                                   onIncrementar(item.publicacion.id)
                                 }
-                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-yellow-400 hover:text-black"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 transition hover:bg-yellow-400 hover:text-black"
                               >
                                 <Plus size={15} />
                               </button>
                             </div>
 
-                            <div className="mt-2 grid grid-cols-4 gap-1.5">
+                            <div className="mt-2 grid grid-cols-2 gap-1.5 min-[400px]:grid-cols-4">
                               {CANTIDADES_RAPIDAS.map((cantidad) => (
                                 <button
                                   key={cantidad}
@@ -589,10 +589,10 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                                       cantidad,
                                     )
                                   }
-                                  className={`rounded-xl px-2 py-2 text-[11px] font-black transition ${
+                                  className={`rounded-xl px-0 py-2 text-[11px] font-black tracking-tighter transition ${
                                     item.cantidad === cantidad
                                       ? "bg-yellow-400 text-black"
-                                      : "bg-white/[0.07] text-gray-300 hover:bg-white/[0.12] hover:text-white"
+                                      : "bg-[#fafafa] text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
                                   }`}
                                 >
                                   {formatearCantidad(cantidad)}
@@ -607,22 +607,22 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                 })}
               </div>
 
-              <div className="mt-5 rounded-2xl border border-yellow-400/25 bg-yellow-400/[0.07] p-4">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-300">
+              <div className="mt-5 rounded-2xl border border-[#ecd58a] bg-[#fff6d6] p-4">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#7a5a00]">
                   Total estimado
                 </p>
 
                 <p className="mt-1 text-3xl font-black">{totalTexto}</p>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2">
+              <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl border border-neutral-200 bg-[#fafafa] p-2">
                 <button
                   type="button"
                   onClick={() => setModoEntrega("retiro")}
                   className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-black transition ${
                     modoEntrega === "retiro"
                       ? "bg-yellow-400 text-black"
-                      : "text-gray-300 hover:bg-white/[0.08]"
+                      : "text-neutral-700 hover:bg-neutral-100"
                   }`}
                 >
                   <Store size={16} />
@@ -634,8 +634,8 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                   onClick={() => setModoEntrega("delivery")}
                   className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-black transition ${
                     modoEntrega === "delivery"
-                      ? "bg-green-500 text-white"
-                      : "text-gray-300 hover:bg-white/[0.08]"
+                      ? "bg-[#166a3c] text-white"
+                      : "text-neutral-700 hover:bg-neutral-100"
                   }`}
                 >
                   <span className="text-base leading-none">🛵</span>
@@ -644,8 +644,8 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
               </div>
 
               {modoEntrega === "delivery" && (
-                <div className="mt-4 rounded-2xl border border-green-400/20 bg-green-500/10 p-4">
-                  <p className="text-sm font-black text-white">
+                <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                  <p className="text-sm font-black text-neutral-900">
                     ¿Dónde querés recibir el pedido?
                   </p>
 
@@ -653,7 +653,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                     type="button"
                     onClick={enviarPedidoDeliveryConUbicacion}
                     disabled={obteniendoUbicacion}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-green-500 px-4 py-3 text-sm font-black text-white transition hover:bg-green-400 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#166a3c] px-4 py-3 text-sm font-black text-white transition hover:bg-[#0f5530] disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <Navigation size={17} />
                     {obteniendoUbicacion
@@ -666,7 +666,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                     onChange={(event) => setDireccionManual(event.target.value)}
                     rows={3}
                     placeholder="O escribí tu dirección / referencia de entrega..."
-                    className="mt-3 w-full resize-none rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-yellow-400"
+                    className="mt-3 w-full resize-none rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900"
                   />
 
                   <button
@@ -697,7 +697,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
                   setAbierto(false);
                   onVaciar();
                 }}
-                className="mt-3 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs font-black text-gray-300 transition hover:bg-red-500/15 hover:text-red-200"
+                className="mt-3 w-full rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-xs font-black text-neutral-700 transition hover:bg-red-50 hover:text-red-800"
               >
                 Vaciar pedido
               </button>

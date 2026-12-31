@@ -80,7 +80,7 @@ const HerramientasPremiumVitrina: React.FC<Props> = ({
       title: "Falta el slug",
       text: "Primero guardá el slug público de tu vitrina.",
       icon: "warning",
-      confirmButtonColor: "#facc15",
+      confirmButtonColor: "#ffd02b",
     });
 
     return false;
@@ -103,14 +103,14 @@ const HerramientasPremiumVitrina: React.FC<Props> = ({
         title: titulo,
         text: mensaje,
         icon: "success",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } catch {
       Swal.fire({
         title: "No se pudo copiar automáticamente",
         text: texto,
         icon: "info",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     }
   };
@@ -172,7 +172,7 @@ const HerramientasPremiumVitrina: React.FC<Props> = ({
         title: "No se pudieron cargar las publicaciones",
         text: "Intentá nuevamente en unos segundos.",
         icon: "error",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
     } finally {
       setCargandoPublicaciones(false);
@@ -306,7 +306,7 @@ Quedo atento/a a cualquier consulta.`,
         title: "Seleccioná una publicación",
         text: "Primero elegí qué producto querés compartir.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
 
       return;
@@ -378,7 +378,7 @@ Quedo atento/a a cualquier consulta.`,
         title: "Seleccioná una publicación",
         text: "Primero elegí qué producto querés compartir.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
       });
       return;
     }
@@ -392,19 +392,19 @@ Quedo atento/a a cualquier consulta.`,
 
   return (
     <>
-      <section className="rounded-3xl border border-yellow-400/20 bg-gradient-to-br from-yellow-400/10 via-white/[0.03] to-black/20 p-5 shadow-xl">
+      <section className="rounded-3xl border border-[#ecd58a] bg-gradient-to-br from-[#fff6d6] via-transparent to-transparent p-5 shadow-sm">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-yellow-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-3 py-1 text-xs font-black uppercase tracking-wide text-[#7a5a00]">
               <Gem size={14} />
               Herramientas premium
             </div>
 
-            <h2 className="mt-3 text-2xl font-black text-white">
+            <h2 className="mt-3 text-2xl font-black text-neutral-900">
               Gestioná tu catálogo profesional
             </h2>
 
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-400">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">
               Cargá productos, compartí tu vitrina, generá campañas por
               publicación y controlá cómo ven tus clientes tu catálogo.
             </p>
@@ -413,7 +413,7 @@ Quedo atento/a a cualquier consulta.`,
           <button
             type="button"
             onClick={abrirPerfilPublico}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3 text-sm font-black text-black shadow-lg transition hover:-translate-y-0.5 hover:bg-yellow-300"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3 text-sm font-black text-black shadow-sm transition hover:-translate-y-0.5 hover:bg-yellow-300"
           >
             <ExternalLink size={17} />
             Ver perfil público
@@ -424,7 +424,7 @@ Quedo atento/a a cualquier consulta.`,
           <button
             type="button"
             onClick={() => setModalPublicacionAbierto(true)}
-            className="group rounded-3xl border border-yellow-400/30 bg-yellow-400 px-4 py-5 text-left text-black shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300"
+            className="group rounded-3xl border border-[#ecd58a] bg-yellow-400 px-4 py-5 text-left text-black shadow-sm transition hover:-translate-y-1 hover:bg-yellow-300"
           >
             <PlusCircle size={25} />
             <h3 className="mt-3 font-black">Agregar producto</h3>
@@ -442,11 +442,11 @@ Quedo atento/a a cualquier consulta.`,
                 "Ahora podés compartir tu vitrina completa.",
               )
             }
-            className="group rounded-3xl border border-white/10 bg-black/25 px-4 py-5 text-left text-white transition hover:-translate-y-1 hover:border-yellow-400/50 hover:bg-yellow-400/10"
+            className="group rounded-3xl border border-neutral-200 bg-white px-4 py-5 text-left text-neutral-900 transition hover:-translate-y-1 hover:border-neutral-400 hover:bg-[#fff6d6]"
           >
-            <Share2 className="text-yellow-300" size={25} />
+            <Share2 className="text-[#7a5a00]" size={25} />
             <h3 className="mt-3 font-black">Compartir vitrina</h3>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-neutral-600">
               Copiá un mensaje simple con tu catálogo completo.
             </p>
           </button>
@@ -454,11 +454,11 @@ Quedo atento/a a cualquier consulta.`,
           <button
             type="button"
             onClick={abrirCampania}
-            className="group rounded-3xl border border-green-400/20 bg-green-500/10 px-4 py-5 text-left text-white transition hover:-translate-y-1 hover:bg-green-500/20"
+            className="group rounded-3xl border border-emerald-200 bg-emerald-50 px-4 py-5 text-left text-neutral-900 transition hover:-translate-y-1 hover:bg-emerald-50"
           >
-            <MessageCircle className="text-green-300" size={25} />
+            <MessageCircle className="text-emerald-700" size={25} />
             <h3 className="mt-3 font-black">Crear campaña WhatsApp</h3>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-neutral-600">
               Elegí una publicación y generá un mensaje de venta.
             </p>
           </button>
@@ -466,15 +466,15 @@ Quedo atento/a a cualquier consulta.`,
           <button
             type="button"
             onClick={() => setModalActivo("vista")}
-            className="group rounded-3xl border border-white/10 bg-black/25 px-4 py-5 text-left text-white transition hover:-translate-y-1 hover:border-yellow-400/50 hover:bg-yellow-400/10"
+            className="group rounded-3xl border border-neutral-200 bg-white px-4 py-5 text-left text-neutral-900 transition hover:-translate-y-1 hover:border-neutral-400 hover:bg-[#fff6d6]"
           >
-            <LayoutGrid className="text-yellow-300" size={25} />
+            <LayoutGrid className="text-[#7a5a00]" size={25} />
             <h3 className="mt-3 font-black">Vista inteligente</h3>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-neutral-600">
               Controlá cómo se presenta tu catálogo público.
             </p>
 
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-yellow-200">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1 text-xs font-bold text-[#7a5a00]">
               <Sparkles size={13} />
               Premium activo
             </div>
@@ -497,10 +497,10 @@ Quedo atento/a a cualquier consulta.`,
 
       {modalActivo === "campania" && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 px-4 backdrop-blur-md">
-          <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/10 bg-[#101722] p-5 text-white shadow-2xl">
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-neutral-200 bg-white p-5 text-neutral-900 shadow-2xl">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-wide text-green-300">
+                <p className="text-xs font-black uppercase tracking-wide text-emerald-700">
                   Campaña WhatsApp
                 </p>
 
@@ -508,7 +508,7 @@ Quedo atento/a a cualquier consulta.`,
                   Compartí una publicación
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-2 text-sm text-neutral-600">
                   Elegí un producto de tu vitrina, ajustá el mensaje y envialo
                   cuando esté listo.
                 </p>
@@ -517,30 +517,30 @@ Quedo atento/a a cualquier consulta.`,
               <button
                 type="button"
                 onClick={() => setModalActivo(null)}
-                className="rounded-full bg-white/10 p-2 text-gray-300 hover:bg-red-500 hover:text-white"
+                className="rounded-full bg-neutral-100 p-2 text-neutral-700 hover:bg-red-500 hover:text-white"
               >
                 <X size={18} />
               </button>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-              <aside className="rounded-3xl border border-white/10 bg-black/25 p-4">
-                <div className="mb-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 px-3 py-2">
-                  <Search size={16} className="text-gray-400" />
+              <aside className="min-w-0 rounded-3xl border border-neutral-200 bg-white p-4">
+                <div className="mb-4 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white px-3 py-2">
+                  <Search size={16} className="text-neutral-600" />
                   <input
                     value={busqueda}
                     onChange={(e) => setBusqueda(e.target.value)}
                     placeholder="Buscar publicación..."
-                    className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-500"
+                    className="w-full bg-transparent text-sm text-neutral-900 outline-none placeholder:text-neutral-600"
                   />
                 </div>
 
                 {cargandoPublicaciones ? (
-                  <div className="rounded-2xl bg-white/[0.04] p-4 text-sm text-gray-400">
+                  <div className="rounded-2xl bg-[#fafafa] p-4 text-sm text-neutral-600">
                     Cargando publicaciones...
                   </div>
                 ) : publicacionesFiltradas.length === 0 ? (
-                  <div className="rounded-2xl bg-white/[0.04] p-4 text-sm text-gray-400">
+                  <div className="rounded-2xl bg-[#fafafa] p-4 text-sm text-neutral-600">
                     No encontramos publicaciones para compartir.
                   </div>
                 ) : (
@@ -556,11 +556,11 @@ Quedo atento/a a cualquier consulta.`,
                           onClick={() => setPublicacionSeleccionada(item)}
                           className={`flex w-full gap-3 rounded-2xl border p-2 text-left transition ${
                             activa
-                              ? "border-yellow-400 bg-yellow-400/10"
-                              : "border-white/10 bg-white/[0.03] hover:bg-white/[0.07]"
+                              ? "border-neutral-300 bg-[#fff6d6]"
+                              : "border-neutral-200 bg-[#fafafa] hover:bg-neutral-100"
                           }`}
                         >
-                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-gray-800">
+                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-neutral-100">
                             {imagen ? (
                               <img
                                 src={imagen}
@@ -568,22 +568,22 @@ Quedo atento/a a cualquier consulta.`,
                                 className="h-full w-full object-cover"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[10px] text-gray-500">
+                              <div className="flex h-full w-full items-center justify-center text-[10px] text-neutral-600">
                                 Sin foto
                               </div>
                             )}
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-black text-white">
+                            <p className="truncate text-sm font-black text-neutral-900">
                               {item.titulo}
                             </p>
-                            <p className="mt-1 truncate text-xs text-gray-400">
+                            <p className="mt-1 truncate text-xs text-neutral-600">
                               {item.ubicacion ||
                                 item.categoria ||
                                 "Sin ubicación"}
                             </p>
-                            <p className="mt-1 text-xs font-black text-yellow-300">
+                            <p className="mt-1 text-xs font-black text-[#7a5a00]">
                               {formatearPrecio(item.precio, item.moneda)}
                             </p>
                           </div>
@@ -609,7 +609,7 @@ Quedo atento/a a cualquier consulta.`,
                       className={`rounded-2xl px-4 py-3 text-sm font-black transition ${
                         plantillaSeleccionada === key
                           ? "bg-yellow-400 text-black"
-                          : "bg-white/[0.05] text-white hover:bg-white/10"
+                          : "bg-[#fafafa] text-neutral-900 hover:bg-neutral-100"
                       }`}
                     >
                       {label}
@@ -620,14 +620,14 @@ Quedo atento/a a cualquier consulta.`,
                 <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
                   <div>
                     <div className="mb-2 flex items-center justify-between gap-3">
-                      <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
+                      <p className="text-xs font-bold uppercase tracking-wide text-neutral-600">
                         Mensaje editable
                       </p>
 
                       <button
                         type="button"
                         onClick={() => setMensajeEditable(mensajeActual)}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-bold text-gray-300 transition hover:bg-white/10 hover:text-white"
+                        className="rounded-full border border-neutral-200 bg-[#fafafa] px-3 py-1 text-xs font-bold text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-900"
                       >
                         Restaurar plantilla
                       </button>
@@ -637,19 +637,19 @@ Quedo atento/a a cualquier consulta.`,
                       value={mensajeEditable}
                       onChange={(e) => setMensajeEditable(e.target.value)}
                       rows={15}
-                      className="w-full resize-none rounded-2xl border border-white/10 bg-black/30 p-4 text-sm leading-relaxed text-gray-100 outline-none transition focus:border-yellow-400/70 focus:bg-black/40"
+                      className="w-full resize-none rounded-2xl border border-neutral-200 bg-white p-4 text-sm leading-relaxed text-neutral-900 outline-none transition focus:border-neutral-900 focus:bg-white"
                       placeholder="Escribí o personalizá tu mensaje..."
                     />
 
-                    <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                    <p className="mt-2 text-xs leading-relaxed text-neutral-600">
                       Podés modificar el texto antes de copiarlo o enviarlo por
                       WhatsApp. El enlace de la publicación se mantiene dentro
                       del mensaje.
                     </p>
                   </div>
 
-                  <aside className="space-y-3">
-                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                  <aside className="min-w-0 space-y-3">
+                    <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
                       {imagenProducto ? (
                         <img
                           src={imagenProducto}
@@ -657,16 +657,16 @@ Quedo atento/a a cualquier consulta.`,
                           className="h-40 w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-40 items-center justify-center bg-black/40 text-xs text-gray-500">
+                        <div className="flex h-40 items-center justify-center bg-white text-xs text-neutral-600">
                           Sin imagen seleccionada
                         </div>
                       )}
 
                       <div className="p-3">
-                        <p className="text-xs font-bold text-gray-300">
+                        <p className="text-xs font-bold text-neutral-700">
                           Imagen de la publicación
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                        <p className="mt-1 text-xs leading-relaxed text-neutral-600">
                           WhatsApp mostrará esta imagen como vista previa cuando
                           el enlace público esté disponible en producción.
                         </p>
@@ -682,7 +682,7 @@ Quedo atento/a a cualquier consulta.`,
                           "Pegala en WhatsApp, estados o redes sociales.",
                         )
                       }
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-yellow-400/30 bg-yellow-400/10 px-4 py-3 font-black text-yellow-200 transition hover:bg-yellow-400 hover:text-black"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#ecd58a] bg-[#fff6d6] px-4 py-3 font-black text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black"
                     >
                       <Copy size={18} />
                       Copiar campaña
@@ -695,7 +695,7 @@ Quedo atento/a a cualquier consulta.`,
                           mensajeEditable.trim() || mensajeActual,
                         )
                       }
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-green-400/30 bg-green-500/15 px-4 py-3 font-black text-green-200 transition hover:bg-green-500 hover:text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 font-black text-emerald-800 transition hover:bg-[#0f5530] hover:text-white"
                     >
                       <MessageCircle size={18} />
                       Abrir en WhatsApp
@@ -704,7 +704,7 @@ Quedo atento/a a cualquier consulta.`,
                     <button
                       type="button"
                       onClick={copiarEnlacePreview}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-blue-400/30 bg-blue-500/15 px-4 py-3 font-black text-blue-100 transition hover:bg-blue-500 hover:text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 font-black text-blue-800 transition hover:bg-blue-500 hover:text-white"
                     >
                       <Share2 size={18} />
                       Copiar enlace con preview
@@ -719,10 +719,10 @@ Quedo atento/a a cualquier consulta.`,
 
       {modalActivo === "vista" && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 px-4 backdrop-blur-md">
-          <div className="w-full max-w-2xl rounded-3xl border border-white/10 bg-[#101722] p-5 text-white shadow-2xl">
+          <div className="w-full max-w-2xl rounded-3xl border border-neutral-200 bg-white p-5 text-neutral-900 shadow-sm">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-wide text-yellow-300">
+                <p className="text-xs font-black uppercase tracking-wide text-[#7a5a00]">
                   Vista inteligente
                 </p>
 
@@ -730,7 +730,7 @@ Quedo atento/a a cualquier consulta.`,
                   Control premium del catálogo
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-2 text-sm text-neutral-600">
                   Esta sección será el centro para controlar cómo se ve tu
                   vitrina pública.
                 </p>
@@ -739,7 +739,7 @@ Quedo atento/a a cualquier consulta.`,
               <button
                 type="button"
                 onClick={() => setModalActivo(null)}
-                className="rounded-full bg-white/10 p-2 text-gray-300 hover:bg-red-500 hover:text-white"
+                className="rounded-full bg-neutral-100 p-2 text-neutral-700 hover:bg-red-500 hover:text-white"
               >
                 <X size={18} />
               </button>
@@ -763,13 +763,13 @@ Quedo atento/a a cualquier consulta.`,
               ].map(([titulo, texto]) => (
                 <div
                   key={titulo}
-                  className="rounded-2xl border border-white/10 bg-black/25 p-4"
+                  className="rounded-2xl border border-neutral-200 bg-white p-4"
                 >
-                  <Wand2 className="text-yellow-300" size={20} />
+                  <Wand2 className="text-[#7a5a00]" size={20} />
 
                   <h4 className="mt-3 font-black">{titulo}</h4>
 
-                  <p className="mt-1 text-xs leading-relaxed text-gray-400">
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-600">
                     {texto}
                   </p>
                 </div>

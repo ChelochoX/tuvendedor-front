@@ -34,28 +34,28 @@ const SugerenciaModal: React.FC<Props> = ({ abierto, onClose, onEnviar }) => {
       // fondo oscuro bien marcado
       style={{ backgroundColor: "rgba(0,0,0,0.85)" }}
     >
-      <div className="bg-[#1e1e1e] text-white w-full max-w-md rounded-xl p-6 border border-yellow-500 shadow-xl animate-popup relative">
+      <div className="bg-white text-neutral-900 w-full max-w-md rounded-xl p-6 border border-neutral-300 shadow-sm animate-popup relative">
         {/* Botón cerrar */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-gray-300 hover:text-white text-lg"
+          className="absolute top-3 right-3 text-neutral-700 hover:text-neutral-900 text-lg"
         >
           ✕
         </button>
 
         {/* Título */}
-        <h2 className="text-xl font-bold text-yellow-400 mb-2 text-center">
+        <h2 className="text-xl font-bold text-neutral-900 mb-2 text-center">
           Enviar sugerencia
         </h2>
 
-        <p className="text-sm text-gray-300 mb-4 text-center">
+        <p className="text-sm text-neutral-700 mb-4 text-center">
           Tu opinión nos ayuda a mejorar TuVendedor.com.py ✨
         </p>
 
         {/* Textarea */}
         <textarea
-          className="w-full h-32 p-3 bg-[#2a2a2a] rounded-lg border border-gray-600 text-gray-200 
-          focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none"
+          className="w-full h-32 p-3 bg-white rounded-lg border border-neutral-200 text-neutral-800 
+          focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 outline-none"
           placeholder="Escribí tu idea, comentario o sugerencia..."
           value={comentario}
           onChange={(e) => setComentario(e.target.value)}

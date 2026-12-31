@@ -28,9 +28,9 @@ export const PreciosTable: React.FC<Props> = ({
   onDesactivar,
 }) => {
   return (
-    <div className="overflow-x-auto border border-gray-700 rounded-xl">
-      <table className="min-w-[1100px] w-full">
-        <thead className="bg-gray-200 text-gray-900 text-xs">
+    <div className="overflow-x-auto border border-neutral-200 rounded-xl">
+      <table className="tv-tarjetas tv-tarjetas-2 min-w-[1000px] w-full">
+        <thead className="bg-[#fafafa] text-left text-xs text-neutral-600 [&_th]:px-2 [&_th]:py-3 [&_th]:font-semibold">
           <tr>
             <th>Tipo</th>
             <th>Público</th>

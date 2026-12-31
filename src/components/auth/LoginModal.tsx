@@ -162,16 +162,16 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 px-4 py-3 backdrop-blur-sm">
-      <div className="relative isolate w-[92%] max-w-md overflow-hidden rounded-[28px] border border-yellow-400/15 bg-[#15171d] px-6 pb-6 pt-7 text-white shadow-[0_22px_80px_rgba(0,0,0,0.65)]">
+      <div className="relative isolate w-[92%] max-w-md overflow-hidden rounded-[28px] border border-[#ecd58a] bg-white px-6 pb-6 pt-7 text-neutral-900 shadow-sm">
         {/* Luz superior suave */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-yellow-400/10 via-yellow-400/[0.04] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#fff6d6] via-[#fff6d6] to-transparent" />
 
         {/* Brillo detrás del logo */}
-        <div className="pointer-events-none absolute left-1/2 top-11 h-24 w-56 -translate-x-1/2 rounded-full bg-yellow-400/[0.08] blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-11 h-24 w-56 -translate-x-1/2 rounded-full bg-[#fff6d6] blur-3xl" />
 
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-lg text-white transition hover:bg-white/20"
+          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 text-lg text-neutral-900 transition hover:bg-neutral-100"
           aria-label="Cerrar"
         >
           ×
@@ -183,12 +183,12 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
             <img
               src={LOGO_TUVENDEDOR}
               alt="TuVendedor"
-              className="h-auto w-[158px] object-contain mix-blend-lighten drop-shadow-[0_8px_24px_rgba(0,0,0,0.55)] sm:w-[198px]"
+              className="h-full w-auto rounded-2xl bg-black object-contain px-3 py-1.5"
             />
           </div>
 
           <div className="mt-1 flex flex-col items-center gap-2">
-            <h2 className="text-[21px] font-black leading-none tracking-tight text-white sm:text-[24px]">
+            <h2 className="text-[21px] font-black leading-none tracking-tight text-neutral-900 sm:text-[24px]">
               Iniciar sesión
             </h2>
 
@@ -198,7 +198,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
 
         <div className="relative flex flex-col gap-3">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-white">
+            <label className="mb-1 block text-sm font-semibold text-neutral-900">
               Correo o usuario
             </label>
 
@@ -208,12 +208,12 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
               name="usuarioLogin"
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-yellow-400"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-white">
+            <label className="mb-1 block text-sm font-semibold text-neutral-900">
               Contraseña
             </label>
 
@@ -223,21 +223,21 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
               name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-yellow-400"
+              className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-black shadow-sm outline-none transition focus:ring-2 focus:ring-neutral-900"
             />
           </div>
 
           <button
             onClick={handleLogin}
-            className="mt-1 rounded-xl bg-yellow-400 py-2.5 font-black text-black shadow-lg shadow-yellow-400/10 transition hover:bg-yellow-300"
+            className="mt-1 rounded-xl bg-yellow-400 py-2.5 font-black text-black shadow-sm shadow-black/10 transition hover:bg-yellow-300"
           >
             INICIAR SESIÓN
           </button>
 
           <div className="my-3 flex items-center">
-            <hr className="flex-grow border-t border-gray-700" />
-            <span className="mx-3 text-xs text-gray-400">o ingresá con</span>
-            <hr className="flex-grow border-t border-gray-700" />
+            <hr className="flex-grow border-t border-neutral-200" />
+            <span className="mx-3 text-xs text-neutral-600">o ingresá con</span>
+            <hr className="flex-grow border-t border-neutral-200" />
           </div>
 
           <div className="flex justify-center gap-4">
@@ -261,7 +261,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
                 onClose();
                 onSwitchToRegister(null);
               }}
-              className="cursor-pointer font-bold text-yellow-400 hover:underline"
+              className="cursor-pointer font-bold text-[#7a5a00] hover:underline"
             >
               Registrate
             </span>
@@ -274,7 +274,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
                 onClose();
                 window.dispatchEvent(new Event("abrir-recuperar"));
               }}
-              className="cursor-pointer font-bold text-yellow-400 hover:underline"
+              className="cursor-pointer font-bold text-[#7a5a00] hover:underline"
             >
               Recuperar
             </span>

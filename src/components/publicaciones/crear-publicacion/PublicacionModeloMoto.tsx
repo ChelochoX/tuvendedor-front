@@ -101,17 +101,17 @@ const PublicacionModeloMoto: React.FC<Props> = ({
   };
 
   return (
-    <div className="rounded-3xl border border-cyan-400/15 bg-cyan-500/[0.04] p-4 sm:p-5">
+    <div className="rounded-3xl border border-cyan-200 bg-sky-50 p-4 sm:p-5">
       <div className="mb-4 flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-200">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-sky-800">
           <Bike size={19} />
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-lg font-semibold text-neutral-900">
             Modelo exacto del vehículo
           </h3>
-          <p className="mt-1 text-[13px] leading-5 text-gray-400">
+          <p className="mt-1 text-[13px] leading-5 text-neutral-600">
             En motos, este vínculo define el precio y las cuotas que Panambí
             informa al cliente. No depende del título, la descripción ni la foto.
           </p>
@@ -119,21 +119,21 @@ const PublicacionModeloMoto: React.FC<Props> = ({
       </div>
 
       {error && (
-        <div className="mb-3 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+        <div className="mb-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
         </div>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-600">
             Marca
           </span>
           <select
             value={idMarca ?? ""}
             onChange={(e) => cambiarMarca(e.target.value)}
             disabled={cargando}
-            className="premium-input w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/60 disabled:opacity-60"
+            className="premium-input w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-cyan-200 disabled:opacity-60"
           >
             <option value="">
               {cargando ? "Cargando marcas..." : "Seleccioná la marca"}
@@ -147,14 +147,14 @@ const PublicacionModeloMoto: React.FC<Props> = ({
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-neutral-600">
             Modelo
           </span>
           <select
             value={idModeloProducto ?? ""}
             onChange={(e) => cambiarModelo(e.target.value)}
             disabled={cargando || !idMarca}
-            className="premium-input w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/60 disabled:opacity-60"
+            className="premium-input w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-cyan-200 disabled:opacity-60"
           >
             <option value="">
               {!idMarca ? "Primero seleccioná la marca" : "Seleccioná el modelo"}
@@ -170,8 +170,8 @@ const PublicacionModeloMoto: React.FC<Props> = ({
       </div>
 
       {seleccionado && (
-        <div className="mt-3 flex items-center gap-2 rounded-2xl border border-cyan-400/10 bg-black/20 px-4 py-3 text-sm text-cyan-50">
-          <Hash size={15} className="shrink-0 text-cyan-300" />
+        <div className="mt-3 flex items-center gap-2 rounded-2xl border border-cyan-200 bg-white px-4 py-3 text-sm text-sky-800">
+          <Hash size={15} className="shrink-0 text-sky-700" />
           <span>
             {!esAuto(seleccionado) && (
               <>

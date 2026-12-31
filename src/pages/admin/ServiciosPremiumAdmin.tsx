@@ -572,18 +572,18 @@ const configurarCalendarioVigencia = () => {
 
 const SWAL_DARK_CLASSES = {
   popup:
-    "!rounded-[24px] !bg-[#16181f] !text-white !shadow-[0_25px_80px_rgba(0,0,0,0.45)] !border !border-white/10 !px-0 !pb-0 !pt-0",
+    "!rounded-[24px] !bg-white !text-neutral-900 !shadow-xl !border !border-neutral-200 !px-0 !pb-0 !pt-0",
   title:
-    "!text-[26px] md:!text-[28px] !font-extrabold !leading-tight !text-white",
+    "!text-[26px] md:!text-[28px] !font-extrabold !leading-tight !text-neutral-900",
   htmlContainer: "!m-0 !px-0 !pb-0 !pt-0 !text-left",
   confirmButton:
-    "!rounded-xl !bg-yellow-400 !px-4 !py-2.5 !text-sm !font-extrabold !text-black hover:!bg-yellow-300",
+    "!rounded-full !bg-yellow-400 !px-4 !py-2.5 !text-sm !font-extrabold !text-black hover:!bg-yellow-300",
   cancelButton:
-    "!rounded-xl !bg-[#6b7280] !px-4 !py-2.5 !text-sm !font-bold !text-white hover:!bg-[#7c8595]",
+    "!rounded-full !bg-neutral-100 !px-4 !py-2.5 !text-sm !font-bold !text-neutral-900 hover:!bg-neutral-200",
 };
 
 const baseModalWrapperStyle =
-  "padding: 22px 22px 18px; color: #e5e7eb; text-align: left;";
+  "padding: 22px 22px 18px; color: #1b1b1b; text-align: left;";
 
 const renderInfoRow = (label: string, value: string) => `
   <div style="
@@ -594,7 +594,7 @@ const renderInfoRow = (label: string, value: string) => `
   ">
     <span style="
       font-size:12px;
-      color:#9ca3af;
+      color:#5f5f5f;
       font-weight:700;
       text-transform:uppercase;
       letter-spacing:0.04em;
@@ -604,11 +604,11 @@ const renderInfoRow = (label: string, value: string) => `
 
     <div style="
       font-size:14px;
-      color:#f9fafb;
+      color:#1b1b1b;
       font-weight:600;
       line-height:1.45;
-      background:rgba(255,255,255,0.03);
-      border:1px solid rgba(255,255,255,0.08);
+      background:#fafafa;
+      border:1px solid #e3e3e3;
       border-radius:12px;
       padding:10px 12px;
     ">
@@ -622,7 +622,7 @@ const renderFieldLabel = (texto: string) => `
     display:block;
     margin:12px 0 6px;
     font-size:12px;
-    color:#cbd5e1;
+    color:#444444;
     font-weight:700;
     letter-spacing:0.02em;
   ">
@@ -635,9 +635,9 @@ const inputStyle = `
   margin:0;
   height:42px;
   border-radius:12px;
-  border:1px solid rgba(255,255,255,0.12);
-  background:#0f1117;
-  color:#f9fafb;
+  border:1px solid #c9c9c9;
+  background:#ffffff;
+  color:#1b1b1b;
   padding:0 12px;
   font-size:14px;
   outline:none;
@@ -649,9 +649,9 @@ const textareaStyle = `
   margin:0;
   min-height:74px;
   border-radius:12px;
-  border:1px solid rgba(255,255,255,0.12);
-  background:#0f1117;
-  color:#f9fafb;
+  border:1px solid #c9c9c9;
+  background:#ffffff;
+  color:#1b1b1b;
   padding:10px 12px;
   font-size:14px;
   outline:none;
@@ -673,7 +673,7 @@ const camposPagoHtml = `
     <div style="
       margin-top:5px;
       font-size:11px;
-      color:#6b7280;
+      color:#5f5f5f;
     ">
       El separador de miles se agrega automáticamente.
     </div>
@@ -803,9 +803,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
         text:
           error?.message ||
           "Ocurrió un error al consultar los servicios Premium.",
-        background: "#16181f",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
         customClass: SWAL_DARK_CLASSES,
       });
     } finally {
@@ -871,17 +871,17 @@ const ServiciosPremiumAdmin: React.FC = () => {
   const obtenerClaseEstado = (estado: string) => {
     switch (estado) {
       case ESTADOS_SERVICIO_PREMIUM.ACTIVO:
-        return "border-green-400/30 bg-green-400/10 text-green-300";
+        return "border-emerald-200 bg-emerald-50 text-emerald-700";
       case ESTADOS_SERVICIO_PREMIUM.CANCELADO:
-        return "border-red-400/30 bg-red-400/10 text-red-300";
+        return "border-red-200 bg-red-50 text-red-700";
       case ESTADOS_SERVICIO_PREMIUM.VENCIDO:
-        return "border-gray-400/30 bg-gray-400/10 text-gray-300";
+        return "border-neutral-200 bg-neutral-100 text-neutral-700";
       case ESTADOS_SERVICIO_PREMIUM.PENDIENTE_PAGO:
-        return "border-orange-400/30 bg-orange-400/10 text-orange-300";
+        return "border-orange-200 bg-orange-50 text-orange-700";
       case ESTADOS_SERVICIO_PREMIUM.SUSPENDIDO_PAGO:
-        return "border-orange-400/30 bg-orange-400/10 text-orange-300";
+        return "border-orange-200 bg-orange-50 text-orange-700";
       default:
-        return "border-yellow-400/30 bg-yellow-400/10 text-yellow-300";
+        return "border-[#ecd58a] bg-[#fff6d6] text-[#7a5a00]";
     }
   };
 
@@ -1062,9 +1062,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
           showCancelButton: true,
           confirmButtonText: "Confirmar pago y activar",
           cancelButtonText: "Cancelar",
-          background: "#16181f",
-          color: "#fff",
-          confirmButtonColor: "#facc15",
+          background: "#ffffff",
+          color: "#1b1b1b",
+          confirmButtonColor: "#ffd02b",
           cancelButtonColor: "#6b7280",
           customClass: SWAL_DARK_CLASSES,
           didOpen: () => {
@@ -1179,9 +1179,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
           showCancelButton: true,
           confirmButtonText: "Confirmar pago y activar",
           cancelButtonText: "Cancelar",
-          background: "#16181f",
-          color: "#fff",
-          confirmButtonColor: "#facc15",
+          background: "#ffffff",
+          color: "#1b1b1b",
+          confirmButtonColor: "#ffd02b",
           cancelButtonColor: "#6b7280",
           customClass: SWAL_DARK_CLASSES,
           didOpen: () => {
@@ -1286,9 +1286,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
           showCancelButton: true,
           confirmButtonText: "Confirmar pago y activar",
           cancelButtonText: "Cancelar",
-          background: "#16181f",
-          color: "#fff",
-          confirmButtonColor: "#facc15",
+          background: "#ffffff",
+          color: "#1b1b1b",
+          confirmButtonColor: "#ffd02b",
           cancelButtonColor: "#6b7280",
           customClass: SWAL_DARK_CLASSES,
           didOpen: () => {
@@ -1340,9 +1340,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
         icon: "success",
         title: "Servicio activado",
         text: "El pago fue registrado y el beneficio Premium ya está habilitado.",
-        background: "#16181f",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
         customClass: SWAL_DARK_CLASSES,
       });
 
@@ -1352,9 +1352,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
         icon: "error",
         title: "No se pudo activar",
         text: error?.message || "Ocurrió un error al activar el servicio.",
-        background: "#16181f",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
         customClass: SWAL_DARK_CLASSES,
       });
     }
@@ -1371,8 +1371,8 @@ const ServiciosPremiumAdmin: React.FC = () => {
       showCancelButton: true,
       confirmButtonText: "Sí, cancelar",
       cancelButtonText: "Volver",
-      background: "#16181f",
-      color: "#fff",
+      background: "#ffffff",
+      color: "#1b1b1b",
       confirmButtonColor: "#ef4444",
       cancelButtonColor: "#6b7280",
       customClass: SWAL_DARK_CLASSES,
@@ -1388,9 +1388,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
       await Swal.fire({
         icon: "success",
         title: "Servicio cancelado",
-        background: "#16181f",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
         customClass: SWAL_DARK_CLASSES,
       });
 
@@ -1400,9 +1400,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
         icon: "error",
         title: "No se pudo cancelar",
         text: error?.message || "Ocurrió un error al cancelar el servicio.",
-        background: "#16181f",
-        color: "#fff",
-        confirmButtonColor: "#facc15",
+        background: "#ffffff",
+        color: "#1b1b1b",
+        confirmButtonColor: "#ffd02b",
         customClass: SWAL_DARK_CLASSES,
       });
     }
@@ -1428,9 +1428,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
       cancelButtonText: "Volver",
 
-      background: "#16181f",
+      background: "#ffffff",
 
-      color: "#fff",
+      color: "#1b1b1b",
 
       confirmButtonColor: "#f59e0b",
 
@@ -1455,11 +1455,11 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
         text: "La vitrina quedó temporalmente fuera de línea y conserva toda su configuración.",
 
-        background: "#16181f",
+        background: "#ffffff",
 
-        color: "#fff",
+        color: "#1b1b1b",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
 
         customClass: SWAL_DARK_CLASSES,
       });
@@ -1473,11 +1473,11 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
         text: error?.message || "Ocurrió un error al suspender la vitrina.",
 
-        background: "#16181f",
+        background: "#ffffff",
 
-        color: "#fff",
+        color: "#1b1b1b",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
 
         customClass: SWAL_DARK_CLASSES,
       });
@@ -1498,11 +1498,11 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
       cancelButtonText: "Volver",
 
-      background: "#16181f",
+      background: "#ffffff",
 
-      color: "#fff",
+      color: "#1b1b1b",
 
-      confirmButtonColor: "#22c55e",
+      confirmButtonColor: "#166a3c",
 
       cancelButtonColor: "#6b7280",
 
@@ -1523,11 +1523,11 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
         text: "La página pública vuelve a estar disponible.",
 
-        background: "#16181f",
+        background: "#ffffff",
 
-        color: "#fff",
+        color: "#1b1b1b",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
 
         customClass: SWAL_DARK_CLASSES,
       });
@@ -1541,11 +1541,11 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
         text: error?.message || "Ocurrió un error al reactivar la vitrina.",
 
-        background: "#16181f",
+        background: "#ffffff",
 
-        color: "#fff",
+        color: "#1b1b1b",
 
-        confirmButtonColor: "#facc15",
+        confirmButtonColor: "#ffd02b",
 
         customClass: SWAL_DARK_CLASSES,
       });
@@ -1554,13 +1554,13 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
   if (!tieneAccesoAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050914] px-4 text-white">
-        <div className="max-w-lg rounded-3xl border border-red-400/20 bg-[#111827] p-7 text-center shadow-2xl">
-          <ShieldAlert className="mx-auto text-red-300" size={40} />
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f7f7] px-4 text-neutral-900">
+        <div className="max-w-lg rounded-3xl border border-red-200 bg-white p-7 text-center shadow-sm">
+          <ShieldAlert className="mx-auto text-red-700" size={40} />
           <h1 className="mt-4 text-xl font-black sm:text-2xl">
             Acceso restringido
           </h1>
-          <p className="mt-2 text-sm leading-6 text-gray-300">
+          <p className="mt-2 text-sm leading-6 text-neutral-700">
             Esta pantalla está disponible únicamente para administradores.
           </p>
           <button
@@ -1576,21 +1576,21 @@ const ServiciosPremiumAdmin: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050914] px-3 py-4 text-white sm:px-5 lg:px-7">
+    <div className="min-h-screen bg-[#f7f7f7] px-3 py-4 text-neutral-900 sm:px-5 lg:px-7">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[11px] font-bold transition hover:bg-yellow-400 hover:text-black"
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-[11px] font-bold transition hover:bg-yellow-400 hover:text-black"
             >
               <ArrowLeft size={14} />
               Volver al marketplace
             </button>
 
             <div className="flex items-start gap-3">
-              <div className="mt-1 text-yellow-300">
+              <div className="mt-1 text-[#7a5a00]">
                 <Crown size={24} />
               </div>
 
@@ -1599,7 +1599,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   Servicios Premium
                 </h1>
 
-                <p className="mt-1 max-w-2xl text-[13px] leading-5 text-gray-400 sm:text-sm">
+                <p className="mt-1 max-w-2xl text-[13px] leading-5 text-neutral-600 sm:text-sm">
                   Gestioná solicitudes, pagos, activaciones y vencimientos.
                 </p>
               </div>
@@ -1610,7 +1610,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
             type="button"
             onClick={() => cargarDatos()}
             disabled={cargando}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-2 text-[12px] font-extrabold text-yellow-200 transition hover:bg-yellow-400 hover:text-black disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-4 py-2 text-[12px] font-extrabold text-[#7a5a00] transition hover:bg-yellow-400 hover:text-black disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RefreshCcw className={cargando ? "animate-spin" : ""} size={15} />
             Actualizar
@@ -1621,9 +1621,9 @@ const ServiciosPremiumAdmin: React.FC = () => {
           {tarjetas.map((tarjeta) => (
             <div
               key={tarjeta.titulo}
-              className="rounded-2xl border border-yellow-400/20 bg-[#111827] p-4 shadow-xl"
+              className="rounded-2xl border border-[#ecd58a] bg-white p-4 shadow-sm"
             >
-              <div className="flex items-center justify-between text-yellow-300">
+              <div className="flex items-center justify-between text-[#7a5a00]">
                 <span className="text-[12px] font-bold leading-4">
                   {tarjeta.titulo}
                 </span>
@@ -1639,7 +1639,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
 
         <form
           onSubmit={aplicarFiltros}
-          className="mt-6 rounded-3xl border border-white/10 bg-[#111827] p-4 shadow-2xl"
+          className="mt-6 rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm"
         >
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
             <input
@@ -1651,7 +1651,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 }))
               }
               placeholder="Buscar vendedor o negocio..."
-              className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2.5 text-[13px] text-white outline-none placeholder:text-gray-500 focus:border-yellow-400 xl:col-span-2"
+              className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900 xl:col-span-2"
             />
 
             <select
@@ -1662,7 +1662,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   tipoServicio: event.target.value,
                 }))
               }
-              className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2.5 text-[13px] text-white outline-none focus:border-yellow-400"
+              className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none focus:border-neutral-900"
             >
               <option value="">Todos los servicios</option>
               <option value="VITRINA_PROFESIONAL">Vitrina profesional</option>
@@ -1680,7 +1680,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   estado: event.target.value,
                 }))
               }
-              className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2.5 text-[13px] text-white outline-none focus:border-yellow-400"
+              className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none focus:border-neutral-900"
             >
               <option value="">Todos los estados</option>
               <option value="SOLICITADO">Solicitados</option>
@@ -1700,7 +1700,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   fechaDesde: event.target.value,
                 }))
               }
-              className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2.5 text-[13px] text-white outline-none focus:border-yellow-400"
+              className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none focus:border-neutral-900"
             />
 
             <input
@@ -1712,7 +1712,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   fechaHasta: event.target.value,
                 }))
               }
-              className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2.5 text-[13px] text-white outline-none focus:border-yellow-400"
+              className="rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[13px] text-neutral-900 outline-none focus:border-neutral-900"
             />
           </div>
 
@@ -1728,7 +1728,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
             <button
               type="button"
               onClick={limpiarFiltros}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-[#fafafa] px-4 py-2 text-[13px] font-bold text-neutral-900 transition hover:bg-neutral-100"
             >
               <Eraser size={15} />
               Limpiar
@@ -1736,19 +1736,19 @@ const ServiciosPremiumAdmin: React.FC = () => {
           </div>
         </form>
 
-        <section className="mt-5 overflow-hidden rounded-3xl border border-white/10 bg-[#111827] shadow-2xl">
-          <div className="border-b border-white/10 p-4">
+        <section className="mt-5 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
+          <div className="border-b border-neutral-200 p-4">
             <h2 className="text-[17px] font-extrabold leading-tight">
               Solicitudes y servicios
             </h2>
-            <p className="mt-1 text-[12px] leading-4 text-gray-400">
+            <p className="mt-1 text-[12px] leading-4 text-neutral-600">
               Confirmá el pago y activá cada beneficio desde esta tabla.
             </p>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-white/10 text-left">
-              <thead className="bg-white/[0.03] text-[11px] uppercase tracking-wide text-gray-400">
+            <table className="tv-tarjetas min-w-full divide-y divide-neutral-200 text-left">
+              <thead className="bg-[#fafafa] text-[11px] uppercase tracking-wide text-neutral-600">
                 <tr>
                   <th className="px-4 py-3 font-bold">Fecha</th>
                   <th className="px-4 py-3 font-bold">Vendedor</th>
@@ -1761,57 +1761,57 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-white/10 text-[13px]">
+              <tbody className="divide-y divide-neutral-200 text-[13px]">
                 {resultado.items.map((servicio) => (
                   <tr
                     key={servicio.id}
-                    className="transition hover:bg-white/[0.03]"
+                    className="transition hover:bg-neutral-100"
                   >
-                    <td className="whitespace-nowrap px-4 py-3.5 text-gray-300">
+                    <td data-col="Fecha" className="whitespace-nowrap px-4 py-3.5 text-neutral-700">
                       {formatearFecha(servicio.fechaSolicitud)}
                     </td>
 
-                    <td className="px-4 py-3.5">
+                    <td data-col="Vendedor" className="px-4 py-3.5">
                       <div className="flex items-start gap-2">
                         <Store
-                          className="mt-0.5 shrink-0 text-yellow-300"
+                          className="mt-0.5 shrink-0 text-[#7a5a00]"
                           size={15}
                         />
 
                         <div>
-                          <p className="font-semibold leading-5 text-white">
+                          <p className="font-semibold leading-5 text-neutral-900">
                             {servicio.nombreNegocio}
                           </p>
-                          <p className="text-[11px] text-gray-500">
+                          <p className="text-[11px] text-neutral-600">
                             #{servicio.idVendedor}
                           </p>
                         </div>
                       </div>
                     </td>
 
-                    <td className="px-4 py-3.5 font-medium text-gray-200">
+                    <td data-col="Servicio" className="px-4 py-3.5 font-medium text-neutral-800">
                       {obtenerNombreTipo(servicio.tipoServicio)}
                     </td>
 
-                    <td className="max-w-[270px] px-4 py-3.5 text-gray-300">
+                    <td data-col="Publicación" className="max-w-[270px] px-4 py-3.5 text-neutral-700">
                       {servicio.idPublicacion ? (
                         <div>
-                          <p className="line-clamp-2 font-medium leading-5 text-gray-200">
+                          <p className="line-clamp-2 font-medium leading-5 text-neutral-800">
                             {servicio.tituloPublicacion || "Sin título"}
                           </p>
 
                           <div className="mt-1">
-                            <span className="inline-flex rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-bold text-gray-400">
+                            <span className="inline-flex rounded-md border border-neutral-200 bg-[#fafafa] px-2 py-0.5 text-[10px] font-bold text-neutral-600">
                               ID publicación: #{servicio.idPublicacion}
                             </span>
                           </div>
                         </div>
                       ) : (
-                        <span className="text-gray-500">—</span>
+                        <span className="text-neutral-600">—</span>
                       )}
                     </td>
 
-                    <td className="px-4 py-3.5">
+                    <td data-col="Estado" className="px-4 py-3.5">
                       <span
                         className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${obtenerClaseEstado(
                           servicio.estado,
@@ -1821,29 +1821,29 @@ const ServiciosPremiumAdmin: React.FC = () => {
                       </span>
                     </td>
 
-                    <td className="whitespace-nowrap px-4 py-3.5 text-[12px] leading-5 text-gray-300">
+                    <td data-col="Vigencia" className="whitespace-nowrap px-4 py-3.5 text-[12px] leading-5 text-neutral-700">
                       <div>{formatearFecha(servicio.fechaInicio)}</div>
-                      <div className="text-gray-500">
+                      <div className="text-neutral-600">
                         hasta {formatearFecha(servicio.fechaFin)}
                       </div>
                     </td>
 
-                    <td className="whitespace-nowrap px-4 py-3.5">
+                    <td data-col="Pago" className="whitespace-nowrap px-4 py-3.5">
                       {servicio.fechaPago ? (
                         <>
-                          <p className="text-[13px] font-extrabold text-green-300">
+                          <p className="text-[13px] font-extrabold text-emerald-700">
                             {formatearMonto(servicio.monto)}
                           </p>
-                          <p className="text-[11px] text-gray-500">
+                          <p className="text-[11px] text-neutral-600">
                             {servicio.medioPago || "—"}
                           </p>
                         </>
                       ) : (
-                        <span className="text-gray-500">—</span>
+                        <span className="text-neutral-600">—</span>
                       )}
                     </td>
 
-                    <td className="whitespace-nowrap px-4 py-3.5 text-right">
+                    <td data-col="Acciones" className="whitespace-nowrap px-4 py-3.5 text-right">
                       <div className="flex flex-wrap justify-end gap-2">
                         {servicio.estado !== ESTADOS_SERVICIO_PREMIUM.ACTIVO &&
                           servicio.estado !==
@@ -1866,7 +1866,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => suspenderServicio(servicio)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-orange-500/15 px-3 py-2 text-[11px] font-extrabold text-orange-300 transition hover:bg-orange-500 hover:text-white"
+                              className="inline-flex items-center gap-1 rounded-lg bg-orange-50 px-3 py-2 text-[11px] font-extrabold text-orange-700 transition hover:bg-orange-500 hover:text-neutral-900"
                             >
                               <PauseCircle size={13} />
                               Suspender pago
@@ -1880,7 +1880,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => reactivarServicio(servicio)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-green-500/15 px-3 py-2 text-[11px] font-extrabold text-green-300 transition hover:bg-green-500 hover:text-white"
+                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-extrabold text-emerald-700 transition hover:bg-[#0f5530] hover:text-white"
                             >
                               <PlayCircle size={13} />
                               Reactivar
@@ -1892,7 +1892,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => cancelarServicio(servicio)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-red-500/15 px-3 py-2 text-[11px] font-extrabold text-red-300 transition hover:bg-red-500 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-[11px] font-extrabold text-red-700 transition hover:bg-red-500 hover:text-white"
                           >
                             <XCircle size={13} />
                             Cancelar
@@ -1907,7 +1907,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   <tr>
                     <td
                       colSpan={8}
-                      className="px-4 py-10 text-center text-[13px] text-gray-400"
+                      className="px-4 py-10 text-center text-[13px] text-neutral-600"
                     >
                       No hay servicios Premium para los filtros seleccionados.
                     </td>
@@ -1918,15 +1918,15 @@ const ServiciosPremiumAdmin: React.FC = () => {
           </div>
 
           {cargando && (
-            <div className="border-t border-white/10 px-4 py-5 text-center text-[13px] text-yellow-300">
+            <div className="border-t border-neutral-200 px-4 py-5 text-center text-[13px] text-[#7a5a00]">
               Cargando servicios Premium...
             </div>
           )}
 
-          <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[12px] text-gray-400">
+          <div className="flex flex-col gap-3 border-t border-neutral-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-[12px] text-neutral-600">
               Total de registros:{" "}
-              <b className="text-white">{resultado.totalRegistros}</b>
+              <b className="text-neutral-900">{resultado.totalRegistros}</b>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1935,7 +1935,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 onChange={(event) =>
                   cambiarTamanioPagina(Number(event.target.value))
                 }
-                className="rounded-lg border border-white/10 bg-[#0b1220] px-2.5 py-1.5 text-[12px] text-white"
+                className="rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[12px] text-neutral-900"
               >
                 <option value="10">10 por página</option>
                 <option value="20">20 por página</option>
@@ -1946,14 +1946,14 @@ const ServiciosPremiumAdmin: React.FC = () => {
                 type="button"
                 disabled={paginaActual <= 1}
                 onClick={() => cambiarPagina(paginaActual - 1)}
-                className="rounded-lg border border-white/10 bg-white/5 p-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-neutral-200 bg-[#fafafa] p-2 text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft size={15} />
               </button>
 
-              <span className="text-[12px] text-gray-300">
-                Página <b className="text-white">{paginaActual}</b> de{" "}
-                <b className="text-white">{totalPaginas}</b>
+              <span className="text-[12px] text-neutral-700">
+                Página <b className="text-neutral-900">{paginaActual}</b> de{" "}
+                <b className="text-neutral-900">{totalPaginas}</b>
               </span>
 
               <button
@@ -1962,7 +1962,7 @@ const ServiciosPremiumAdmin: React.FC = () => {
                   paginaActual >= totalPaginas || resultado.totalRegistros === 0
                 }
                 onClick={() => cambiarPagina(paginaActual + 1)}
-                className="rounded-lg border border-white/10 bg-white/5 p-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-neutral-200 bg-[#fafafa] p-2 text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight size={15} />
               </button>

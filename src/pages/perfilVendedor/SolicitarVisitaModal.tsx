@@ -81,31 +81,31 @@ const horarioYaPaso = (hora: string) => {
 
 const obtenerClaseCampo = (tieneError?: boolean) => {
   const base =
-    "premium-input w-full rounded-2xl border bg-[#020817] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 transition";
+    "premium-input w-full rounded-2xl border bg-white px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 transition";
 
   if (tieneError) {
-    return `${base} border-red-400/80 focus:border-red-400 focus:ring-2 focus:ring-red-500/10`;
+    return `${base} border-red-200 focus:border-red-400 focus:ring-2 focus:ring-red-200`;
   }
 
-  return `${base} border-white/10 focus:border-yellow-400/60`;
+  return `${base} border-neutral-200 focus:border-neutral-900`;
 };
 
 const obtenerClaseSelect = (tieneError?: boolean) => {
   const base =
-    "premium-select w-full cursor-pointer appearance-none rounded-2xl border bg-[#020817] px-4 py-3 pr-11 text-sm text-white outline-none transition disabled:cursor-not-allowed disabled:opacity-60";
+    "premium-select w-full cursor-pointer appearance-none rounded-2xl border bg-white px-4 py-3 pr-11 text-sm text-neutral-900 outline-none transition disabled:cursor-not-allowed disabled:opacity-60";
 
   if (tieneError) {
-    return `${base} border-red-400/80 focus:border-red-400 focus:ring-2 focus:ring-red-500/10`;
+    return `${base} border-red-200 focus:border-red-400 focus:ring-2 focus:ring-red-200`;
   }
 
-  return `${base} border-white/10 focus:border-yellow-400/60`;
+  return `${base} border-neutral-200 focus:border-neutral-900`;
 };
 
 const FieldError = ({ mensaje }: { mensaje?: string }) => {
   if (!mensaje) return null;
 
   return (
-    <p className="mt-1 flex items-start gap-1.5 text-xs font-medium leading-5 text-red-300">
+    <p className="mt-1 flex items-start gap-1.5 text-xs font-medium leading-5 text-red-700">
       <AlertCircle size={14} className="mt-[2px] shrink-0" />
       {mensaje}
     </p>
@@ -213,10 +213,10 @@ const SolicitarVisitaModal: React.FC<Props> = ({
       title: "Enviando solicitud",
       html: `
         <div style="padding-top: 6px;">
-          <p style="margin: 0; color: #cbd5e1; font-size: 14px;">
+          <p style="margin: 0; color: #444444; font-size: 14px;">
             Estamos registrando tu solicitud de visita.
           </p>
-          <p style="margin: 10px 0 0; color: #facc15; font-size: 13px; font-weight: 600;">
+          <p style="margin: 10px 0 0; color: #7a5a00; font-size: 13px; font-weight: 600;">
             Aguardá un momento...
           </p>
         </div>
@@ -224,8 +224,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
       allowOutsideClick: false,
       allowEscapeKey: false,
       showConfirmButton: false,
-      background: "#111827",
-      color: "#ffffff",
+      background: "#ffffff",
+      color: "#1b1b1b",
       didOpen: () => {
         Swal.showLoading();
       },
@@ -247,9 +247,9 @@ const SolicitarVisitaModal: React.FC<Props> = ({
         title: "Faltan datos",
         text: "Completá los campos marcados para solicitar la visita.",
         icon: "warning",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       return;
@@ -276,18 +276,18 @@ const SolicitarVisitaModal: React.FC<Props> = ({
         title: "Solicitud enviada",
         html: `
           <div style="text-align:center;">
-            <p style="margin:0;color:#cbd5e1;font-size:14px;">
+            <p style="margin:0;color:#444444;font-size:14px;">
               El vendedor recibió tu solicitud de visita.
             </p>
-            <p style="margin:8px 0 0;color:#cbd5e1;font-size:14px;">
+            <p style="margin:8px 0 0;color:#444444;font-size:14px;">
               Te contactará para confirmar la disponibilidad.
             </p>
           </div>
         `,
         icon: "success",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
 
       limpiarFormulario();
@@ -305,9 +305,9 @@ const SolicitarVisitaModal: React.FC<Props> = ({
         title: "No se pudo enviar",
         text: mensaje,
         icon: "error",
-        confirmButtonColor: "#facc15",
-        background: "#111827",
-        color: "#fff",
+        confirmButtonColor: "#ffd02b",
+        background: "#ffffff",
+        color: "#1b1b1b",
       });
     } finally {
       setGuardando(false);
@@ -318,28 +318,28 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/80 px-4 py-5 backdrop-blur-md">
-      <div className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b111c] text-white shadow-2xl">
-        <div className="border-b border-white/10 bg-gradient-to-r from-yellow-400/10 via-white/[0.03] to-emerald-500/10 px-5 py-5 sm:px-6">
+      <div className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-neutral-200 bg-white text-neutral-900 shadow-sm">
+        <div className="border-b border-neutral-200 bg-gradient-to-r from-[#fff6d6] via-transparent to-emerald-50 px-5 py-5 sm:px-6">
           <button
             type="button"
             onClick={cerrar}
             disabled={guardando}
-            className="absolute right-4 top-4 rounded-full border border-white/10 bg-white/10 p-2 text-gray-300 transition hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="absolute right-4 top-4 rounded-full border border-neutral-200 bg-neutral-100 p-2 text-neutral-700 transition hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
             aria-label="Cerrar"
           >
             <X size={19} />
           </button>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/20 bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-yellow-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecd58a] bg-[#fff6d6] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#7a5a00]">
             <CalendarDays size={13} />
             Solicitud de visita
           </div>
 
-          <h2 className="mt-3 pr-10 text-2xl font-semibold tracking-tight text-white">
+          <h2 className="mt-3 pr-10 text-2xl font-semibold tracking-tight text-neutral-900">
             Agendar visita
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-slate-400">
+          <p className="mt-2 text-sm leading-6 text-neutral-600">
             Completá tus datos y proponé una fecha para visitar esta
             publicación. El vendedor te contactará para confirmar.
           </p>
@@ -350,34 +350,34 @@ const SolicitarVisitaModal: React.FC<Props> = ({
           className="premium-scroll max-h-[75vh] overflow-y-auto p-5 sm:p-6"
           noValidate
         >
-          <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-yellow-300">
+          <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7a5a00]">
               Publicación
             </p>
 
-            <h3 className="mt-2 text-lg font-semibold leading-snug text-white">
+            <h3 className="mt-2 text-lg font-semibold leading-snug text-neutral-900">
               {publicacion.titulo}
             </h3>
 
             {publicacion.ubicacion && (
-              <p className="mt-2 text-sm leading-5 text-slate-400">
+              <p className="mt-2 text-sm leading-5 text-neutral-600">
                 {publicacion.ubicacion}
               </p>
             )}
           </div>
 
           {hayErrores && (
-            <div className="mt-5 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-100">
+            <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800">
               <div className="flex gap-2">
                 <AlertCircle
                   size={18}
-                  className="mt-[2px] shrink-0 text-red-300"
+                  className="mt-[2px] shrink-0 text-red-700"
                 />
                 <div>
-                  <p className="font-semibold text-red-100">
+                  <p className="font-semibold text-red-800">
                     Faltan datos para solicitar la visita.
                   </p>
-                  <p className="mt-1 text-red-100/80">
+                  <p className="mt-1 text-red-800">
                     Revisá los campos marcados en rojo y completalos para
                     continuar.
                   </p>
@@ -388,8 +388,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
           <div className="mt-5 grid gap-4">
             <label className="grid gap-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <User size={16} className="text-yellow-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-neutral-800">
+                <User size={16} className="text-[#7a5a00]" />
                 Tu nombre
               </span>
 
@@ -408,8 +408,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
             </label>
 
             <label className="grid gap-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <Phone size={16} className="text-yellow-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-neutral-800">
+                <Phone size={16} className="text-[#7a5a00]" />
                 Tu WhatsApp / teléfono
               </span>
 
@@ -431,8 +431,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-2">
-                <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                  <CalendarDays size={16} className="text-yellow-300" />
+                <span className="flex items-center gap-2 text-sm font-medium text-neutral-800">
+                  <CalendarDays size={16} className="text-[#7a5a00]" />
                   Fecha deseada
                 </span>
 
@@ -455,7 +455,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
                   <CalendarDays
                     size={17}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-yellow-300/80"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7a5a00]"
                   />
                 </div>
 
@@ -463,8 +463,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
               </label>
 
               <label className="grid gap-2">
-                <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                  <Clock size={16} className="text-yellow-300" />
+                <span className="flex items-center gap-2 text-sm font-medium text-neutral-800">
+                  <Clock size={16} className="text-[#7a5a00]" />
                   Hora deseada
                 </span>
 
@@ -493,7 +493,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
 
                   <Clock
                     size={17}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-yellow-300/80"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7a5a00]"
                   />
                 </div>
 
@@ -502,8 +502,8 @@ const SolicitarVisitaModal: React.FC<Props> = ({
             </div>
 
             <label className="grid gap-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <MessageCircle size={16} className="text-yellow-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-neutral-800">
+                <MessageCircle size={16} className="text-[#7a5a00]" />
                 Mensaje adicional
               </span>
 
@@ -514,12 +514,12 @@ const SolicitarVisitaModal: React.FC<Props> = ({
                 }
                 rows={4}
                 placeholder="Ej: Me gustaría visitar la propiedad este sábado, si hay disponibilidad."
-                className="premium-scroll premium-textarea w-full resize-none rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 text-sm leading-6 text-white outline-none placeholder:text-slate-500 focus:border-yellow-400/60"
+                className="premium-scroll premium-textarea w-full resize-none rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm leading-6 text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-900"
               />
             </label>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-emerald-400/15 bg-emerald-500/[0.07] px-4 py-3.5 text-[13px] leading-6 text-emerald-100/85">
+          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-[13px] leading-6 text-emerald-800">
             El vendedor recibirá tu solicitud y te contactará para confirmar si
             la fecha y hora están disponibles.
           </div>
@@ -529,7 +529,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
               type="button"
               onClick={cerrar}
               disabled={guardando}
-              className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-2xl border border-neutral-200 bg-[#fafafa] px-5 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
             >
               Cancelar
             </button>
@@ -537,7 +537,7 @@ const SolicitarVisitaModal: React.FC<Props> = ({
             <button
               type="submit"
               disabled={guardando}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-yellow-300/30 bg-yellow-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#ecd58a] bg-yellow-400 px-5 py-3 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <CheckCircle2 size={18} />
               {guardando ? "Enviando..." : "Solicitar visita"}

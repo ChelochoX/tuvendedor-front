@@ -1540,7 +1540,7 @@ body.tv-modal-vitrina-open {
 .swal2-popup { border-radius: 24px !important; font-family: inherit; }
 .swal2-title, .swal2-html-container { color: #1b1b1b !important; }
 .swal2-html-container:not(:has(*)) { padding: 0 24px !important; text-align: center !important; }
-.swal2-actions button { border-radius: 999px !important; font-weight: 700 !important; min-height: 44px; }
+.swal2-actions button { border-radius: 12px !important; font-weight: 700 !important; min-height: 44px; }
 .swal2-confirm[style*="255, 208, 43"], .swal2-confirm[style*="#ffd02b"] { color: #1b1b1b !important; }
 .swal2-input, .swal2-select, .swal2-textarea { border: 1px solid #c9c9c9 !important; border-radius: 12px !important; background: #fff !important; color: #1b1b1b !important; }
 

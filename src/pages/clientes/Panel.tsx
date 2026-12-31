@@ -135,7 +135,7 @@ const Panel: React.FC = () => {
         </button>
       </div>
 
-      <div className="md:hidden fixed bottom-4 left-4 right-4 flex justify-center z-30">
+      <div data-barra-fija className="md:hidden fixed bottom-4 left-4 right-4 flex justify-center z-30">
         <button
           onClick={() => navigate("/")}
           className="flex items-center justify-center gap-2 w-full bg-yellow-400 text-black font-semibold py-2 rounded-full shadow-md hover:bg-yellow-400 transition-all duration-200"

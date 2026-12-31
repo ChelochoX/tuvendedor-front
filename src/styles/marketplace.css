@@ -92,18 +92,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   min-height: 48px;
-  padding: 0 22px;
-  border-radius: 99px;
-  font-weight: 700;
+  max-width: 100%;
+  padding: 8px 20px;
+  border-radius: 14px;
   background: var(--k);
   color: var(--b2);
-  transition: transform .15s,background .15s;
-  max-width: 100%;
-  padding-block: 8px;
+  font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -.005em;
   text-align: center;
+  transition: transform .15s, background-color .15s, box-shadow .15s;
 }
 .tvm .tv-top-barra .tv-btn {
   white-space: nowrap;
@@ -114,11 +114,62 @@
 .tvm .tv-btn.tv-btn-amarillo {
   background: var(--y);
   color: var(--n);
+  box-shadow: 0 1px 2px rgba(80, 60, 0, .16), 0 6px 16px -6px rgba(214, 160, 0, .5);
 }
 .tvm .tv-btn.tv-btn-borde {
-  background: #fff;
+  background: #ebebed;
   color: var(--k);
-  box-shadow: inset 0 0 0 1px #b9b9b9;
+}
+/* Verde de WhatsApp con letra oscura: se lee bien en claro y en oscuro. */
+.tvm .tv-btn.tv-btn-whatsapp {
+  background: #25d366;
+  color: #06281a;
+  box-shadow: 0 1px 2px rgba(0, 60, 30, .16), 0 6px 16px -6px rgba(20, 150, 75, .5);
+}
+/* Botones de solo ícono: el marcador, el tema y cerrar. */
+.tvm .tv-marcador {
+  display: grid;
+  flex: 0 0 auto;
+  width: 52px;
+  place-items: center;
+  border-radius: 14px;
+  background: #ebebed;
+  color: var(--k);
+  transition: transform .15s, background-color .15s;
+}
+.tvm .tv-marcador:active {
+  transform: scale(.94);
+}
+.tvm .tv-marcador[aria-pressed="true"] {
+  background: var(--y);
+  color: var(--n);
+}
+.tvm .tv-marcador[aria-pressed="true"] .tv-ico {
+  fill: currentColor;
+}
+.tvm .tv-ficha-acciones {
+  display: flex;
+  gap: 10px;
+}
+.tvm .tv-ficha-acciones .tv-btn {
+  flex: 1;
+}
+.tvm .tv-guardados {
+  position: relative;
+}
+.tvm .tv-guardados b {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 21px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--y);
+  color: var(--n);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 21px;
+  text-align: center;
 }
 .tvm .tv-top {
   position: sticky;
@@ -577,8 +628,11 @@
   .tvm .tv-btn.tv-btn-amarillo:hover {
     background: #ffc400;
   }
-  .tvm .tv-btn.tv-btn-borde:hover {
-    background: #f3f3f3;
+  .tvm .tv-btn.tv-btn-whatsapp:hover {
+    background: #1fc25b;
+  }
+  .tvm :is(.tv-btn.tv-btn-borde, .tv-marcador:not([aria-pressed="true"])):hover {
+    background: #dededf;
   }
 }
 
@@ -692,6 +746,7 @@
 }
 .tvm .tv-ficha-caja .tv-btn {
   width: 100%;
+  padding-inline: 12px;
 }
 .tvm .tv-ficha-caja big {
   font-size: 32px;
@@ -706,10 +761,6 @@
   gap: 12px;
   border-top: 1px solid var(--l);
   padding-top: 12px;
-}
-.tvm .tv-btn-whatsapp {
-  background: #17693a;
-  color: #fff;
 }
 .tvm .tv-vendedor {
   display: flex;
@@ -1175,8 +1226,8 @@ body:has(.tvm) {
   width: 44px;
   height: 44px;
   place-items: center;
-  border-radius: 50%;
-  background: #f3f3f3;
+  border-radius: 14px;
+  background: #ebebed;
 }
 
 .tvm .tv-menu h3 {
@@ -1358,7 +1409,7 @@ body:has(.tvm) {
   bottom: 18px;
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 99px;
+  border-radius: 14px;
   background: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   font-weight: 700;
@@ -1604,14 +1655,13 @@ body:has(.tvm) {
   height: 48px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid var(--l);
-  border-radius: 50%;
-  background: #fff;
+  border-radius: 14px;
+  background: #ebebed;
   color: var(--k);
 }
 
 .tvm .tv-tema:hover {
-  background: #f5f5f5;
+  background: #dededf;
 }
 
 .tvm .tv-top-cuenta {

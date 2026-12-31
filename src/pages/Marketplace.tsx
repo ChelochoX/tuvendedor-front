@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useRef,
 } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Cabecera from "../components/Cabecera";
 import CategoriasPanel from "../components/CategoriasPanel";
 import ProductoCard from "../components/ProductoCard";
@@ -39,6 +40,7 @@ import {
 import { esVideo, obtenerPrimeraCuota } from "../utils/publicacionVista";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
+import { conservarGuardados, useGuardados } from "../utils/guardados";
 import "../styles/marketplace.css";
 
 type DatosPreviosRegistro = {
@@ -144,6 +146,17 @@ const Marketplace: React.FC = () => {
 
   const { usuario, puedePublicar } = useUsuario();
 
+  /* Guardados tiene su propia dirección: anda el botón Atrás del celular. */
+  const guardados = useGuardados();
+  const navigate = useNavigate();
+  const { search } = useLocation();
+  const mostrarGuardados =
+    new URLSearchParams(search).get("ver") === "guardados";
+
+  const salirDeGuardados = useCallback(() => {
+    if (new URLSearchParams(search).has("ver")) navigate("/");
+  }, [navigate, search]);
+
   /*
     NUEVO:
     Consume GET /api/banners-publicitarios/home
@@ -151,10 +164,16 @@ const Marketplace: React.FC = () => {
   */
   const { homeTop, homeInline } = useBannersHome();
 
-  const productosEspeciales = productos.filter((p) => p.esTemporada);
+  const productosEspeciales = mostrarGuardados
+    ? []
+    : productos.filter((p) => p.esTemporada);
   const productosNormales = productos.filter((p) => !p.esTemporada);
 
-  const itemsEnGrid = mostrarSoloMias ? productos : productosNormales;
+  const itemsEnGrid = mostrarGuardados
+    ? guardados.flatMap((id) => productos.find((p) => p.id === id) ?? [])
+    : mostrarSoloMias
+      ? productos
+      : productosNormales;
 
   const mostrarCarruselEspeciales =
     !mostrarSoloMias && productosEspeciales.length > 0;
@@ -163,10 +182,11 @@ const Marketplace: React.FC = () => {
     Los banners comerciales aparecen solamente en la vitrina pública.
     No se muestran dentro de "Mis publicaciones".
   */
-  const mostrarBannersPublicitarios = !mostrarSoloMias;
+  const mostrarBannersPublicitarios = !mostrarSoloMias && !mostrarGuardados;
 
   const enPortada =
     !mostrarSoloMias &&
+    !mostrarGuardados &&
     !busqueda &&
     (!categoriaSeleccionada || categoriaSeleccionada.nombre === "Todos");
 
@@ -273,6 +293,7 @@ const Marketplace: React.FC = () => {
       setMostrarSoloMias(true);
       setCategoriaSeleccionada(null);
       setBusqueda("");
+      salirDeGuardados();
     };
 
     window.addEventListener("ver-mis-publicaciones", handleVerMisPublicaciones);
@@ -283,7 +304,7 @@ const Marketplace: React.FC = () => {
         handleVerMisPublicaciones,
       );
     };
-  }, []);
+  }, [salirDeGuardados]);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -293,6 +314,7 @@ const Marketplace: React.FC = () => {
       setBusqueda(texto);
       setCategoriaSeleccionada(null);
       setMostrarSoloMias(false);
+      salirDeGuardados();
     };
 
     window.addEventListener("buscar-productos", handler as EventListener);
@@ -300,7 +322,7 @@ const Marketplace: React.FC = () => {
     return () => {
       window.removeEventListener("buscar-productos", handler as EventListener);
     };
-  }, []);
+  }, [salirDeGuardados]);
 
   useEffect(() => {
     const actualizar = () => {
@@ -333,6 +355,22 @@ const Marketplace: React.FC = () => {
     };
   }, []);
 
+  /* Al entrar a guardados se parte de la lista completa. */
+  useEffect(() => {
+    if (!mostrarGuardados) return;
+
+    setMostrarSoloMias(false);
+    setCategoriaSeleccionada(null);
+    setBusqueda("");
+    window.scrollTo({ top: 0 });
+  }, [mostrarGuardados]);
+
+  useEffect(() => {
+    if (mostrarGuardados && todas.length > 0) {
+      conservarGuardados(new Set(todas.map((p) => p.id)));
+    }
+  }, [mostrarGuardados, todas]);
+
   const handleCrearPublicacion = () => {
     const token = localStorage.getItem("token");
 
@@ -361,6 +399,7 @@ const Marketplace: React.FC = () => {
     setCategoriaSeleccionada(cat);
     setSidebarAbierto(false);
     setMostrarSoloMias(false);
+    salirDeGuardados();
     window.scrollTo({ top: 0 });
   };
 
@@ -468,7 +507,9 @@ const Marketplace: React.FC = () => {
     </div>
   );
 
-  const titulo = mostrarSoloMias
+  const titulo = mostrarGuardados
+    ? "Tus guardados"
+    : mostrarSoloMias
     ? "Mis publicaciones"
     : busqueda
       ? `Resultados para “${busqueda}”`
@@ -481,11 +522,14 @@ const Marketplace: React.FC = () => {
       <div className="tvm">
         <Cabecera
           busqueda={busqueda}
-          setBusqueda={setBusqueda}
+          setBusqueda={(texto) => {
+            setBusqueda(texto);
+            salirDeGuardados();
+          }}
           categorias={categorias}
           categoriasConPublicaciones={categoriasConPublicaciones}
           categoriaSeleccionada={categoriaSeleccionada}
-          mostrandoMias={mostrarSoloMias}
+          mostrandoMias={mostrarSoloMias || mostrarGuardados}
           onSelectCategoria={seleccionarCategoria}
           onCrearPublicacion={handleCrearPublicacion}
           onAbrirMenu={() => setSidebarAbierto(true)}
@@ -601,6 +645,7 @@ const Marketplace: React.FC = () => {
                         setMostrarSoloMias(false);
                         setCategoriaSeleccionada(null);
                         setBusqueda("");
+                        salirDeGuardados();
                       }}
                     >
                       Ver todo
@@ -611,7 +656,9 @@ const Marketplace: React.FC = () => {
                 {itemsEnGrid.length === 0 ? (
                   !mostrarCarruselEspeciales && (
                     <div className="tv-vacio">
-                      No hay publicaciones disponibles.
+                      {mostrarGuardados
+                        ? "Todavía no guardaste publicaciones. Tocá el marcador en la que te guste y la vas a encontrar acá."
+                        : "No hay publicaciones disponibles."}
                     </div>
                   )
                 ) : (

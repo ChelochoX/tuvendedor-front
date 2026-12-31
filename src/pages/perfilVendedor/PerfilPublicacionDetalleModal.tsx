@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
-  Heart,
   MapPin,
   MessageCircle,
   Navigation,
@@ -888,15 +887,7 @@ ${urlPublicacion}`;
           </button>
         </div>
 
-        <div className="mt-2 hidden grid-cols-2 gap-2 lg:grid">
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-xs font-black text-neutral-800 transition hover:bg-neutral-100"
-          >
-            <Heart size={14} />
-            Guardar
-          </button>
-
+        <div className="mt-2 hidden gap-2 lg:grid">
           <button
             type="button"
             onClick={compartirPublicacion}

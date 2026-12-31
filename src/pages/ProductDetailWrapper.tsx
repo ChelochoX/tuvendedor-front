@@ -53,8 +53,6 @@ const ProductDetailWrapper = () => {
   return (
     <ProductDetail
       producto={producto}
-      isFavorite={false}
-      onToggleFavorite={() => {}}
     />
   );
 };

@@ -3,6 +3,7 @@ import React from "react";
 import { useUsuario } from "../context/UsuarioContext";
 import type { Categoria } from "../types/categoria";
 import { iconoDeCategoria } from "../utils/publicacionVista";
+import EnlaceGuardados from "./marketplace/EnlaceGuardados";
 import Icono from "./marketplace/Icono";
 import BotonTema from "../components/tema/BotonTema";
 import Lista from "../propios/Lista";
@@ -92,6 +93,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
                 {logo}
               </button>
               <div className="tv-top-cuenta">
+                <EnlaceGuardados />
                 <BotonTema className="tv-tema" />
                 {cuenta}
               </div>
@@ -176,6 +178,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
                   Publicar
                 </button>
               )}
+              <EnlaceGuardados />
               <BotonTema className="tv-tema" />
               {cuenta}
             </div>

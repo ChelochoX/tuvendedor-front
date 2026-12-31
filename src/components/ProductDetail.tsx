@@ -16,11 +16,12 @@ import { buildProductoShareUrl } from "../config/appConfig";
 import { generarMensajeConsultaWhatsapp } from "../utils/whatsappConsulta";
 import {
   esVideo,
-  formatearContador,
   formatearPrecio,
 } from "../utils/publicacionVista";
 import FilaProductos from "./marketplace/FilaProductos";
 import EtiquetasPublicacion from "./marketplace/EtiquetasPublicacion";
+import BotonGuardar from "./marketplace/BotonGuardar";
+import EnlaceGuardados from "./marketplace/EnlaceGuardados";
 import Icono from "./marketplace/Icono";
 import MarcasPublicacion from "./marketplace/MarcasPublicacion";
 import MediaPublicacion from "./marketplace/MediaPublicacion";
@@ -30,8 +31,6 @@ import BotonTema from "../components/tema/BotonTema";
 
 interface Props {
   producto: Producto;
-  isFavorite: boolean;
-  onToggleFavorite: () => void;
 }
 
 const obtenerUrlMedia = (media: any): string => {
@@ -334,11 +333,7 @@ const obtenerEtiquetaPrecioPrincipal = (producto: Producto): string => {
   return "Precio publicado";
 };
 
-const ProductDetail: React.FC<Props> = ({
-  producto,
-  isFavorite,
-  onToggleFavorite,
-}) => {
+const ProductDetail: React.FC<Props> = ({ producto }) => {
   const navigate = useNavigate();
 
   const descripcionTexto = producto.descripcion?.trim() || "";
@@ -575,6 +570,8 @@ const ProductDetail: React.FC<Props> = ({
             Ver todos los productos
           </button>
 
+          <EnlaceGuardados />
+
           <BotonTema className="tv-tema" />
 
           <button
@@ -600,9 +597,6 @@ const ProductDetail: React.FC<Props> = ({
   };
 
   const mostrarCuotas = producto.mostrarBotonesCompra && cuotas.length > 0;
-  const favoritos = Number(producto.cantidadFavoritos ?? 0).toLocaleString(
-    "es-PY",
-  );
 
   return (
     <div className="tvm">
@@ -653,22 +647,7 @@ const ProductDetail: React.FC<Props> = ({
 
           <EtiquetasPublicacion producto={producto} />
 
-          <MarcasPublicacion
-            producto={producto}
-            corazon={
-              <button
-                type="button"
-                className="tv-fav"
-                onClick={onToggleFavorite}
-                aria-pressed={isFavorite}
-                aria-label={`${favoritos} favoritos`}
-                title={`${favoritos} favoritos`}
-              >
-                <Icono nombre="corazon" tamano={22} />
-                <b>{formatearContador(Number(producto.cantidadFavoritos ?? 0))}</b>
-              </button>
-            }
-          />
+          <MarcasPublicacion producto={producto} />
 
           {totalMedia > 1 && (
             <span className="tv-contador-fotos" aria-hidden="true">
@@ -736,25 +715,22 @@ const ProductDetail: React.FC<Props> = ({
               className="tv-btn tv-btn-whatsapp"
               onClick={handleContactarVendedor}
             >
+              <Icono nombre="whatsapp" tamano={22} />
               Consultar por WhatsApp
             </button>
 
-            <button
-              type="button"
-              className="tv-btn tv-btn-borde"
-              onClick={handleCompartir}
-            >
-              Compartir
-            </button>
+            <div className="tv-ficha-acciones">
+              <button
+                type="button"
+                className="tv-btn tv-btn-borde"
+                onClick={handleCompartir}
+              >
+                <Icono nombre="compartir" tamano={20} />
+                Compartir
+              </button>
 
-            <button
-              type="button"
-              className="tv-btn tv-btn-borde"
-              onClick={onToggleFavorite}
-              aria-pressed={isFavorite}
-            >
-              Guardar
-            </button>
+              <BotonGuardar id={producto.id} />
+            </div>
           </aside>
 
           <div className="tv-texto">
@@ -844,6 +820,7 @@ const ProductDetail: React.FC<Props> = ({
           className="tv-btn tv-btn-whatsapp"
           onClick={handleContactarVendedor}
         >
+          <Icono nombre="whatsapp" tamano={20} />
           WhatsApp
         </button>
       </div>

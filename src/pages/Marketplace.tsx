@@ -10,6 +10,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Cabecera from "../components/Cabecera";
 import CategoriasPanel from "../components/CategoriasPanel";
 import ProductoCard from "../components/ProductoCard";
+import MisPublicaciones from "../components/misPublicaciones/MisPublicaciones";
 import CarruselEspeciales from "../components/CarruselEspeciales";
 import FilaProductos from "../components/marketplace/FilaProductos";
 import PortadaPublica from "../components/marketplace/PortadaPublica";
@@ -142,18 +143,20 @@ const Marketplace: React.FC = () => {
   const [todas, setTodas] = useState<Producto[]>([]);
 
   const [cargando, setCargando] = useState(false);
-  const [mostrarSoloMias, setMostrarSoloMias] = useState(false);
 
   const { usuario, puedePublicar } = useUsuario();
 
-  /* Guardados tiene su propia dirección: anda el botón Atrás del celular. */
+  /* Guardados y Mis publicaciones tienen su propia dirección: anda el botón
+     Atrás y, al volver de una publicación, se sigue en la misma lista. */
   const guardados = useGuardados();
   const navigate = useNavigate();
   const { search } = useLocation();
   const mostrarGuardados =
     new URLSearchParams(search).get("ver") === "guardados";
+  const mostrarSoloMias =
+    new URLSearchParams(search).get("ver") === "mis-publicaciones";
 
-  const salirDeGuardados = useCallback(() => {
+  const volverAPortada = useCallback(() => {
     if (new URLSearchParams(search).has("ver")) navigate("/");
   }, [navigate, search]);
 
@@ -171,9 +174,7 @@ const Marketplace: React.FC = () => {
 
   const itemsEnGrid = mostrarGuardados
     ? guardados.flatMap((id) => productos.find((p) => p.id === id) ?? [])
-    : mostrarSoloMias
-      ? productos
-      : productosNormales;
+    : productosNormales;
 
   const mostrarCarruselEspeciales =
     !mostrarSoloMias && productosEspeciales.length > 0;
@@ -290,10 +291,10 @@ const Marketplace: React.FC = () => {
 
   useEffect(() => {
     const handleVerMisPublicaciones = () => {
-      setMostrarSoloMias(true);
       setCategoriaSeleccionada(null);
       setBusqueda("");
-      salirDeGuardados();
+      navigate("/?ver=mis-publicaciones");
+      window.scrollTo({ top: 0 });
     };
 
     window.addEventListener("ver-mis-publicaciones", handleVerMisPublicaciones);
@@ -304,7 +305,7 @@ const Marketplace: React.FC = () => {
         handleVerMisPublicaciones,
       );
     };
-  }, [salirDeGuardados]);
+  }, [navigate]);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -313,8 +314,7 @@ const Marketplace: React.FC = () => {
 
       setBusqueda(texto);
       setCategoriaSeleccionada(null);
-      setMostrarSoloMias(false);
-      salirDeGuardados();
+      volverAPortada();
     };
 
     window.addEventListener("buscar-productos", handler as EventListener);
@@ -322,7 +322,7 @@ const Marketplace: React.FC = () => {
     return () => {
       window.removeEventListener("buscar-productos", handler as EventListener);
     };
-  }, [salirDeGuardados]);
+  }, [volverAPortada]);
 
   useEffect(() => {
     const actualizar = () => {
@@ -359,7 +359,6 @@ const Marketplace: React.FC = () => {
   useEffect(() => {
     if (!mostrarGuardados) return;
 
-    setMostrarSoloMias(false);
     setCategoriaSeleccionada(null);
     setBusqueda("");
     window.scrollTo({ top: 0 });
@@ -370,6 +369,18 @@ const Marketplace: React.FC = () => {
       conservarGuardados(new Set(todas.map((p) => p.id)));
     }
   }, [mostrarGuardados, todas]);
+
+  /* Si se entra directo a Mis publicaciones, los rubros de la cabecera
+     necesitan igual la lista completa. */
+  const faltanTodas = mostrarSoloMias && todas.length === 0;
+
+  useEffect(() => {
+    if (!faltanTodas) return;
+
+    obtenerPublicaciones()
+      .then(setTodas)
+      .catch((error) => console.error("Error al cargar los rubros:", error));
+  }, [faltanTodas]);
 
   const handleCrearPublicacion = () => {
     const token = localStorage.getItem("token");
@@ -392,14 +403,14 @@ const Marketplace: React.FC = () => {
   const handlePublicacionGuardada = async () => {
     setModalOpen(false);
     setPublicacionAEditar(null);
-    await cargarPublicaciones();
+    /* En silencio: la lista no se desarma y se sigue en el mismo lugar. */
+    await cargarPublicaciones(true);
   };
 
   const seleccionarCategoria = (cat: Categoria) => {
     setCategoriaSeleccionada(cat);
     setSidebarAbierto(false);
-    setMostrarSoloMias(false);
-    salirDeGuardados();
+    volverAPortada();
     window.scrollTo({ top: 0 });
   };
 
@@ -509,8 +520,6 @@ const Marketplace: React.FC = () => {
 
   const titulo = mostrarGuardados
     ? "Tus guardados"
-    : mostrarSoloMias
-    ? "Mis publicaciones"
     : busqueda
       ? `Resultados para “${busqueda}”`
       : enPortada
@@ -524,7 +533,7 @@ const Marketplace: React.FC = () => {
           busqueda={busqueda}
           setBusqueda={(texto) => {
             setBusqueda(texto);
-            salirDeGuardados();
+            volverAPortada();
           }}
           categorias={categorias}
           categoriasConPublicaciones={categoriasConPublicaciones}
@@ -630,63 +639,63 @@ const Marketplace: React.FC = () => {
                 </>
               )}
 
-              <section
-                className="tv-ancho tv-sec"
-                id="todas-las-publicaciones"
-              >
-                <div className="tv-cabecera-seccion">
-                  <h2>{titulo}</h2>
+              {mostrarSoloMias ? (
+                <MisPublicaciones
+                  productos={productos}
+                  onEditar={handleEditarPublicacion}
+                  onEliminado={(id) =>
+                    setProductos((prev) => prev.filter((x) => x.id !== id))
+                  }
+                  onPublicar={handleCrearPublicacion}
+                />
+              ) : (
+                <section
+                  className="tv-ancho tv-sec"
+                  id="todas-las-publicaciones"
+                >
+                  <div className="tv-cabecera-seccion">
+                    <h2>{titulo}</h2>
 
-                  {!enPortada && (
-                    <button
-                      type="button"
-                      className="tv-btn tv-btn-borde"
-                      onClick={() => {
-                        setMostrarSoloMias(false);
-                        setCategoriaSeleccionada(null);
-                        setBusqueda("");
-                        salirDeGuardados();
-                      }}
-                    >
-                      Ver todo
-                    </button>
-                  )}
-                </div>
-
-                {itemsEnGrid.length === 0 ? (
-                  !mostrarCarruselEspeciales && (
-                    <div className="tv-vacio">
-                      {mostrarGuardados
-                        ? "Todavía no guardaste publicaciones. Tocá el marcador en la que te guste y la vas a encontrar acá."
-                        : "No hay publicaciones disponibles."}
-                    </div>
-                  )
-                ) : (
-                  <div className="tv-grilla">
-                    {itemsEnGrid.map((p, index) => (
-                      <Fragment key={p.id}>
-                        <ProductoCard
-                          producto={p}
-                          onEliminado={(id) =>
-                            setProductos((prev) =>
-                              prev.filter((x) => x.id !== id),
-                            )
-                          }
-                          onEditar={handleEditarPublicacion}
-                          mostrarAcciones={mostrarSoloMias}
-                          variant={mostrarSoloMias ? "compact" : "default"}
-                        />
-
-                        {/* En la portada, este banner va entre las filas. */}
-                        {mostrarBannersPublicitarios &&
-                          !enPortada &&
-                          index === Math.min(5, itemsEnGrid.length - 1) &&
-                          bannerIntermedio}
-                      </Fragment>
-                    ))}
+                    {!enPortada && (
+                      <button
+                        type="button"
+                        className="tv-btn tv-btn-borde"
+                        onClick={() => {
+                          setCategoriaSeleccionada(null);
+                          setBusqueda("");
+                          volverAPortada();
+                        }}
+                      >
+                        Ver todo
+                      </button>
+                    )}
                   </div>
-                )}
-              </section>
+
+                  {itemsEnGrid.length === 0 ? (
+                    !mostrarCarruselEspeciales && (
+                      <div className="tv-vacio">
+                        {mostrarGuardados
+                          ? "Todavía no guardaste publicaciones. Tocá el marcador en la que te guste y la vas a encontrar acá."
+                          : "No hay publicaciones disponibles."}
+                      </div>
+                    )
+                  ) : (
+                    <div className="tv-grilla">
+                      {itemsEnGrid.map((p, index) => (
+                        <Fragment key={p.id}>
+                          <ProductoCard producto={p} />
+
+                          {/* En la portada, este banner va entre las filas. */}
+                          {mostrarBannersPublicitarios &&
+                            !enPortada &&
+                            index === Math.min(5, itemsEnGrid.length - 1) &&
+                            bannerIntermedio}
+                        </Fragment>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
             </>
           )}
         </main>

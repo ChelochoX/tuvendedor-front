@@ -31,6 +31,7 @@ import "tippy.js/dist/tippy.css";
 import "tippy.js/themes/light.css";
 import Tippy from "@tippyjs/react";
 import TarjetaPublica from "./marketplace/TarjetaPublica";
+import FilaPublicacion from "./misPublicaciones/FilaPublicacion";
 
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { abrirWhatsapp } from "../utils/whatsapp";
@@ -98,7 +99,7 @@ interface Props {
   onEditar?: (producto: Producto) => void;
   onVerDetalle?: (producto: Producto) => void;
   mostrarAcciones?: boolean;
-  variant?: "default" | "compact";
+  variant?: "default" | "compact" | "fila";
 }
 
 const ProductoCard: React.FC<Props> = ({
@@ -436,9 +437,9 @@ const ProductoCard: React.FC<Props> = ({
     onVerDetalle(producto);
   };
 
-  const handleEliminar = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleEliminar = async (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    e?.stopPropagation();
 
     const confirm = await Swal.fire({
       title: "¿Eliminar publicación?",
@@ -1028,6 +1029,55 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
         cantidadFotos={cantidadFotos}
         categoria={categoriaVisible}
         gestion={`${tituloGestionPublica} · ${subtituloGestionPublica}`}
+      />
+    );
+  }
+
+  /* Mis publicaciones en lista: las mismas acciones, en un renglón. */
+  if (variant === "fila") {
+    const vendida = producto.estado === "Vendido";
+
+    return (
+      <FilaPublicacion
+        producto={producto}
+        onEditar={() => onEditar?.(producto)}
+        acciones={[
+          {
+            clave: "vendido",
+            texto: vendida ? "Ya está vendida" : "Marcar como vendida",
+            inactiva: vendida,
+            hacer: () => void marcarVendidoFlow(),
+          },
+          {
+            clave: "destacar",
+            texto: destacadoActivo
+              ? puedeQuitarDestacado
+                ? "Quitar destacado"
+                : "Destacado activo"
+              : "Destacar",
+            inactiva:
+              operandoDestacado || (destacadoActivo && !puedeQuitarDestacado),
+            hacer: () =>
+              void (destacadoActivo ? quitarDestacadoFlow() : destacarFlow()),
+          },
+          {
+            clave: "especial",
+            texto: especialActivo
+              ? puedeQuitarEspecial
+                ? "Quitar de la temporada"
+                : "En temporada"
+              : "Sumar a una temporada",
+            inactiva:
+              operandoEspecial || (especialActivo && !puedeQuitarEspecial),
+            hacer: () => void activarEspecialFlow(),
+          },
+          {
+            clave: "eliminar",
+            texto: "Eliminar",
+            inactiva: eliminando,
+            hacer: () => void handleEliminar(),
+          },
+        ]}
       />
     );
   }

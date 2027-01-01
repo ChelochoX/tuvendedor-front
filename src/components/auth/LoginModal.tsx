@@ -13,7 +13,7 @@ interface Props {
   onSwitchToRegister: (datosPrevios?: any) => void;
 }
 
-const LOGO_TUVENDEDOR = "/logoTuVendedorDark.png";
+const LOGO_TUVENDEDOR = "/logoTuVendedor.png";
 
 const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
   const [loginInput, setLoginInput] = useState("");
@@ -192,7 +192,7 @@ const LoginModal: React.FC<Props> = ({ open, onClose, onSwitchToRegister }) => {
             <img
               src={LOGO_TUVENDEDOR}
               alt="TuVendedor"
-              className="h-full w-auto rounded-2xl bg-black object-contain px-3 py-1.5"
+              className="tvp-logo h-full w-auto rounded-2xl bg-black object-contain px-3 py-1.5"
             />
           </div>
 

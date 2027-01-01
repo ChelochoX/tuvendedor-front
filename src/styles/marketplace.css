@@ -189,14 +189,22 @@
   display: none;
 }
 .tvm .tv-logo {
+  flex: none;
   justify-self: start;
-  background: #000;
+  height: 64px;
+  padding: 8px 11px;
   border-radius: 14px;
-  padding: 5px 9px;
+  background: #000;
 }
 .tvm .tv-logo img {
-  height: 50px;
+  height: 100%;
   width: auto;
+}
+/* En oscuro el logo va directo sobre el encabezado, sin recuadro. El ancho
+   es el mismo, así nada se mueve al cambiar de modo. */
+html[data-tema="oscuro"] .tvm .tv-logo {
+  padding: 3px 2px;
+  background: none;
 }
 .tvm .tv-top-acciones {
   display: flex;
@@ -870,8 +878,9 @@
     align-items: center;
     margin-bottom: 10px;
   }
-  .tvm .tv-logo img {
-    height: 40px;
+  .tvm .tv-logo {
+    height: 52px;
+    padding: 6px 8px;
   }
   .tvm .tv-buscador {
     min-height: 56px;
@@ -2228,4 +2237,31 @@ html[data-tema="oscuro"] .tvm {
   right: 16px;
   bottom: 72px;
   left: auto;
+}
+
+/* En celular el texto no entra junto al logo y los íconos: queda la casa. */
+.tvm .tv-ver-todos .tv-ico {
+  display: none;
+}
+@media (max-width: 700px) {
+  .tvm .tv-ver-todos {
+    flex: 0 0 auto;
+    width: 48px;
+    padding: 0;
+  }
+  .tvm .tv-ver-todos span {
+    display: none;
+  }
+  .tvm .tv-ver-todos .tv-ico {
+    display: block;
+  }
+}
+@media (max-width: 359px) {
+  .tvm .tv-ficha-barra,
+  .tvm .tv-ficha-barra-acciones {
+    gap: 6px;
+  }
+  .tvm .tv-ficha-barra-acciones > * {
+    width: 42px;
+  }
 }

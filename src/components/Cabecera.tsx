@@ -23,7 +23,7 @@ interface CabeceraProps {
   onAnunciar: () => void;
 }
 
-const LOGO_TUVENDEDOR = "/logoTuVendedorDark.png";
+const LOGO_TUVENDEDOR = "/logoTuVendedor.png";
 
 const Cabecera: React.FC<CabeceraProps> = ({
   busqueda,
@@ -51,7 +51,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
     !mostrandoMias && (!categoriaSeleccionada || categoriaSeleccionada.id === 0);
 
   const logo = (
-    <img src={LOGO_TUVENDEDOR} alt="TuVendedor" width={83} height={50} />
+    <img src={LOGO_TUVENDEDOR} alt="TuVendedor" width={89} height={48} />
   );
 
   const cuenta = usuario ? (

@@ -554,20 +554,22 @@ const ProductDetail: React.FC<Props> = ({ producto }) => {
           aria-label="Ir al inicio de TuVendedor"
         >
           <img
-            src="/logoTuVendedorDark.png"
+            src="/logoTuVendedor.png"
             alt="TuVendedor"
-            width={83}
-            height={50}
+            width={89}
+            height={48}
           />
         </button>
 
         <div className="tv-ficha-barra-acciones">
           <button
             type="button"
-            className="tv-btn tv-btn-borde"
+            className="tv-btn tv-btn-borde tv-ver-todos"
             onClick={() => navigate("/")}
+            aria-label="Ver todos los productos"
           >
-            Ver todos los productos
+            <Icono nombre="casa" tamano={22} />
+            <span>Ver todos los productos</span>
           </button>
 
           <EnlaceGuardados />

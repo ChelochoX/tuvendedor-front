@@ -9,10 +9,10 @@ const BridgeProduct = () => {
         {/* LOGO CON GLOW Y BORDES SUAVES */}
         <div className="mb-6">
           <img
-            src="/logoTuVendedorDark.png"
+            src="/logoTuVendedor.png"
             alt="TuVendedor"
             className="
-              w-56 md:w-64
+              tvp-logo w-56 md:w-64
               rounded-3xl
               overflow-hidden
               bg-black p-4

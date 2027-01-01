@@ -846,3 +846,10 @@ input::-ms-reveal {
     display: none;
   }
 }
+
+/* Logo en modo oscuro: sin recuadro, directo sobre el fondo. */
+html[data-tema="oscuro"] img.tvp-logo {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}

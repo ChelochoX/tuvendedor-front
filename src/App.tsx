@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import RoutesHandler from "./router";
+import VolverArriba from "./propios/VolverArriba";
 import { registrarMetaPageViewPorRuta } from "./utils/metaPixel";
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <RoutesHandler />
+      <VolverArriba />
     </div>
   );
 }

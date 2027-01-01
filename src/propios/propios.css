@@ -14,6 +14,12 @@ html[data-tema="oscuro"] {
   scrollbar-color: var(--tvp-barra) transparent;
   scrollbar-width: thin;
 }
+/* Celular: la misma barra, más suave. */
+@media (hover: none) {
+  * {
+    scrollbar-color: rgba(168, 128, 0, 0.4) transparent; /* oscuro: no */
+  }
+}
 /* Chrome, Edge y Safari en computadora: más finas y redondeadas. */
 @media (hover: hover) and (pointer: fine) {
   @supports selector(::-webkit-scrollbar) {
@@ -474,17 +480,16 @@ html[data-tema="oscuro"] {
 
 /* ---------- Botones de avisos y paneles ---------- */
 button.tvp-boton {
-  min-height: 40px;
-  padding: 8px 18px;
-  border: 1px solid #c9c9c9;
-  border-radius: 99px;
-  background: #ffffff;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: #ebebed;
   color: #1b1b1b;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
 }
 button.tvp-boton.tvp-principal {
-  border-color: #ffd02b;
   background: #ffd02b;
   color: #141414;
 }
@@ -609,7 +614,7 @@ input::-ms-reveal {
 .tvp-archivo-boton {
   flex: none;
   padding: 9px 16px;
-  border-radius: 99px;
+  border-radius: 12px;
   background: #ffd02b;
   color: #141414;
   font-weight: 700;
@@ -711,15 +716,133 @@ input::-ms-reveal {
 /* Avisos sin color propio: los colores de la marca, no los de la librería. */
 .swal2-popup
   .swal2-styled.swal2-confirm:not(
-    [style*="rgb"],
-    [style*="#"],
+    [style*="confirm-button-background-color"],
     [class*="bg-"]
   ) {
   background-color: #ffd02b;
   color: #141414;
 }
-.swal2-popup
-  .swal2-styled.swal2-cancel:not([style*="rgb"], [style*="#"], [class*="bg-"]) {
-  background-color: #ededed;
+.swal2-popup .swal2-styled.swal2-cancel:not([class*="bg-"]) {
+  background-color: #ebebed;
   color: #1b1b1b;
+}
+
+/* ---------- Botones de todo el sitio ----------
+   Una sola forma y tres pesos: principal (amarillo), WhatsApp (verde) y
+   secundario (gris suave, sin borde). Vale para las pantallas internas. */
+:is(button, a, label):is(
+    [class~="bg-yellow-400"],
+    [class~="bg-[#166a3c]"],
+    [class~="bg-red-500"],
+    [class~="bg-red-600"]
+  ):is([class*="px-"], [class~="w-full"]),
+:is(button, a):is(
+    [class*="font-black"],
+    [class*="font-extrabold"],
+    [class*="font-bold"],
+    [class*="font-semibold"],
+    [class*="font-medium"]
+  )[class*="px-"][class*="rounded-"]:not(
+    [aria-haspopup],
+    [class~="group"],
+    [class~="text-left"]
+  ),
+.swal2-popup .swal2-styled {
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+:is(button, a):is([class*="px-"], [class*="p-2"])[class*="rounded-"]:not(
+    [class~="group"],
+    :disabled
+  ):active,
+.swal2-popup .swal2-styled:active {
+  transform: scale(0.97);
+}
+:is(button, a, label)[class~="bg-yellow-400"][class*="px-"] {
+  box-shadow: 0 1px 2px rgba(80, 60, 0, 0.14), 0 5px 14px -6px rgba(214, 160, 0, 0.45);
+}
+:is(button, a, span, div)[class~="bg-[#166a3c]"] {
+  background-color: #25d366;
+  color: #06281a;
+  box-shadow: 0 1px 2px rgba(0, 60, 30, 0.14), 0 5px 14px -6px rgba(20, 150, 75, 0.45);
+}
+/* Secundarios: sin contorno, con un gris suave. */
+:is(button, a):is(
+    [class~="border-neutral-200"][class~="bg-[#fafafa]"],
+    [class~="border-neutral-200"][class~="bg-white"],
+    [class~="border-neutral-300"][class*="px-"],
+    [class~="border-neutral-300"][class~="h-10"]
+  ):is([class*="font-"], [class*="p-2"], [class~="w-10"]):not(
+    [aria-haspopup],
+    [role],
+    [class~="group"],
+    [class~="text-left"]
+  ) {
+  border-radius: 12px;
+  border-color: transparent;
+  background-color: #ebebed;
+}
+@media (hover: hover) {
+  :is(button, a)[class~="bg-[#166a3c]"]:hover {
+    background-color: #1fc25b;
+  }
+  :is(button, a):is(
+      [class~="border-neutral-200"],
+      [class~="border-neutral-300"]
+    )[class~="hover:bg-neutral-100"]:not(
+      [aria-haspopup],
+      [class~="group"],
+      [class~="text-left"]
+    ):hover {
+    background-color: #dededf;
+  }
+}
+
+/* ---------- Volver arriba ---------- */
+.tvp-subir {
+  position: fixed;
+  right: 16px;
+  z-index: 29;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffd02b;
+  color: #141414;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.15s;
+}
+.tvp-subir[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.tvp-subir:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .tvp-subir:hover {
+    background: #ffc400;
+  }
+}
+@media (min-width: 701px) {
+  .tvp-subir {
+    right: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tvp-subir {
+    transition: none;
+  }
+}
+@media print {
+  .tvp-subir {
+    display: none;
+  }
 }

@@ -211,7 +211,7 @@
   min-height: 46px;
   padding: 8px 22px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -230,8 +230,8 @@
 }
 
 .banner-publicidad__boton--whatsapp {
-  background: #166a3c;
-  color: #fff;
+  background: #25d366;
+  color: #06281a;
 }
 
 @media (max-width: 767px) {

@@ -367,6 +367,7 @@ ${ICONO_CHECK} Favor confirmar disponibilidad y total final. Gracias.`;
       <button
         type="button"
         onClick={() => setAbierto(true)}
+        data-barra-fija
         className="fixed bottom-3 left-1/2 z-[9990] flex w-[calc(100%-24px)] max-w-[820px] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-[#ecd58a] bg-white px-3 py-2.5 text-neutral-900 shadow-2xl shadow-black/10 backdrop-blur-md transition hover:border-neutral-400 sm:bottom-5 sm:px-4 sm:py-3"
       >
         <span className="flex min-w-0 items-center gap-3">

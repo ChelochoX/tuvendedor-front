@@ -7,18 +7,16 @@ import Icono from "./Icono";
 
 interface Props {
   producto: Producto;
-  /** Reemplaza al corazón de las tarjetas (lo usa la ficha del producto). */
-  corazon?: React.ReactNode;
 }
 
 /** Corazón con sus favoritos y ojo con las vistas, sobre la foto. */
-const MarcasPublicacion: React.FC<Props> = ({ producto, corazon }) => {
+const MarcasPublicacion: React.FC<Props> = ({ producto }) => {
   const cantidad = Number(producto.cantidadVistas ?? 0);
   const vistas = cantidad.toLocaleString("es-PY");
 
   return (
     <span className="tv-marcas">
-      {corazon ?? <FavoritoButton producto={producto} apariencia="publica" />}
+      <FavoritoButton producto={producto} apariencia="publica" />
 
       <span
         className="tv-marca"

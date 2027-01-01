@@ -10,6 +10,7 @@ import { AVATAR_POR_DEFECTO } from "./Cabecera";
 import Icono, { NombreIcono } from "./marketplace/Icono";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
+import { RUTA_GUARDADOS, useGuardados } from "../utils/guardados";
 import BotonTema from "../components/tema/BotonTema";
 
 interface Props {
@@ -94,6 +95,13 @@ const CategoriasPanel: React.FC<Props> = ({
 
   const irADashboardComercial = () => {
     navigate("/admin/dashboard-comercial");
+    onCerrarSidebar?.();
+  };
+
+  const guardados = useGuardados();
+
+  const verGuardados = () => {
+    navigate(RUTA_GUARDADOS);
     onCerrarSidebar?.();
   };
 
@@ -215,6 +223,15 @@ const CategoriasPanel: React.FC<Props> = ({
                   irABannersPublicitarios,
                 )}
               </>
+            )}
+
+            <h3>Tus guardados</h3>
+            {opcion(
+              "marcador",
+              guardados.length
+                ? `Ver guardados (${guardados.length})`
+                : "Ver guardados",
+              verGuardados,
             )}
 
             <h3>Apariencia</h3>

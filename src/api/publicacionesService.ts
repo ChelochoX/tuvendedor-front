@@ -434,6 +434,54 @@ export const enviarSugerencia = async (comentario: string): Promise<void> => {
 };
 
 /**
+ * Cambia solo el precio. La API guarda la publicación completa, así que se
+ * reenvían los demás datos tal como están. Sin "GestionarImagenes" las fotos
+ * no se tocan.
+ */
+export const cambiarPrecio = async (
+  producto: Producto,
+  precio: number,
+): Promise<void> => {
+  const plan = producto.planCredito as any;
+  const cuotas: any[] = Array.isArray(plan) ? plan : plan?.opciones || [];
+  const formData = new FormData();
+
+  const datos: Record<string, unknown> = {
+    Titulo: producto.nombre,
+    Descripcion: producto.descripcion,
+    Precio: precio,
+    Moneda: producto.moneda || "PYG",
+    Categoria: producto.categoria,
+    IdModeloProducto: producto.idModeloProducto,
+    CanalPublicacion: producto.canalPublicacion || "MARKETPLACE",
+    Ubicacion: producto.ubicacion,
+    Latitud: producto.latitud,
+    Longitud: producto.longitud,
+    GoogleMapsUrl: producto.googleMapsUrl,
+    MostrarBotonesCompra: Boolean(producto.mostrarBotonesCompra),
+    PermiteDelivery: Boolean(producto.permiteDelivery),
+  };
+
+  Object.entries(datos).forEach(([clave, valor]) => {
+    if (valor !== null && valor !== undefined && valor !== "")
+      formData.append(clave, String(valor));
+  });
+
+  cuotas.forEach((opcion, i) => {
+    formData.append(
+      `PlanCredito[${i}].Cuotas`,
+      String(opcion.cuotas ?? opcion.Cuotas),
+    );
+    formData.append(
+      `PlanCredito[${i}].ValorCuota`,
+      String(Math.round(opcion.valorCuota ?? opcion.ValorCuota)),
+    );
+  });
+
+  await actualizarPublicacion(producto.id, formData);
+};
+
+/**
  * Marca publicación como vendida.
  */
 export const marcarComoVendido = async (

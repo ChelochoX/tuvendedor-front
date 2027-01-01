@@ -314,7 +314,7 @@ const MiPerfil: React.FC = () => {
               <h2>Tu negocio</h2>
               <div className="tv-perfil-campos">
                 {campo("nombreNegocio", "Nombre del negocio", {
-                  maxLength: 100,
+                  maxLength: 150,
                   required: obligatorio("nombreNegocio"),
                   ayuda: "Es el nombre que se ve en tus publicaciones.",
                 })}

@@ -43,3 +43,14 @@ export const avisar = async (mensaje: string): Promise<void> => {
     confirmButtonText: "Aceptar",
   });
 };
+
+/** Avisa, con nuestro diseño, que algo salió bien. */
+export const avisarListo = async (texto: string): Promise<void> => {
+  await Swal.fire({
+    ...ESTILO,
+    title: "¡Listo!",
+    text: texto,
+    icon: "success",
+    confirmButtonText: "Aceptar",
+  });
+};

@@ -10,7 +10,7 @@ import Avatar from "../../components/Avatar";
 import Icono from "../../components/marketplace/Icono";
 import BotonTema from "../../components/tema/BotonTema";
 import { useUsuario } from "../../context/UsuarioContext";
-import { avisar, confirmar } from "../../propios/avisos";
+import { avisar, avisarListo, confirmar } from "../../propios/avisos";
 import Lista from "../../propios/Lista";
 import type {
   CambioFoto,
@@ -45,7 +45,6 @@ const MiPerfil: React.FC = () => {
   const [aRecortar, setARecortar] = useState<File | null>(null);
   const [rubros, setRubros] = useState<string[]>([]);
   const [guardando, setGuardando] = useState(false);
-  const [guardado, setGuardado] = useState(false);
 
   const cargar = useCallback(async () => {
     if (!localStorage.getItem("token")) {
@@ -126,7 +125,6 @@ const MiPerfil: React.FC = () => {
     (campo: keyof DatosEditablesPerfil) =>
     (evento: { target: { value: string } }) => {
       const { value } = evento.target;
-      setGuardado(false);
       setForm((actual) => actual && { ...actual, [campo]: value });
     };
 
@@ -142,12 +140,12 @@ const MiPerfil: React.FC = () => {
       setPerfil(datos);
       setForm(aFormulario(datos));
       setFoto(null);
-      setGuardado(true);
 
       // El menú y la cabecera toman el nombre y la foto de acá.
       localStorage.setItem("usuario", datos.nombreUsuario);
       localStorage.setItem("fotoUrl", datos.fotoPerfil);
       window.dispatchEvent(new Event("usuario-actualizado"));
+      void avisarListo("Tus cambios se guardaron.");
     } catch (error: any) {
       if (error?.response?.status === 401) {
         void avisar("Tu sesión se venció. Volvé a iniciar sesión para guardar.");
@@ -274,7 +272,6 @@ const MiPerfil: React.FC = () => {
                 type="button"
                 className="tv-btn tv-btn-borde"
                 onClick={() => {
-                  setGuardado(false);
                   setFoto(perfil.fotoPerfil.trim() ? "quitar" : null);
                 }}
               >
@@ -385,14 +382,10 @@ const MiPerfil: React.FC = () => {
 
         <div
           className="tv-perfil-guardar"
-          data-visible={hayCambios || guardado || undefined}
+          data-visible={hayCambios || undefined}
         >
           <p role="status">
-            {hayCambios
-              ? "Tenés cambios sin guardar"
-              : guardado
-                ? "Listo, tus cambios se guardaron"
-                : ""}
+            {hayCambios ? "Tenés cambios sin guardar" : ""}
           </p>
           {hayCambios && (
             <>
@@ -445,7 +438,6 @@ const MiPerfil: React.FC = () => {
           archivo={aRecortar}
           onListo={(nueva) => {
             setARecortar(null);
-            setGuardado(false);
             setFoto(nueva);
           }}
           onCancelar={cancelarRecorte}

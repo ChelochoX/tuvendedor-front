@@ -6,7 +6,7 @@ import { useUsuario } from "../context/UsuarioContext";
 import Swal from "sweetalert2";
 import { enviarSugerencia as enviarSugerenciaService } from "../api/publicacionesService";
 import SugerenciaModal from "./SugerenciaModal";
-import { AVATAR_POR_DEFECTO } from "./Cabecera";
+import Avatar from "./Avatar";
 import Icono, { NombreIcono } from "./marketplace/Icono";
 import { ADMIN_WHATSAPP } from "../config/comercialConfig";
 import { construirLinkWhatsapp } from "../utils/whatsapp";
@@ -149,10 +149,7 @@ const CategoriasPanel: React.FC<Props> = ({
                   className="tv-menu-perfil"
                   onClick={irAMiPerfil}
                 >
-                  <img
-                    src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
-                    alt=""
-                  />
+                  <Avatar url={usuario.fotoUrl} />
                   <span>
                     <b>{usuario.nombreUsuario || "Usuario"}</b>
                     Editar mi perfil
@@ -189,20 +186,29 @@ const CategoriasPanel: React.FC<Props> = ({
             )}
 
             {puedePublicar && (
-              <>
-                <button
-                  type="button"
-                  className="tv-btn tv-btn-amarillo"
-                  style={{ width: "100%" }}
-                  onClick={() => {
-                    onCrearPublicacion();
-                    onCerrarSidebar?.();
-                  }}
-                >
-                  <Icono nombre="mas" tamano={20} />
-                  Crear publicación
-                </button>
+              <button
+                type="button"
+                className="tv-btn tv-btn-amarillo"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  onCrearPublicacion();
+                  onCerrarSidebar?.();
+                }}
+              >
+                <Icono nombre="mas" tamano={20} />
+                Crear publicación
+              </button>
+            )}
 
+            {usuario && (
+              <>
+                <h3>Mi cuenta</h3>
+                {opcion("usuario", "Mi perfil", irAMiPerfil)}
+              </>
+            )}
+
+            {puedePublicar && (
+              <>
                 <h3>Mi negocio</h3>
                 {opcion("lista", "Mis publicaciones", verMisPublicaciones)}
                 {opcion("vitrina", "Mi vitrina pública", irAMiVitrinaPublica)}

@@ -6,7 +6,7 @@ import {
   obtenerMiPerfilUsuario,
 } from "../../api/perfilUsuarioService";
 import { obtenerCategorias } from "../../api/publicacionesService";
-import { AVATAR_POR_DEFECTO } from "../../components/Cabecera";
+import Avatar from "../../components/Avatar";
 import Icono from "../../components/marketplace/Icono";
 import BotonTema from "../../components/tema/BotonTema";
 import { useUsuario } from "../../context/UsuarioContext";
@@ -243,10 +243,7 @@ const MiPerfil: React.FC = () => {
       <form className="tv-perfil" onSubmit={guardar}>
         <section className="tv-perfil-quien" aria-label="Foto de perfil">
           <div className="tv-perfil-foto">
-            <img
-              src={fotoVisible || AVATAR_POR_DEFECTO}
-              alt="Tu foto de perfil"
-            />
+            <Avatar url={fotoVisible} alt="Tu foto de perfil" />
           </div>
 
           <div className="tv-perfil-nombre">

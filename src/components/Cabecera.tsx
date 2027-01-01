@@ -3,6 +3,7 @@ import React from "react";
 import { useUsuario } from "../context/UsuarioContext";
 import type { Categoria } from "../types/categoria";
 import { iconoDeCategoria } from "../utils/publicacionVista";
+import Avatar from "./Avatar";
 import EnlaceGuardados from "./marketplace/EnlaceGuardados";
 import Icono from "./marketplace/Icono";
 import BotonTema from "../components/tema/BotonTema";
@@ -23,8 +24,6 @@ interface CabeceraProps {
 }
 
 const LOGO_TUVENDEDOR = "/logoTuVendedorDark.png";
-export const AVATAR_POR_DEFECTO =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ffd02b'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%231b1b1b'/%3E%3Cpath d='M6 40c0-10 6-15 14-15s14 5 14 15z' fill='%231b1b1b'/%3E%3C/svg%3E";
 
 const Cabecera: React.FC<CabeceraProps> = ({
   busqueda,
@@ -62,11 +61,7 @@ const Cabecera: React.FC<CabeceraProps> = ({
       onClick={onAbrirMenu}
       aria-label="Abrir mi menú"
     >
-      <img
-        className="tv-avatar"
-        src={usuario.fotoUrl?.trim() || AVATAR_POR_DEFECTO}
-        alt=""
-      />
+      <Avatar className="tv-avatar" url={usuario.fotoUrl} />
       <span className="tv-nombre-usuario">
         {usuario.nombreUsuario?.trim() || "Usuario"}
       </span>

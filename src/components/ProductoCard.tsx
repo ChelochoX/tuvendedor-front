@@ -1064,9 +1064,9 @@ Quiero activar este servicio. Me confirmás la forma de pago y el plan disponibl
             clave: "especial",
             texto: especialActivo
               ? puedeQuitarEspecial
-                ? "Quitar especial"
-                : "Especial activo"
-              : "Hacer especial",
+                ? "Quitar de la temporada"
+                : "En temporada"
+              : "Sumar a una temporada",
             inactiva:
               operandoEspecial || (especialActivo && !puedeQuitarEspecial),
             hacer: () => void activarEspecialFlow(),

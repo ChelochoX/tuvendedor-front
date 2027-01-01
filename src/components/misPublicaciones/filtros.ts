@@ -66,7 +66,7 @@ export const faltaModelo = (p: Producto) =>
 /** Accesos para revisar. Solo se ofrecen los que tienen alguna publicación. */
 export const REVISIONES: [string, string, (p: Producto) => boolean][] = [
   ["destacadas", "Destacadas", (p) => Boolean(p.esDestacada)],
-  ["especiales", "Especiales", (p) => Boolean(p.esTemporada)],
+  ["especiales", "En temporada", (p) => Boolean(p.esTemporada)],
   ["vendidas", "Vendidas", estaVendida],
   [
     "una-foto",

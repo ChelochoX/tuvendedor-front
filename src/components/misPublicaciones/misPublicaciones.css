@@ -1,0 +1,414 @@
+/* Mis publicaciones: búsqueda, filtros y lista de gestión.
+   Los tonos oscuros los agrega postcss-oscuro.cjs. */
+.tvm .mp .tv-cabecera-seccion {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.tvm .mp :is(.mp-vista, .mp-rubros) {
+  display: flex;
+  gap: 4px;
+}
+.tvm .mp .mp-vista {
+  padding: 4px;
+  border-radius: 14px;
+  background: #ebebed;
+}
+.tvm .mp .mp-vista button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tvm .mp .mp-vista button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+/* En oscuro, la opción elegida va más clara que el resto, no más oscura. */
+html[data-tema="oscuro"] .tvm .mp .mp-vista button[aria-pressed="true"] {
+  background: #5d6069;
+}
+.tvm .mp .mp-rubros {
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gut)) 14px;
+  padding: 2px var(--gut);
+}
+.tvm .mp .mp-rubros button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #d5d5d5;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tvm .mp .mp-rubros span {
+  color: var(--g);
+  font-weight: 500;
+}
+.tvm .mp .mp-rubros button[aria-pressed="true"] {
+  border-color: var(--y);
+  background: var(--y);
+  color: var(--n);
+}
+.tvm .mp .mp-rubros button[aria-pressed="true"] span {
+  color: inherit;
+}
+
+/* ---------- Búsqueda y filtros ---------- */
+.tvm .mp .mp-barra {
+  display: flex;
+  gap: 10px;
+}
+.tvm .mp .mp-filtros {
+  display: flex;
+  flex: 2.6;
+  gap: 10px;
+}
+.tvm .mp .mp-filtros > * {
+  flex: 1;
+}
+.tvm .mp .mp-filtros > .mp-montos {
+  display: flex;
+  flex: 1.7;
+}
+.tvm .mp .mp-montos > * {
+  flex: 1;
+}
+.tvm .mp .mp-montos > :first-child {
+  border-radius: 14px 0 0 14px;
+}
+.tvm .mp .mp-montos > :last-child {
+  margin-left: -1px;
+  border-radius: 0 14px 14px 0;
+}
+.tvm .mp .mp-campo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 58px;
+  padding: 6px 14px;
+  border: 1px solid #cfcfcf;
+  border-radius: 14px;
+  background: #fff;
+}
+.tvm .mp .mp-campo:focus-within {
+  position: relative;
+  border-color: var(--k);
+}
+.tvm .mp .mp-campo > span {
+  color: var(--g);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tvm .mp .mp-campo :is(input, .tvp-campo) {
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+.tvm .mp .mp-campo input::placeholder {
+  color: #6b6b6b;
+  font-weight: 400;
+  opacity: 1;
+}
+.tvm .mp .mp-buscar {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.tvm .mp .mp-buscar input {
+  flex: 1;
+  height: 44px;
+  text-overflow: ellipsis;
+}
+.tvm .mp .mp-buscar button {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 44px;
+  margin-right: -10px;
+  place-items: center;
+}
+.tvm .mp .mp-abrir {
+  display: none;
+}
+.tvm .mp .mp-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 12px 0 10px;
+}
+.tvm .mp .mp-resultado p {
+  margin-right: 6px;
+  color: var(--g);
+  font-weight: 600;
+}
+.tvm .mp .mp-activo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: #ebebed;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tvm .mp .mp-limpiar {
+  min-height: 38px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tvm .mp .tv-vacio .tv-btn {
+  margin-top: 16px;
+}
+
+/* ---------- Lista ---------- */
+.tvm .mp .mp-lista {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--l);
+  list-style: none;
+}
+.tvm .mp .mp-fila {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) 218px 112px auto;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--l);
+}
+.tvm .mp .mp-foto {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eee;
+}
+.tvm .mp .mp-foto :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tvm .mp .mp-datos > a {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.tvm .mp .mp-datos > a:hover {
+  text-decoration: underline;
+}
+.tvm .mp .mp-datos p,
+.tvm .mp .mp-precio small,
+.tvm .mp .mp-numeros {
+  color: var(--g);
+  font-size: 14px;
+}
+.tvm .mp .mp-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.tvm .mp .mp-marcas span {
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: #ebebed;
+  color: var(--k);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tvm .mp .mp-marcas .oro {
+  background: #fff0b8;
+  color: #6b4e00;
+}
+.tvm .mp .mp-marcas .falta {
+  background: #fde4dc;
+  color: #93330f;
+}
+.tvm .mp .mp-precio > * {
+  display: block;
+}
+.tvm .mp .mp-precio b {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.tvm .mp .mp-precio:not(.mp-precio-editar) > button {
+  padding: 3px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tvm .mp .mp-precio-editar label span {
+  color: var(--g);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tvm .mp .mp-precio-editar input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #b9b9b9;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.tvm .mp .mp-precio-editar > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.tvm .mp .mp-precio-editar button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tvm .mp .mp-precio-editar .mp-guardar {
+  background: var(--y);
+  color: var(--n);
+}
+.tvm .mp button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.tvm .mp .mp-numeros span {
+  display: block;
+}
+.tvm .mp .mp-acciones {
+  display: flex;
+  gap: 8px;
+}
+.tvm .mp .mp-mas {
+  padding-inline: 14px;
+}
+.tvm .mp .mp-vendida :is(.mp-foto, .mp-datos > a, .mp-precio) {
+  opacity: 0.6;
+}
+
+@media (max-width: 1180px) {
+  .tvm .mp .mp-barra {
+    flex-wrap: wrap;
+  }
+  .tvm .mp .mp-buscar {
+    flex: 1 1 260px;
+  }
+  .tvm .mp .mp-filtros {
+    flex: 1 1 100%;
+  }
+  .tvm .mp .mp-fila {
+    grid-template-columns: 68px minmax(0, 1fr) 200px auto;
+    row-gap: 0;
+  }
+  .tvm .mp .mp-numeros {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2 / 4;
+    gap: 14px;
+  }
+  .tvm .mp :is(.mp-foto, .mp-acciones) {
+    grid-row: 1 / 3;
+  }
+  .tvm .mp .mp-acciones {
+    grid-column: 4;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Solo el dibujo: así entra al lado del título. */
+  .tvm .mp .mp-vista button {
+    width: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .tvm .mp .mp-vista button span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .tvm .mp .mp-buscar {
+    flex: 1;
+    min-height: 52px;
+  }
+  .tvm .mp .mp-abrir {
+    display: inline-flex;
+    flex: none;
+    padding-inline: 16px;
+  }
+  .tvm .mp .mp-filtros {
+    display: none;
+  }
+  .tvm .mp .mp-filtros.abiertos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tvm .mp .mp-filtros > .mp-montos {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .tvm .mp .mp-filtros > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .tvm .mp .mp-fila {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 0;
+  }
+  .tvm .mp .mp-foto {
+    grid-row: 1 / 3;
+    align-self: start;
+    width: 84px;
+    height: 84px;
+  }
+  .tvm .mp :is(.mp-datos, .mp-precio) {
+    grid-row: auto;
+    grid-column: 2 / 4;
+  }
+  /* Rubro y cambio de precio: el rubro ya se filtra arriba y el precio se
+     cambia desde el menú de la fila. */
+  .tvm .mp .mp-datos > p:not(.mp-marcas),
+  .tvm .mp .mp-precio:not(.mp-precio-editar) > button {
+    display: none;
+  }
+  .tvm .mp .mp-precio:not(.mp-precio-editar) {
+    align-self: start;
+  }
+  .tvm .mp .mp-numeros {
+    grid-row: 3;
+    grid-column: 1 / 3;
+  }
+  .tvm .mp .mp-acciones {
+    grid-row: 3;
+    grid-column: 3;
+  }
+  .tvm .mp .mp-acciones .tv-btn {
+    min-height: 44px;
+  }
+}

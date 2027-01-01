@@ -117,7 +117,8 @@ document.addEventListener(
     if (errorVisible) return;
     errorVisible = true;
     const campo = evento.target as HTMLInputElement;
-    campo.scrollIntoView({ block: "center" });
+    // Sin animación: el mensaje se cierra al desplazar la página.
+    campo.scrollIntoView({ block: "center", behavior: "instant" });
     campo.focus({ preventScroll: true });
     ocultarAyuda();
 

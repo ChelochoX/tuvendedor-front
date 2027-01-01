@@ -1221,6 +1221,21 @@ body:has(.tvm) {
   object-fit: cover;
 }
 
+.tvm .tv-menu-perfil {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  color: var(--g);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tvm .tv-menu-perfil b {
+  color: var(--k);
+  line-height: 1.25;
+}
+
 .tvm .tv-menu-cerrar {
   display: grid;
   width: 44px;

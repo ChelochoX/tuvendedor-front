@@ -20,6 +20,9 @@ const MiPerfilVendedor = lazy(
   () => import("pages/perfilVendedor/MiPerfilVendedor"),
 );
 
+// Mi perfil (cualquier usuario con sesión)
+const MiPerfil = lazy(() => import("pages/perfilUsuario/MiPerfil"));
+
 // Administración
 const ServiciosPremiumAdmin = lazy(
   () => import("pages/admin/ServiciosPremiumAdmin"),
@@ -65,6 +68,9 @@ const RoutesHandler = () => (
 
       {/* Perfil público del vendedor */}
       <Route path="/vendedor/:slug" element={<PerfilVendedorPublico />} />
+
+      {/* Foto y datos del usuario o vendedor */}
+      <Route path="/mi-perfil" element={<MiPerfil />} />
 
       {/* Panel privado */}
       <Route
